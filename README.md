@@ -310,7 +310,7 @@ The tables above use the default rule so that GSM8K's earlier outputs stay uncha
 - **Stage 3 (where the error is).** Step-level localisation works on GSM8K only; on the three
   competition splits Stage 3 is barely above chance.
 
-## RAG pilot (Stages 5–6, branch `nli`)
+## RAG pilot (Stages 5–6)
 
 A cheap pilot to find out which evidence sources for *claims* work before building the full Stage 5–6.
 150 solutions (GSM8K 40, MATH 40, OlympiadBench 35, Omni-MATH 35; about half erroneous, 29 hard cases
@@ -329,7 +329,7 @@ python src/stage6_evidence.py build-index            # D: 5,000 ProofWiki statem
 python src/stage6_evidence.py retrieve               # D: top-5 per knowledge_claim step, NLI, rag_retrieval_audit.csv
 python src/stage6_evidence.py benchmark              # runtime of each source alone
 python src/rag_pilot_evaluate.py                     # -> results/rag_pilot_eval.csv, results/logs/rag_pilot_evaluate.txt
-python src/rag_retrieval_precision.py                # after filling my_verdict in rag_retrieval_audit.csv
+python src/rag_retrieval_precision.py results/rag_retrieval_audit_claude.csv   # my_verdict filled by Claude (not yet fully hand-checked)
 python tests/test_rag_pilot.py
 ```
 
