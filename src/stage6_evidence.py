@@ -22,6 +22,7 @@ Usage (from the project root; every NLI run is resumable: scored claims are skip
   python src/stage6_evidence.py nli --source A   [--model M] [--batch-size 16] [--max-length 512] [--device cpu]
   python src/stage6_evidence.py nli --source A2
   python src/stage6_evidence.py nli --source B
+  python src/stage6_evidence.py nli --source B --claims C.jsonl --out O.jsonl --runtime-csv R.csv   # other claims
   python src/stage6_evidence.py numeric           # pilot claims + all sampled problems (counts, failure list)
   python src/stage6_evidence.py build-index       # ProofWiki statements -> data/processed/rag_index/ (git-ignored)
   python src/stage6_evidence.py retrieve          # top-5 per knowledge_claim step, NLI, audit CSV
@@ -515,8 +516,7 @@ def done_keys(path):
     return {r["key"] for r in read_jsonl(path)} if os.path.exists(path) else set()
 
 
-def log_runtime(source, model, n_claims, n_pairs, seconds, batch_size, note=""):
-    path = "results/rag_pilot_runtime.csv"
+def log_runtime(source, model, n_claims, n_pairs, seconds, batch_size, note="", path="results/rag_pilot_runtime.csv"):
     new = not os.path.exists(path)
     with open(path, "a", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
@@ -540,7 +540,7 @@ def run_nli(a):
     claims = load_claims(a.claims)
     ids = list(claims)
     pb = load_pb(ids)
-    out = f"{P}/rag_pilot_nli_{a.source}.jsonl"
+    out = a.out or f"{P}/rag_pilot_nli_{a.source}.jsonl"
     done = done_keys(out)
     todo = [i for i in ids if any(f"{i}|{c['step']}.{c['claim_idx']}" not in done for c in claims[i])]
     print(f"source {a.source}: {len(ids)} solutions, {sum(map(len, claims.values()))} claims, "
@@ -580,7 +580,7 @@ def run_nli(a):
             if (k + 1) % 10 == 0 or k + 1 == len(todo):
                 print(f"  {k + 1}/{len(todo)} solutions, {n_claims} claims, {n_pairs} pairs, {t_total:.0f} s "
                       f"({1000 * t_total / max(n_claims, 1):.0f} s per 1000 claims)", flush=True)
-    log_runtime(a.source, a.model, n_claims, n_pairs, t_total, a.batch_size)
+    log_runtime(a.source, a.model, n_claims, n_pairs, t_total, a.batch_size, a.runtime_note, a.runtime_csv)
 
 
 def run_numeric(a):
@@ -779,6 +779,9 @@ if __name__ == "__main__":
     ap.add_argument("--max-passages", type=int, default=5000)
     ap.add_argument("--audit-steps", type=int, default=25)
     ap.add_argument("--claim-timeout", type=int, default=10, help="numeric: seconds per claim before it is skipped")
+    ap.add_argument("--out", default=None, help="nli: output JSONL (default data/processed/rag_pilot_nli_<source>.jsonl)")
+    ap.add_argument("--runtime-csv", default="results/rag_pilot_runtime.csv", help="nli: runtime CSV the run is appended to")
+    ap.add_argument("--runtime-note", default="", help="nli: note column of the runtime row")
     a = ap.parse_args()
     if a.command == "nli":
         if not a.source:

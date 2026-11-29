@@ -1,0 +1,2 @@
+source,model,n_claims,n_pairs,seconds,sec_per_1000_claims,batch_size,cpu_threads,date,note
+B,MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli,1724,8620,271.0,157.2,16,4,2026-11-29 23:09,"timing slice: 100 problems (seed 0, stratified by split), Apple M5, cpu"
