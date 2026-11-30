@@ -1,0 +1,73 @@
+group,subset,model,baseline,delta_all_minus_baseline,ci_low,ci_high,ci_excludes_zero,n,n_pos
+gsm8k,all,LR,semantic entropy only,0.358,0.295,0.419,True,400,207
+gsm8k,all,LR,SelfCheck-NLI-style,0.102,0.064,0.14,True,400,207
+gsm8k,all,LR,Stage 3 only,0.046,0.016,0.079,True,400,207
+gsm8k,all,LR,agreement only,0.017,0.006,0.031,True,400,207
+gsm8k,all,RF,semantic entropy only,0.378,0.318,0.436,True,400,207
+gsm8k,all,RF,SelfCheck-NLI-style,0.128,0.087,0.17,True,400,207
+gsm8k,all,RF,Stage 3 only,0.056,0.026,0.086,True,400,207
+gsm8k,all,RF,agreement only,0.022,0.006,0.04,True,400,207
+math,all,LR,semantic entropy only,0.31,0.245,0.379,True,300,167
+math,all,LR,SelfCheck-NLI-style,0.166,0.111,0.224,True,300,167
+math,all,LR,Stage 3 only,0.141,0.085,0.196,True,300,167
+math,all,LR,agreement only,0.057,0.025,0.091,True,300,167
+math,all,RF,semantic entropy only,0.285,0.228,0.349,True,300,167
+math,all,RF,SelfCheck-NLI-style,0.142,0.085,0.203,True,300,167
+math,all,RF,Stage 3 only,0.115,0.058,0.172,True,300,167
+math,all,RF,agreement only,0.034,0.004,0.063,True,300,167
+olympiadbench,all,LR,semantic entropy only,0.187,0.117,0.255,True,300,189
+olympiadbench,all,LR,SelfCheck-NLI-style,0.166,0.095,0.235,True,300,189
+olympiadbench,all,LR,Stage 3 only,0.133,0.059,0.209,True,300,189
+olympiadbench,all,LR,agreement only,0.098,0.044,0.155,True,300,189
+olympiadbench,all,RF,semantic entropy only,0.177,0.107,0.247,True,300,189
+olympiadbench,all,RF,SelfCheck-NLI-style,0.133,0.058,0.209,True,300,189
+olympiadbench,all,RF,Stage 3 only,0.071,-0.004,0.149,False,300,189
+olympiadbench,all,RF,agreement only,0.067,0.005,0.131,True,300,189
+omnimath,all,LR,semantic entropy only,0.238,0.167,0.314,True,300,214
+omnimath,all,LR,SelfCheck-NLI-style,0.243,0.172,0.322,True,300,214
+omnimath,all,LR,Stage 3 only,0.078,0.015,0.144,True,300,214
+omnimath,all,LR,agreement only,0.122,0.072,0.173,True,300,214
+omnimath,all,RF,semantic entropy only,0.261,0.187,0.339,True,300,214
+omnimath,all,RF,SelfCheck-NLI-style,0.216,0.129,0.307,True,300,214
+omnimath,all,RF,Stage 3 only,0.047,-0.016,0.108,False,300,214
+omnimath,all,RF,agreement only,0.111,0.061,0.165,True,300,214
+pooled (gsm8k + math + olympiadbench + omnimath),all,LR,semantic entropy only,0.251,0.221,0.282,True,1300,777
+pooled (gsm8k + math + olympiadbench + omnimath),all,LR,SelfCheck-NLI-style,0.164,0.138,0.189,True,1300,777
+pooled (gsm8k + math + olympiadbench + omnimath),all,LR,Stage 3 only,0.12,0.096,0.145,True,1300,777
+pooled (gsm8k + math + olympiadbench + omnimath),all,LR,agreement only,0.06,0.045,0.077,True,1300,777
+pooled (gsm8k + math + olympiadbench + omnimath),all,RF,semantic entropy only,0.235,0.205,0.263,True,1300,777
+pooled (gsm8k + math + olympiadbench + omnimath),all,RF,SelfCheck-NLI-style,0.15,0.123,0.178,True,1300,777
+pooled (gsm8k + math + olympiadbench + omnimath),all,RF,Stage 3 only,0.084,0.06,0.108,True,1300,777
+pooled (gsm8k + math + olympiadbench + omnimath),all,RF,agreement only,0.043,0.027,0.061,True,1300,777
+math,hard,LR,semantic entropy only,0.197,0.069,0.343,True,163,30
+math,hard,LR,SelfCheck-NLI-style,0.111,-0.002,0.217,False,163,30
+math,hard,LR,Stage 3 only,0.122,-0.019,0.265,False,163,30
+math,hard,LR,agreement only,0.153,0.033,0.289,True,163,30
+math,hard,RF,semantic entropy only,0.172,0.076,0.285,True,163,30
+math,hard,RF,SelfCheck-NLI-style,0.025,-0.123,0.179,False,163,30
+math,hard,RF,Stage 3 only,0.087,-0.078,0.245,False,163,30
+math,hard,RF,agreement only,0.188,0.087,0.305,True,163,30
+olympiadbench,hard,LR,semantic entropy only,0.16,0.054,0.266,True,163,52
+olympiadbench,hard,LR,SelfCheck-NLI-style,0.164,0.063,0.263,True,163,52
+olympiadbench,hard,LR,Stage 3 only,0.187,0.068,0.304,True,163,52
+olympiadbench,hard,LR,agreement only,0.11,0.024,0.193,True,163,52
+olympiadbench,hard,RF,semantic entropy only,0.097,0.001,0.195,True,163,52
+olympiadbench,hard,RF,SelfCheck-NLI-style,0.156,0.038,0.274,True,163,52
+olympiadbench,hard,RF,Stage 3 only,0.056,-0.051,0.164,False,163,52
+olympiadbench,hard,RF,agreement only,0.112,0.025,0.205,True,163,52
+omnimath,hard,LR,semantic entropy only,0.267,0.164,0.37,True,163,77
+omnimath,hard,LR,SelfCheck-NLI-style,0.257,0.163,0.356,True,163,77
+omnimath,hard,LR,Stage 3 only,0.066,-0.02,0.153,False,163,77
+omnimath,hard,LR,agreement only,0.177,0.089,0.267,True,163,77
+omnimath,hard,RF,semantic entropy only,0.211,0.117,0.309,True,163,77
+omnimath,hard,RF,SelfCheck-NLI-style,0.2,0.084,0.306,True,163,77
+omnimath,hard,RF,Stage 3 only,0.031,-0.054,0.114,False,163,77
+omnimath,hard,RF,agreement only,0.141,0.057,0.227,True,163,77
+pooled (gsm8k + math + olympiadbench + omnimath),hard,LR,semantic entropy only,0.184,0.139,0.233,True,689,166
+pooled (gsm8k + math + olympiadbench + omnimath),hard,LR,SelfCheck-NLI-style,0.151,0.111,0.191,True,689,166
+pooled (gsm8k + math + olympiadbench + omnimath),hard,LR,Stage 3 only,0.109,0.064,0.152,True,689,166
+pooled (gsm8k + math + olympiadbench + omnimath),hard,LR,agreement only,0.125,0.086,0.166,True,689,166
+pooled (gsm8k + math + olympiadbench + omnimath),hard,RF,semantic entropy only,0.16,0.122,0.204,True,689,166
+pooled (gsm8k + math + olympiadbench + omnimath),hard,RF,SelfCheck-NLI-style,0.117,0.076,0.16,True,689,166
+pooled (gsm8k + math + olympiadbench + omnimath),hard,RF,Stage 3 only,0.083,0.038,0.129,True,689,166
+pooled (gsm8k + math + olympiadbench + omnimath),hard,RF,agreement only,0.115,0.08,0.152,True,689,166
