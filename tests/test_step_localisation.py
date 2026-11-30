@@ -47,6 +47,18 @@ def test_step_inputs_carry_no_label():
         assert all(set(r) == set(m.FEATURES) for r in s["rows"])
 
 
+def test_seed_script_reproduces_seed_0():
+    """step_localisation_seeds.py with fold seed 0 gives the committed (b) first-error result, pooled."""
+    import csv
+    from step_localisation_seeds import VARIANT, cv_first_rule
+    m, sols = _load()
+    pred = cv_first_rule(sols, m.VARIANTS[VARIANT], 0)
+    ex, wi = m.score(sols, [pred[s["id"]] for s in sols])
+    with open(os.path.join(ROOT, "results", "step_localisation_learned.csv"), encoding="utf-8") as f:
+        ref = next(r for r in csv.DictReader(f) if r["group"] == "pooled" and r["method"] == f"{VARIANT} [first]")
+    assert (round(100 * ex.mean(), 1), round(100 * wi.mean(), 1)) == (float(ref["exact_pct"]), float(ref["within_one_pct"]))
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
     for name, f in tests:
