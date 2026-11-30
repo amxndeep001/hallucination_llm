@@ -367,6 +367,16 @@ Solution-level AUROC vs process error, TEST (n = 74), bootstrap 95% CI; threshol
 - **D** is dropped: retrieval finds the right theorem rarely, and only 12 of 74 TEST solutions have a
   knowledge_claim step.
 
+**Source B on all 1,300 problems** (`src/rag_full_b_features.py`, `src/evaluate_with_b.py`; same models, folds, seed
+and bootstrap as the all-splits tables; `results/ablation_with_B*.csv`, log `results/logs/ablation_with_B.txt`):
+
+- B alone (the pilot's two solution scores, logistic regression): pooled AUROC 0.738 [0.709, 0.765] (GSM8K 0.839).
+- ALL 0.897 vs ALL + B 0.896; paired bootstrap difference −0.001 [−0.004, +0.002]. No split shows a reliable gain;
+  OlympiadBench hard is reliably slightly worse (−0.013 [−0.023, −0.005]).
+- The random forest gains +0.010 with B but stays below logistic regression without B (0.884 vs 0.897).
+- Likely reason: B reads the same 5 samples that the agreement and entropy features already use, so it adds little
+  new information. RAG evidence (sources A, A2, B, C, D) is therefore a documented negative result for detection.
+
 ## Layout
 
 ```
