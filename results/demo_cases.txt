@@ -1,0 +1,218 @@
+SELECTION RULE (fixed before looking at any case): among the erroneous sampled solutions with at least 3 steps, classify each by the held-out prediction of the learned localiser: exact hit (predicted = true first wrong step), within-one miss (off by exactly one step), clear miss (off by two or more). Length = characters of problem + solution. For each outcome, in the order exact, within-one, clear miss: pick 1 = the shortest case; pick 2 = the shortest case from a split not used by any earlier pick (if every split is used: from a split other than pick 1's). Ties -> lowest id.
+candidates (erroneous, >= 3 steps): exact hit 264, within-one miss 236, clear miss 271
+selected: 6 cases over 4 splits (gsm8k, math, olympiadbench, omnimath)
+
+##############################################################################################################
+# EXACT HIT — gsm8k-147
+##############################################################################################################
+=== gsm8k-147  (gsm8k, 4 steps)
+
+PROBLEM
+Jame will turn 27 in 5 years. In 8 years his cousin will be 5 years younger than twice his age. How many years
+separate the age of the two now?
+
+SOLUTION (steps numbered from 0)
+    [0] If Jame will turn 27 in 5 years, then currently he is 27 - 5 = 22 years old.
+>>> [1] In 8 years, his cousin will be 2 * 22 - 8 = 46 - 8 = 38 years old.
+    [2] To find out how many years separate the age of the two now, we need to subtract their current ages
+        from each other: 38 - 22 = 16.
+    [3] The answer is: $16$
+
+SOLUTION-LEVEL ERROR SCORE: 98.3%  (ALL classifier, held-out)
+
+PREDICTED FIRST WRONG STEP: step 1  (model probability that the first error is at this step: 84.2%; probability that step 1 is wrong given the steps before it are fine: 93.1%)
+
+PER STEP  (Stage 3 support = share of the 5 sampled solutions containing each key number; problem numbers and trivial constants are not key numbers)
+    [0] type computational   | Stage 3: 22 in 5/5                      | SymPy: all equations hold
+>>> [1] type computational   | Stage 3: 38 in 0/5                      | SymPy: an equation does not hold
+    [2] type computational   | Stage 3: 16 in 0/5                      | SymPy: all equations hold
+    [3] type reasoning       | Stage 3: 16 in 0/5                      | SymPy: no equation checked
+
+WHY STEP 1: none of the 5 sampled solutions contains the number 38; SymPy: the equation 2 * 22 - 8 = 46 - 8 = 38 does not hold (36.000000 != 38.000000); it is the first step whose numbers the samples do not reproduce; what moved the model most (log-odds against an average step, + = towards 'first wrong step'): SymPy failure +2.71, Stage 3 support +1.04, number of steps +0.70.
+
+GROUND TRUTH (ProcessBench): first wrong step = step 1.  Verdict: exact.
+
+##############################################################################################################
+# EXACT HIT — math-446
+##############################################################################################################
+=== math-446  (math, 5 steps)
+
+PROBLEM
+Simplify the expression \sqrt{7!}, where n! stands for n\cdot(n-1)\cdot(n-2)\cdots \cdot 2\cdot 1.
+
+SOLUTION (steps numbered from 0)
+    [0] We have that
+        
+        \sqrt{7!} = \sqrt{7 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1}.
+    [1] This can be rewritten as
+        
+        \sqrt{(7 \cdot 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1) / 1} = \sqrt{\frac{7!}{1}}.
+    [2] Simplifying further, we get
+        
+        \frac{\sqrt{7!}}{\sqrt{1}} = \frac{\sqrt{7!}}{1}.
+>>> [3] Thus, the expression simplifies to
+        
+        \sqrt{7!} = 1680.
+    [4] Final Answer: The final answer is 1680. I hope it is correct.
+
+SOLUTION-LEVEL ERROR SCORE: 95.1%  (ALL classifier, held-out)
+
+PREDICTED FIRST WRONG STEP: step 3  (model probability that the first error is at this step: 35.0%; probability that step 3 is wrong given the steps before it are fine: 81.2%)
+
+PER STEP  (Stage 3 support = share of the 5 sampled solutions containing each key number; problem numbers and trivial constants are not key numbers)
+    [0] type reasoning       | Stage 3: 6 in 5/5, 5 in 5/5, 4 in 5/5, 3 in 5/5 | SymPy: no equation checked
+    [1] type reasoning       | Stage 3: 6 in 5/5, 5 in 5/5, 4 in 5/5, 3 in 5/5 | SymPy: no equation checked
+    [2] type reasoning       | Stage 3: no key number                  | SymPy: no equation checked
+>>> [3] type reasoning       | Stage 3: 1680 in 0/5                    | SymPy: no equation checked
+    [4] type reasoning       | Stage 3: 1680 in 0/5                    | SymPy: no equation checked
+
+WHY STEP 3: none of the 5 sampled solutions contains the number 1680; it is the first step whose numbers the samples do not reproduce; what moved the model most (log-odds against an average step, + = towards 'first wrong step'): position in the solution +1.21, Stage 3 support +1.03, number of steps +0.57.
+
+GROUND TRUTH (ProcessBench): first wrong step = step 3.  Verdict: exact.
+
+##############################################################################################################
+# WITHIN-ONE MISS — gsm8k-26
+##############################################################################################################
+=== gsm8k-26  (gsm8k, 4 steps)
+
+PROBLEM
+Mark has $50 in his bank account. He earns $10 per day at his work. If he wants to buy a bike that costs $300,
+how many days does Mark have to save his money?
+
+SOLUTION (steps numbered from 0)
+    [0] To figure out how many days Mark needs to save $300 for the bike, we can use the formula: Number of
+        days = \frac{Cost of the bike}{Amount earned per day}
+>>> [1] Substitute the given values into the equation: Number of days = \frac{300}{10}
+    [2] Simplifying the equation, we get: Number of days = 30
+    [3] So, Mark will need to save for 30 days to buy the bike.
+
+SOLUTION-LEVEL ERROR SCORE: 90.7%  (ALL classifier, held-out)
+
+PREDICTED FIRST WRONG STEP: step 1  (model probability that the first error is at this step: 44.9%; probability that step 1 is wrong given the steps before it are fine: 54.3%)
+
+PER STEP  (Stage 3 support = share of the 5 sampled solutions containing each key number; problem numbers and trivial constants are not key numbers)
+    [0] type knowledge_claim | Stage 3: no key number                  | SymPy: no equation checked
+>>> [1] type reasoning       | Stage 3: 30 in 0/5                      | SymPy: no equation checked
+    [2] type reasoning       | Stage 3: 30 in 0/5                      | SymPy: no equation checked
+    [3] type reasoning       | Stage 3: 30 in 0/5                      | SymPy: no equation checked
+
+WHY STEP 1: none of the 5 sampled solutions contains the number 30; it is the first step whose numbers the samples do not reproduce; what moved the model most (log-odds against an average step, + = towards 'first wrong step'): Stage 3 support +0.98, number of steps +0.64, number of claims -0.35.
+
+GROUND TRUTH (ProcessBench): first wrong step = step 0.  Verdict: within one step.
+
+##############################################################################################################
+# WITHIN-ONE MISS — omnimath-165
+##############################################################################################################
+=== omnimath-165  (omnimath, 3 steps)
+
+PROBLEM
+How many positive integers less than 1998 are relatively prime to 1547 ? (Two integers are relatively prime if
+they have no common factors besides 1.)
+
+SOLUTION (steps numbered from 0)
+    [0] To find how many positive integers less than 1998 are relatively prime to 1547, we need to use Euler's
+        totient function, denoted as \phi(n). The totient function counts the positive integers up to a given
+        integer n that are relatively prime to n.
+>>> [1] Given that 1547 = 23 \times 67, we can compute \phi(1547) using the formula for the totient function
+        of a product of two distinct primes: \phi(pq) = (p-1)(q-1) where p and q are distinct prime numbers.
+        Here, p = 23 and q = 67, so \phi(1547) = (23 - 1)(67 - 1) = 22 \times 66 = 1452
+    [2] Therefore, there are 1452 positive integers less than 1998 that are relatively prime to 1547. The
+        answer is: 1452.
+
+SOLUTION-LEVEL ERROR SCORE: 90.8%  (ALL classifier, held-out)
+
+PREDICTED FIRST WRONG STEP: step 1  (model probability that the first error is at this step: 54.4%; probability that step 1 is wrong given the steps before it are fine: 66.7%)
+
+PER STEP  (Stage 3 support = share of the 5 sampled solutions containing each key number; problem numbers and trivial constants are not key numbers)
+    [0] type reasoning       | Stage 3: no key number                  | SymPy: no equation checked
+>>> [1] type computational   | Stage 3: 1452 in 0/5                    | SymPy: all equations hold
+    [2] type reasoning       | Stage 3: 1452 in 0/5                    | SymPy: no equation checked
+
+WHY STEP 1: none of the 5 sampled solutions contains the number 1452; SymPy: its equations hold; it is the first step whose numbers the samples do not reproduce; what moved the model most (log-odds against an average step, + = towards 'first wrong step'): Stage 3 support +1.08, number of steps +0.82, position in the solution +0.31.
+
+GROUND TRUTH (ProcessBench): first wrong step = step 2.  Verdict: within one step.
+
+##############################################################################################################
+# CLEAR MISS — math-191
+##############################################################################################################
+=== math-191  (math, 4 steps)
+
+PROBLEM
+Compute: 113+276-13-26.
+
+SOLUTION (steps numbered from 0)
+    [0] Compute: 113+276-13-26.
+>>> [1] First, we can simplify the expression by grouping the subtraction terms together: 113+276-(13+26).
+        This simplifies to 113+276-39.
+    [2] Next, we can further simplify the expression by combining the addition terms: (113+276)-39. This
+        results in 389-39.
+    [3] Finally, we perform the subtraction: 389-39 = 350-39 = 311. The final answer is 311. I hope it is
+        correct.
+
+SOLUTION-LEVEL ERROR SCORE: 97.8%  (ALL classifier, held-out)
+
+PREDICTED FIRST WRONG STEP: step 1  (model probability that the first error is at this step: 53.3%; probability that step 1 is wrong given the steps before it are fine: 59.7%)
+
+PER STEP  (Stage 3 support = share of the 5 sampled solutions containing each key number; problem numbers and trivial constants are not key numbers)
+    [0] type reasoning       | Stage 3: no key number                  | SymPy: no equation checked
+>>> [1] type reasoning       | Stage 3: 39 in 0/5                      | SymPy: no equation checked
+    [2] type reasoning       | Stage 3: 39 in 0/5, 389 in 1/5          | SymPy: no equation checked
+    [3] type computational   | Stage 3: 311 in 0/5                     | SymPy: an equation does not hold
+
+WHY STEP 1: none of the 5 sampled solutions contains the number 39; it is the first step whose numbers the samples do not reproduce; what moved the model most (log-odds against an average step, + = towards 'first wrong step'): Stage 3 support +1.04, number of steps +0.70, step type computational +0.16.
+
+GROUND TRUTH (ProcessBench): first wrong step = step 3.  Verdict: miss.
+
+##############################################################################################################
+# CLEAR MISS — olympiadbench-461
+##############################################################################################################
+=== olympiadbench-461  (olympiadbench, 8 steps)
+
+PROBLEM
+For some real numbers m and n, the list 3 n^{2}, m^{2}, 2(n+1)^{2} consists of three consecutive integers
+written in increasing order. Determine all possible values of m.
+
+SOLUTION (steps numbered from 0)
+    [0] Let's denote the three consecutive integers as x , x+1 , and x+2 . We can then set up the following
+        equations based on the given information:
+         3n^2 = x \tag{1}
+         m^2 = x+1 \tag{2}
+         2(n+1)^2 = x+2 \tag{3}
+    [1] We can rewrite equation (3) as:
+         2n^2 + 4n + 2 = x+2 \tag{4}
+>>> [2] Substituting equation (1) into equation (4), we get:
+         2(3n^2) + 4n + 2 = x+2
+         6n^2 + 4n + 2 = x+2
+         6n^2 + 4n = x \tag{5}
+    [3] Equating equations (1) and (5), we get:
+         3n^2 = 6n^2 + 4n
+         3n^2 - 6n^2 = 4n
+         -3n^2 = 4n
+         n^2 = -\frac{4}{3}n
+    [4] Since n is a real number, n^2 must be non-negative. Therefore, we must have n=0 .
+    [5] Substituting n=0 into equation (1), we get:
+         3(0)^2 = x
+         x = 0
+    [6] Substituting x=0 into equation (2), we get:
+         m^2 = 0+1
+         m^2 = 1
+         m = \pm 1
+    [7] Therefore, the possible values of m are -1, 1.
+
+SOLUTION-LEVEL ERROR SCORE: 85.6%  (ALL classifier, held-out)
+
+PREDICTED FIRST WRONG STEP: step 2  (model probability that the first error is at this step: 40.0%; probability that step 2 is wrong given the steps before it are fine: 52.1%)
+
+PER STEP  (Stage 3 support = share of the 5 sampled solutions containing each key number; problem numbers and trivial constants are not key numbers)
+    [0] type computational   | Stage 3: no key number                  | SymPy: no equation checked
+    [1] type computational   | Stage 3: 4 in 5/5                       | SymPy: no equation checked
+>>> [2] type computational   | Stage 3: 4 in 5/5, 6 in 1/5, 5 in 0/5   | SymPy: no equation checked
+    [3] type computational   | Stage 3: 5 in 0/5, 6 in 1/5, 4 in 5/5, 4/3 in 0/5 | SymPy: no equation checked
+    [4] type reasoning       | Stage 3: no key number                  | SymPy: no equation checked
+    [5] type computational   | Stage 3: no key number                  | SymPy: no equation checked
+    [6] type computational   | Stage 3: no key number                  | SymPy: no equation checked
+    [7] type reasoning       | Stage 3: no key number                  | SymPy: no equation checked
+
+WHY STEP 2: none of the 5 sampled solutions contains the number 5; it is the first step whose numbers the samples do not reproduce; what moved the model most (log-odds against an average step, + = towards 'first wrong step'): Stage 3 support +0.98, number of claims +0.25, number of steps +0.11.
+
+GROUND TRUTH (ProcessBench): first wrong step = step 4.  Verdict: miss.
