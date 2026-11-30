@@ -1,0 +1,78 @@
+===== First-wrong-step localisation on erroneous solutions (sampled problems), exact / within one step, % [95% Wilson CI]
+
+## gsm8k: 207 erroneous solutions, mean 5.3 steps; Stage 3 committed exact 44.4% (results/all_splits_steps.csv: 44.4%)
+| method | exact | within one |
+|---|---|---|
+| Stage 3 (committed rule) | 44.4 [37.8, 51.3] | 70.0 [63.5, 75.9] |
+| Stage 3 (forced) | 49.3 [42.5, 56.0] | 79.2 [73.2, 84.2] |
+| B (max p_contradict) | 22.7 [17.5, 28.9] | 54.1 [47.3, 60.8] |
+| Stage 3 + B (rank average) | 27.1 [21.5, 33.5] | 55.1 [48.3, 61.7] |
+| first step | 17.9 [13.3, 23.7] | 47.3 [40.7, 54.1] |
+| middle step | 30.9 [25.0, 37.5] | 77.3 [71.1, 82.5] |
+| chance | 20.8 | 55.9 |
+  B (max p_contradict) minus Stage 3 (forced), exact: -26.6 points [-34.8, -17.9]
+  B (max p_contradict) minus Stage 3 (forced), within_one: -25.1 points [-33.3, -16.9]
+  Stage 3 + B (rank average) minus Stage 3 (forced), exact: -22.2 points [-30.0, -15.0]
+  Stage 3 + B (rank average) minus Stage 3 (forced), within_one: -24.2 points [-31.9, -16.4]
+
+## math: 167 erroneous solutions, mean 6.8 steps; Stage 3 committed exact 21.0% (results/all_splits_steps.csv: 21.0%)
+| method | exact | within one |
+|---|---|---|
+| Stage 3 (committed rule) | 21.0 [15.5, 27.7] | 43.1 [35.8, 50.7] |
+| Stage 3 (forced) | 28.1 [21.9, 35.4] | 60.5 [52.9, 67.6] |
+| B (max p_contradict) | 24.6 [18.6, 31.6] | 50.9 [43.4, 58.4] |
+| Stage 3 + B (rank average) | 21.6 [16.0, 28.4] | 47.9 [40.5, 55.4] |
+| first step | 16.2 [11.4, 22.5] | 47.9 [40.5, 55.4] |
+| middle step | 27.5 [21.3, 34.8] | 66.5 [59.0, 73.2] |
+| chance | 18.1 | 49.1 |
+  B (max p_contradict) minus Stage 3 (forced), exact: -3.6 points [-12.0, +5.4]
+  B (max p_contradict) minus Stage 3 (forced), within_one: -9.6 points [-18.6, -0.6]
+  Stage 3 + B (rank average) minus Stage 3 (forced), exact: -6.6 points [-14.4, +0.6]
+  Stage 3 + B (rank average) minus Stage 3 (forced), within_one: -12.6 points [-21.0, -4.2]
+
+## olympiadbench: 189 erroneous solutions, mean 9.2 steps; Stage 3 committed exact 17.5% (results/all_splits_steps.csv: 17.5%)
+| method | exact | within one |
+|---|---|---|
+| Stage 3 (committed rule) | 17.5 [12.7, 23.5] | 31.2 [25.0, 38.1] |
+| Stage 3 (forced) | 20.6 [15.5, 27.0] | 41.3 [34.5, 48.4] |
+| B (max p_contradict) | 14.8 [10.5, 20.6] | 43.4 [36.5, 50.5] |
+| Stage 3 + B (rank average) | 18.5 [13.6, 24.7] | 44.4 [37.5, 51.6] |
+| first step | 6.9 [4.1, 11.4] | 24.9 [19.2, 31.5] |
+| middle step | 15.9 [11.4, 21.8] | 43.4 [36.5, 50.5] |
+| chance | 13.1 | 37.1 |
+  B (max p_contradict) minus Stage 3 (forced), exact: -5.8 points [-13.2, +1.6]
+  B (max p_contradict) minus Stage 3 (forced), within_one: +2.1 points [-7.9, +11.1]
+  Stage 3 + B (rank average) minus Stage 3 (forced), exact: -2.1 points [-8.5, +4.2]
+  Stage 3 + B (rank average) minus Stage 3 (forced), within_one: +3.2 points [-5.3, +11.1]
+
+## omnimath: 214 erroneous solutions, mean 8.2 steps; Stage 3 committed exact 19.6% (results/all_splits_steps.csv: 19.6%)
+| method | exact | within one |
+|---|---|---|
+| Stage 3 (committed rule) | 19.6 [14.9, 25.5] | 35.0 [29.0, 41.7] |
+| Stage 3 (forced) | 23.8 [18.6, 30.0] | 49.1 [42.4, 55.7] |
+| B (max p_contradict) | 19.2 [14.4, 25.0] | 40.7 [34.3, 47.3] |
+| Stage 3 + B (rank average) | 20.1 [15.3, 26.0] | 40.7 [34.3, 47.3] |
+| first step | 10.3 [6.9, 15.1] | 35.0 [29.0, 41.7] |
+| middle step | 20.1 [15.3, 26.0] | 54.2 [47.5, 60.7] |
+| chance | 14.4 | 41.3 |
+  B (max p_contradict) minus Stage 3 (forced), exact: -4.7 points [-12.1, +1.9]
+  B (max p_contradict) minus Stage 3 (forced), within_one: -8.4 points [-17.3, -0.5]
+  Stage 3 + B (rank average) minus Stage 3 (forced), exact: -3.7 points [-10.3, +1.9]
+  Stage 3 + B (rank average) minus Stage 3 (forced), within_one: -8.4 points [-15.4, -1.9]
+
+## pooled: 777 erroneous solutions, mean 7.4 steps; Stage 3 committed exact 26.0% (results/all_splits_steps.csv: 26.0%)
+| method | exact | within one |
+|---|---|---|
+| Stage 3 (committed rule) | 26.0 [23.0, 29.2] | 45.2 [41.7, 48.7] |
+| Stage 3 (forced) | 30.8 [27.6, 34.1] | 57.7 [54.2, 61.1] |
+| B (max p_contradict) | 20.2 [17.5, 23.2] | 47.1 [43.6, 50.6] |
+| Stage 3 + B (rank average) | 21.9 [19.1, 24.9] | 47.0 [43.5, 50.5] |
+| first step | 12.7 [10.6, 15.3] | 38.6 [35.3, 42.1] |
+| middle step | 23.6 [20.7, 26.7] | 60.4 [56.9, 63.7] |
+| chance | 16.6 | 45.8 |
+  B (max p_contradict) minus Stage 3 (forced), exact: -10.6 points [-14.7, -6.7]
+  B (max p_contradict) minus Stage 3 (forced), within_one: -10.6 points [-14.9, -6.2]
+  Stage 3 + B (rank average) minus Stage 3 (forced), exact: -8.9 points [-12.4, -5.4]
+  Stage 3 + B (rank average) minus Stage 3 (forced), within_one: -10.7 points [-14.5, -6.7]
+-> results/step_localisation_with_B.csv
+-> results/step_localisation_with_B_delta.csv
