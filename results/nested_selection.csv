@@ -1,0 +1,82 @@
+section,system,group,metric,value,low,high,interval_type,n
+step,nested-selected,gsm8k,exact,61.1,58.9,62.8,seed range,207
+step,nested-selected,gsm8k,within_one,82.6,81.2,83.6,seed range,207
+step,nested-selected,math,exact,42.6,37.7,45.5,seed range,167
+step,nested-selected,math,within_one,72.5,70.1,74.9,seed range,167
+step,nested-selected,olympiadbench,exact,32.2,29.6,36.0,seed range,189
+step,nested-selected,olympiadbench,within_one,57.8,56.1,58.7,seed range,189
+step,nested-selected,omnimath,exact,35.2,32.7,36.4,seed range,214
+step,nested-selected,omnimath,within_one,64.3,62.6,65.4,seed range,214
+step,nested-selected,pooled,exact,43.0,42.0,44.1,seed range,777
+step,nested-selected,pooled,within_one,69.4,68.1,70.0,seed range,777
+step,fixed (f') (b) + PRM + LP,gsm8k,exact,61.4,58.5,63.3,seed range,207
+step,fixed (f') (b) + PRM + LP,gsm8k,within_one,83.0,81.2,84.5,seed range,207
+step,fixed (f') (b) + PRM + LP,math,exact,42.8,39.5,44.3,seed range,167
+step,fixed (f') (b) + PRM + LP,math,within_one,72.0,70.1,73.7,seed range,167
+step,fixed (f') (b) + PRM + LP,olympiadbench,exact,32.4,30.7,35.4,seed range,189
+step,fixed (f') (b) + PRM + LP,olympiadbench,within_one,58.3,57.1,59.8,seed range,189
+step,fixed (f') (b) + PRM + LP,omnimath,exact,35.3,33.2,36.9,seed range,214
+step,fixed (f') (b) + PRM + LP,omnimath,within_one,64.4,63.1,65.9,seed range,214
+step,fixed (f') (b) + PRM + LP,pooled,exact,43.2,42.2,44.3,seed range,777
+step,fixed (f') (b) + PRM + LP,pooled,within_one,69.5,68.9,70.1,seed range,777
+step,fixed (b) + PRM,gsm8k,exact,56.7,55.1,58.5,seed range,207
+step,fixed (b) + PRM,gsm8k,within_one,83.8,82.6,85.0,seed range,207
+step,fixed (b) + PRM,math,exact,46.1,44.3,48.5,seed range,167
+step,fixed (b) + PRM,math,within_one,77.6,76.0,79.6,seed range,167
+step,fixed (b) + PRM,olympiadbench,exact,26.6,25.4,28.0,seed range,189
+step,fixed (b) + PRM,olympiadbench,within_one,51.7,50.3,52.9,seed range,189
+step,fixed (b) + PRM,omnimath,exact,33.3,31.3,34.6,seed range,214
+step,fixed (b) + PRM,omnimath,within_one,62.0,59.8,63.1,seed range,214
+step,fixed (b) + PRM,pooled,exact,40.6,39.8,41.7,seed range,777
+step,fixed (b) + PRM,pooled,within_one,68.7,67.6,69.2,seed range,777
+step,fixed (b),gsm8k,exact,46.3,45.4,47.3,seed range,207
+step,fixed (b),gsm8k,within_one,78.1,77.3,79.2,seed range,207
+step,fixed (b),math,exact,33.1,30.5,34.7,seed range,167
+step,fixed (b),math,within_one,67.4,65.9,68.9,seed range,167
+step,fixed (b),olympiadbench,exact,27.6,26.5,28.0,seed range,189
+step,fixed (b),olympiadbench,within_one,52.9,51.9,54.0,seed range,189
+step,fixed (b),omnimath,exact,30.5,27.6,31.8,seed range,214
+step,fixed (b),omnimath,within_one,61.8,59.8,63.1,seed range,214
+step,fixed (b),pooled,exact,34.6,33.7,35.4,seed range,777
+step,fixed (b),pooled,within_one,65.2,64.5,65.8,seed range,777
+step choice,(b),pooled,times_chosen,0,,,,50
+step choice,(e) (b) + EMB,pooled,times_chosen,0,,,,50
+step choice,(f) (b) + LP,pooled,times_chosen,0,,,,50
+step choice,(g) (b) + EMB + LP,pooled,times_chosen,0,,,,50
+step choice,(b) + PRM,pooled,times_chosen,0,,,,50
+step choice,(e') (b) + PRM + EMB,pooled,times_chosen,0,,,,50
+step choice,(f') (b) + PRM + LP,pooled,times_chosen,33,,,,50
+step choice,(g') (b) + PRM + EMB + LP,pooled,times_chosen,17,,,,50
+step optimism,fixed (f') minus nested-selected,gsm8k,exact,0.4,-0.5,1.4,seed range,207
+step vs (b) + PRM,nested-selected minus fixed (b) + PRM,gsm8k,exact,4.4,3.9,5.8,seed range,207
+step vs (b) + PRM,seeds with paired CI above zero,gsm8k,exact,6,,,,10
+step optimism,fixed (f') minus nested-selected,math,exact,0.2,-1.2,1.8,seed range,167
+step vs (b) + PRM,nested-selected minus fixed (b) + PRM,math,exact,-3.5,-7.8,-1.2,seed range,167
+step vs (b) + PRM,seeds with paired CI above zero,math,exact,0,,,,10
+step optimism,fixed (f') minus nested-selected,olympiadbench,exact,0.2,-0.5,1.6,seed range,189
+step vs (b) + PRM,nested-selected minus fixed (b) + PRM,olympiadbench,exact,5.7,2.1,7.9,seed range,189
+step vs (b) + PRM,seeds with paired CI above zero,olympiadbench,exact,8,,,,10
+step optimism,fixed (f') minus nested-selected,omnimath,exact,0.1,0.0,0.9,seed range,214
+step vs (b) + PRM,nested-selected minus fixed (b) + PRM,omnimath,exact,1.9,-0.9,5.1,seed range,214
+step vs (b) + PRM,seeds with paired CI above zero,omnimath,exact,1,,,,10
+step optimism,fixed (f') minus nested-selected,pooled,exact,0.2,-0.3,0.9,seed range,777
+step vs (b) + PRM,nested-selected minus fixed (b) + PRM,pooled,exact,2.3,1.4,3.2,seed range,777
+step vs (b) + PRM,seeds with paired CI above zero,pooled,exact,4,,,,10
+score choice,ALL,pooled,times_chosen,0,,,,50
+score choice,ALL + PRM mean,pooled,times_chosen,0,,,,50
+score choice,ALL + PRM mean + LP mean,pooled,times_chosen,50,,,,50
+score,nested-selected,gsm8k,auroc,0.962,0.944,0.979,95% CI,400
+score,fixed ALL + PRM mean,gsm8k,auroc,0.962,0.944,0.979,95% CI,400
+score,nested-selected minus fixed ALL + PRM mean,gsm8k,auroc,-0.0,-0.003,0.003,95% CI,400
+score,nested-selected,math,auroc,0.938,0.911,0.964,95% CI,300
+score,fixed ALL + PRM mean,math,auroc,0.941,0.914,0.965,95% CI,300
+score,nested-selected minus fixed ALL + PRM mean,math,auroc,-0.002,-0.01,0.005,95% CI,300
+score,nested-selected,olympiadbench,auroc,0.838,0.791,0.882,95% CI,300
+score,fixed ALL + PRM mean,olympiadbench,auroc,0.831,0.784,0.877,95% CI,300
+score,nested-selected minus fixed ALL + PRM mean,olympiadbench,auroc,0.007,-0.001,0.016,95% CI,300
+score,nested-selected,omnimath,auroc,0.875,0.827,0.917,95% CI,300
+score,fixed ALL + PRM mean,omnimath,auroc,0.864,0.815,0.909,95% CI,300
+score,nested-selected minus fixed ALL + PRM mean,omnimath,auroc,0.011,0.001,0.021,95% CI,300
+score,nested-selected,pooled,auroc,0.919,0.903,0.934,95% CI,1300
+score,fixed ALL + PRM mean,pooled,auroc,0.916,0.899,0.931,95% CI,1300
+score,nested-selected minus fixed ALL + PRM mean,pooled,auroc,0.003,0.0,0.006,95% CI,1300
