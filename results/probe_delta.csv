@@ -1,0 +1,70 @@
+section,method,setting,group,metric,delta_mean,delta_min,delta_max,seeds_ci_above_0,seeds_ci_below_0,ci_low,ci_high
+localisation vs (f'),probe alone,mid_last,gsm8k,exact,-13.5,-15.0,-10.1,0,10,,
+localisation vs (f'),probe alone,mid_last,math,exact,-3.8,-6.0,-1.8,0,0,,
+localisation vs (f'),probe alone,mid_last,olympiadbench,exact,1.5,-2.1,3.7,0,0,,
+localisation vs (f'),probe alone,mid_last,omnimath,exact,5.1,1.9,9.8,1,0,,
+localisation vs (f'),probe alone,mid_last,pooled,exact,-2.7,-4.4,-1.7,0,0,,
+localisation vs (f'),probe alone,mid_last,invisible,exact,17.4,15.2,20.2,10,0,,
+localisation vs (f'),probe alone,mid_last,visible,exact,-10.7,-12.3,-9.4,0,10,,
+localisation vs (f'),(f') + probe,mid_last,gsm8k,exact,0.2,-2.9,2.4,0,0,,
+localisation vs (f'),(f') + probe,mid_last,math,exact,7.1,5.4,9.0,3,0,,
+localisation vs (f'),(f') + probe,mid_last,olympiadbench,exact,4.0,1.1,5.3,0,0,,
+localisation vs (f'),(f') + probe,mid_last,omnimath,exact,7.2,3.3,10.7,6,0,,
+localisation vs (f'),(f') + probe,mid_last,pooled,exact,4.5,3.1,5.3,9,0,,
+localisation vs (f'),(f') + probe,mid_last,invisible,exact,12.5,9.0,15.2,10,0,,
+localisation vs (f'),(f') + probe,mid_last,visible,exact,1.3,0.5,2.7,0,0,,
+localisation vs (f'),probe alone,mid_mean,gsm8k,exact,-8.8,-11.1,-5.3,0,6,,
+localisation vs (f'),probe alone,mid_mean,math,exact,1.4,-1.8,4.2,0,0,,
+localisation vs (f'),probe alone,mid_mean,olympiadbench,exact,5.3,1.6,7.9,1,0,,
+localisation vs (f'),probe alone,mid_mean,omnimath,exact,7.3,5.6,8.9,0,0,,
+localisation vs (f'),probe alone,mid_mean,pooled,exact,1.2,-1.2,2.4,0,0,,
+localisation vs (f'),probe alone,mid_mean,invisible,exact,20.5,17.9,23.3,10,0,,
+localisation vs (f'),probe alone,mid_mean,visible,exact,-6.5,-9.0,-5.2,0,10,,
+localisation vs (f'),(f') + probe,mid_mean,gsm8k,exact,5.0,1.9,7.7,3,0,,
+localisation vs (f'),(f') + probe,mid_mean,math,exact,11.0,7.8,12.6,10,0,,
+localisation vs (f'),(f') + probe,mid_mean,olympiadbench,exact,8.9,5.3,10.6,9,0,,
+localisation vs (f'),(f') + probe,mid_mean,omnimath,exact,10.6,8.4,12.6,9,0,,
+localisation vs (f'),(f') + probe,mid_mean,pooled,exact,8.8,7.1,9.9,10,0,,
+localisation vs (f'),(f') + probe,mid_mean,invisible,exact,15.7,13.0,17.9,10,0,,
+localisation vs (f'),(f') + probe,mid_mean,visible,exact,6.0,4.7,7.4,10,0,,
+localisation vs (f'),probe alone,fin_last,gsm8k,exact,-14.9,-19.3,-11.1,0,10,,
+localisation vs (f'),probe alone,fin_last,math,exact,-3.7,-7.8,0.0,0,0,,
+localisation vs (f'),probe alone,fin_last,olympiadbench,exact,-1.0,-5.8,2.1,0,0,,
+localisation vs (f'),probe alone,fin_last,omnimath,exact,3.5,0.9,5.6,0,0,,
+localisation vs (f'),probe alone,fin_last,pooled,exact,-4.1,-5.9,-2.3,0,4,,
+localisation vs (f'),probe alone,fin_last,invisible,exact,15.8,12.6,17.9,10,0,,
+localisation vs (f'),probe alone,fin_last,visible,exact,-12.1,-14.1,-9.6,0,10,,
+localisation vs (f'),(f') + probe,fin_last,gsm8k,exact,-0.1,-3.9,2.4,0,0,,
+localisation vs (f'),(f') + probe,fin_last,math,exact,7.6,5.4,12.6,5,0,,
+localisation vs (f'),(f') + probe,fin_last,olympiadbench,exact,2.5,-0.5,4.8,0,0,,
+localisation vs (f'),(f') + probe,fin_last,omnimath,exact,7.6,5.1,9.3,8,0,,
+localisation vs (f'),(f') + probe,fin_last,pooled,exact,4.3,2.3,6.8,9,0,,
+localisation vs (f'),(f') + probe,fin_last,invisible,exact,9.3,6.7,12.1,10,0,,
+localisation vs (f'),(f') + probe,fin_last,visible,exact,2.3,-0.2,4.7,1,0,,
+localisation vs (f'),probe alone,fin_mean,gsm8k,exact,-19.0,-22.2,-15.9,0,10,,
+localisation vs (f'),probe alone,fin_mean,math,exact,3.8,0.0,7.2,0,0,,
+localisation vs (f'),probe alone,fin_mean,olympiadbench,exact,5.2,2.1,6.9,0,0,,
+localisation vs (f'),probe alone,fin_mean,omnimath,exact,5.0,1.4,9.8,1,0,,
+localisation vs (f'),probe alone,fin_mean,pooled,exact,-1.6,-4.2,0.1,0,0,,
+localisation vs (f'),probe alone,fin_mean,invisible,exact,20.7,17.0,24.7,10,0,,
+localisation vs (f'),probe alone,fin_mean,visible,exact,-10.6,-13.4,-8.7,0,10,,
+localisation vs (f'),(f') + probe,fin_mean,gsm8k,exact,3.4,1.4,5.8,0,0,,
+localisation vs (f'),(f') + probe,fin_mean,math,exact,8.9,7.2,12.6,7,0,,
+localisation vs (f'),(f') + probe,fin_mean,olympiadbench,exact,6.3,1.6,9.0,6,0,,
+localisation vs (f'),(f') + probe,fin_mean,omnimath,exact,6.7,5.1,7.9,6,0,,
+localisation vs (f'),(f') + probe,fin_mean,pooled,exact,6.2,5.5,7.3,10,0,,
+localisation vs (f'),(f') + probe,fin_mean,invisible,exact,11.3,8.1,13.9,10,0,,
+localisation vs (f'),(f') + probe,fin_mean,visible,exact,4.2,2.9,6.1,6,0,,
+pre-registered criterion,(f') + probe,mid_last,invisible,exact,12.5,,,10,,,MEETS
+pre-registered criterion,(f') + probe,mid_mean,invisible,exact,15.7,,,10,,,MEETS
+pre-registered criterion,(f') + probe,fin_last,invisible,exact,9.3,,,10,,,MEETS
+pre-registered criterion,(f') + probe,fin_mean,invisible,exact,11.3,,,10,,,MEETS
+solution auroc vs ALL + PRM mean,ALL + PRM mean + probe mean,mid_last,pooled,auroc,0.0,,,,,-0.001,0.002
+solution auroc vs ALL + PRM mean,ALL + PRM mean + probe mean,mid_mean,pooled,auroc,0.002,,,,,-0.001,0.005
+solution auroc vs ALL + PRM mean,ALL + PRM mean + probe mean,fin_last,pooled,auroc,0.0,,,,,-0.001,0.002
+solution auroc vs ALL + PRM mean,ALL + PRM mean + probe mean,fin_mean,pooled,auroc,0.002,,,,,-0.0,0.004
+transfer vs (f'),(f') + probe,mid_mean,gsm8k,exact,5.8,,,,,-0.5,12.1
+transfer vs (f'),(f') + probe,mid_mean,math,exact,14.4,,,,,6.6,22.2
+transfer vs (f'),(f') + probe,mid_mean,olympiadbench,exact,11.6,,,,,5.8,17.5
+transfer vs (f'),(f') + probe,mid_mean,omnimath,exact,15.0,,,,,8.4,22.4
+transfer vs (f'),(f') + probe,mid_mean,pooled,exact,11.6,,,,,8.2,14.8

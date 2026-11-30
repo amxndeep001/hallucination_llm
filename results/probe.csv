@@ -1,0 +1,138 @@
+section,method,setting,group,metric,mean,min,max,n
+control,"probe alone, shuffled labels",fin_mean,pooled,exact,19.0,,,777
+control,"probe alone, position only",rel_pos + n_steps,pooled,exact,24.1,,,777
+localisation,(f'),,gsm8k,exact,61.4,58.5,63.3,207
+localisation,(f'),,gsm8k,within_one,83.0,81.2,84.5,207
+localisation,(f'),,math,exact,42.8,39.5,44.3,167
+localisation,(f'),,math,within_one,72.0,70.1,73.7,167
+localisation,(f'),,olympiadbench,exact,32.4,30.7,35.4,189
+localisation,(f'),,olympiadbench,within_one,58.3,57.1,59.8,189
+localisation,(f'),,omnimath,exact,35.3,33.2,36.9,214
+localisation,(f'),,omnimath,within_one,64.4,63.1,65.9,214
+localisation,(f'),,pooled,exact,43.2,42.2,44.3,777
+localisation,(f'),,pooled,within_one,69.5,68.9,70.1,777
+localisation,(f'),,invisible,exact,18.4,17.5,19.7,223
+localisation,(f'),,invisible,within_one,58.1,56.1,59.6,223
+localisation,(f'),,visible,exact,53.2,52.2,54.3,554
+localisation,(f'),,visible,within_one,74.1,73.5,74.9,554
+localisation,probe alone,mid_last,gsm8k,exact,48.0,43.5,50.7,207
+localisation,probe alone,mid_last,gsm8k,within_one,73.5,70.5,74.9,207
+localisation,probe alone,mid_last,math,exact,39.0,36.5,41.9,167
+localisation,probe alone,mid_last,math,within_one,71.0,69.5,72.5,167
+localisation,probe alone,mid_last,olympiadbench,exact,33.9,31.2,36.5,189
+localisation,probe alone,mid_last,olympiadbench,within_one,58.6,56.1,61.4,189
+localisation,probe alone,mid_last,omnimath,exact,40.4,37.9,45.8,214
+localisation,probe alone,mid_last,omnimath,within_one,68.6,65.9,71.0,214
+localisation,probe alone,mid_last,pooled,exact,40.5,39.1,42.2,777
+localisation,probe alone,mid_last,pooled,within_one,68.0,67.2,69.0,777
+localisation,probe alone,mid_last,invisible,exact,35.9,34.5,38.6,223
+localisation,probe alone,mid_last,invisible,within_one,63.2,61.9,65.5,223
+localisation,probe alone,mid_last,visible,exact,42.4,40.8,44.6,554
+localisation,probe alone,mid_last,visible,within_one,69.9,69.1,70.6,554
+localisation,(f') + probe,mid_last,gsm8k,exact,61.6,59.4,64.3,207
+localisation,(f') + probe,mid_last,gsm8k,within_one,82.1,80.2,83.6,207
+localisation,(f') + probe,mid_last,math,exact,49.9,48.5,51.5,167
+localisation,(f') + probe,mid_last,math,within_one,76.3,73.1,78.4,167
+localisation,(f') + probe,mid_last,olympiadbench,exact,36.4,35.4,38.1,189
+localisation,(f') + probe,mid_last,olympiadbench,within_one,60.4,58.7,61.9,189
+localisation,(f') + probe,mid_last,omnimath,exact,42.6,39.3,46.7,214
+localisation,(f') + probe,mid_last,omnimath,within_one,70.8,68.2,73.8,214
+localisation,(f') + probe,mid_last,pooled,exact,47.7,46.6,48.6,777
+localisation,(f') + probe,mid_last,pooled,within_one,72.5,71.4,73.6,777
+localisation,(f') + probe,mid_last,invisible,exact,30.9,28.7,33.2,223
+localisation,(f') + probe,mid_last,invisible,within_one,59.8,57.8,62.3,223
+localisation,(f') + probe,mid_last,visible,exact,54.5,53.6,55.4,554
+localisation,(f') + probe,mid_last,visible,within_one,77.6,76.2,78.5,554
+localisation,probe alone,mid_mean,gsm8k,exact,52.7,47.3,55.6,207
+localisation,probe alone,mid_mean,gsm8k,within_one,81.6,79.2,84.1,207
+localisation,probe alone,mid_mean,math,exact,44.2,40.1,47.3,167
+localisation,probe alone,mid_mean,math,within_one,72.6,69.5,74.9,167
+localisation,probe alone,mid_mean,olympiadbench,exact,37.7,35.4,39.2,189
+localisation,probe alone,mid_mean,olympiadbench,within_one,63.7,62.4,65.1,189
+localisation,probe alone,mid_mean,omnimath,exact,42.6,41.1,44.4,214
+localisation,probe alone,mid_mean,omnimath,within_one,69.5,67.8,72.0,214
+localisation,probe alone,mid_mean,pooled,exact,44.4,42.3,45.8,777
+localisation,probe alone,mid_mean,pooled,within_one,72.0,70.9,72.8,777
+localisation,probe alone,mid_mean,invisible,exact,39.0,37.2,42.2,223
+localisation,probe alone,mid_mean,invisible,within_one,66.7,64.6,67.7,223
+localisation,probe alone,mid_mean,visible,exact,46.6,44.0,48.4,554
+localisation,probe alone,mid_mean,visible,within_one,74.1,73.1,75.1,554
+localisation,(f') + probe,mid_mean,gsm8k,exact,66.5,62.3,68.6,207
+localisation,(f') + probe,mid_mean,gsm8k,within_one,83.5,81.6,85.5,207
+localisation,(f') + probe,mid_mean,math,exact,53.8,51.5,55.7,167
+localisation,(f') + probe,mid_mean,math,within_one,76.9,74.9,79.0,167
+localisation,(f') + probe,mid_mean,olympiadbench,exact,41.3,39.7,42.3,189
+localisation,(f') + probe,mid_mean,olympiadbench,within_one,63.1,61.4,64.0,189
+localisation,(f') + probe,mid_mean,omnimath,exact,45.9,44.4,48.6,214
+localisation,(f') + probe,mid_mean,omnimath,within_one,71.9,69.2,73.8,214
+localisation,(f') + probe,mid_mean,pooled,exact,52.0,50.6,53.0,777
+localisation,(f') + probe,mid_mean,pooled,within_one,73.9,73.2,74.5,777
+localisation,(f') + probe,mid_mean,invisible,exact,34.1,31.8,36.3,223
+localisation,(f') + probe,mid_mean,invisible,within_one,63.0,61.9,64.6,223
+localisation,(f') + probe,mid_mean,visible,exact,59.1,57.8,60.1,554
+localisation,(f') + probe,mid_mean,visible,within_one,78.3,77.4,79.2,554
+localisation,probe alone,fin_last,gsm8k,exact,46.5,42.5,47.8,207
+localisation,probe alone,fin_last,gsm8k,within_one,70.4,67.1,72.9,207
+localisation,probe alone,fin_last,math,exact,39.1,35.9,41.3,167
+localisation,probe alone,fin_last,math,within_one,67.8,66.5,70.7,167
+localisation,probe alone,fin_last,olympiadbench,exact,31.4,28.0,33.9,189
+localisation,probe alone,fin_last,olympiadbench,within_one,55.7,53.4,59.3,189
+localisation,probe alone,fin_last,omnimath,exact,38.8,36.4,41.1,214
+localisation,probe alone,fin_last,omnimath,within_one,64.9,62.1,66.4,214
+localisation,probe alone,fin_last,pooled,exact,39.1,37.3,40.8,777
+localisation,probe alone,fin_last,pooled,within_one,64.7,62.5,65.6,777
+localisation,probe alone,fin_last,invisible,exact,34.3,30.0,35.4,223
+localisation,probe alone,fin_last,invisible,within_one,61.9,58.7,64.1,223
+localisation,probe alone,fin_last,visible,exact,41.1,40.1,43.5,554
+localisation,probe alone,fin_last,visible,within_one,65.9,64.1,67.0,554
+localisation,(f') + probe,fin_last,gsm8k,exact,61.4,58.0,63.3,207
+localisation,(f') + probe,fin_last,gsm8k,within_one,79.3,77.8,80.7,207
+localisation,(f') + probe,fin_last,math,exact,50.4,47.9,52.1,167
+localisation,(f') + probe,fin_last,math,within_one,74.6,73.1,76.6,167
+localisation,(f') + probe,fin_last,olympiadbench,exact,34.9,31.7,37.0,189
+localisation,(f') + probe,fin_last,olympiadbench,within_one,58.3,56.1,59.8,189
+localisation,(f') + probe,fin_last,omnimath,exact,42.9,40.7,45.3,214
+localisation,(f') + probe,fin_last,omnimath,within_one,70.0,68.7,72.0,214
+localisation,(f') + probe,fin_last,pooled,exact,47.5,45.6,49.0,777
+localisation,(f') + probe,fin_last,pooled,within_one,70.6,69.9,71.6,777
+localisation,(f') + probe,fin_last,invisible,exact,27.7,25.6,30.5,223
+localisation,(f') + probe,fin_last,invisible,within_one,56.2,54.7,59.2,223
+localisation,(f') + probe,fin_last,visible,exact,55.5,53.4,56.9,554
+localisation,(f') + probe,fin_last,visible,within_one,76.4,75.5,77.6,554
+localisation,probe alone,fin_mean,gsm8k,exact,42.4,40.6,44.9,207
+localisation,probe alone,fin_mean,gsm8k,within_one,73.0,71.5,75.4,207
+localisation,probe alone,fin_mean,math,exact,46.6,44.3,49.7,167
+localisation,probe alone,fin_mean,math,within_one,70.0,67.7,71.3,167
+localisation,probe alone,fin_mean,olympiadbench,exact,37.7,35.4,39.7,189
+localisation,probe alone,fin_mean,olympiadbench,within_one,59.7,56.6,62.4,189
+localisation,probe alone,fin_mean,omnimath,exact,40.3,37.4,43.0,214
+localisation,probe alone,fin_mean,omnimath,within_one,68.3,66.4,70.1,214
+localisation,probe alone,fin_mean,pooled,exact,41.6,40.0,42.7,777
+localisation,probe alone,fin_mean,pooled,within_one,67.8,66.5,69.4,777
+localisation,probe alone,fin_mean,invisible,exact,39.1,35.9,42.6,223
+localisation,probe alone,fin_mean,invisible,within_one,64.8,62.8,68.2,223
+localisation,probe alone,fin_mean,visible,exact,42.6,41.0,44.4,554
+localisation,probe alone,fin_mean,visible,within_one,69.1,68.1,69.9,554
+localisation,(f') + probe,fin_mean,gsm8k,exact,64.9,63.3,66.7,207
+localisation,(f') + probe,fin_mean,gsm8k,within_one,81.5,80.2,83.1,207
+localisation,(f') + probe,fin_mean,math,exact,51.7,50.3,54.5,167
+localisation,(f') + probe,fin_mean,math,within_one,75.1,74.3,77.8,167
+localisation,(f') + probe,fin_mean,olympiadbench,exact,38.8,37.0,40.2,189
+localisation,(f') + probe,fin_mean,olympiadbench,within_one,58.5,57.1,59.3,189
+localisation,(f') + probe,fin_mean,omnimath,exact,42.1,40.7,44.4,214
+localisation,(f') + probe,fin_mean,omnimath,within_one,69.4,68.2,70.6,214
+localisation,(f') + probe,fin_mean,pooled,exact,49.4,48.6,50.2,777
+localisation,(f') + probe,fin_mean,pooled,within_one,71.2,70.8,71.8,777
+localisation,(f') + probe,fin_mean,invisible,exact,29.7,26.9,32.7,223
+localisation,(f') + probe,fin_mean,invisible,within_one,58.6,56.1,60.5,223
+localisation,(f') + probe,fin_mean,visible,exact,57.4,56.3,58.3,554
+localisation,(f') + probe,fin_mean,visible,within_one,76.3,75.1,77.4,554
+solution auroc,ALL + PRM mean + probe mean,mid_last,pooled,auroc,0.917,0.9,0.931,1300
+solution auroc,ALL + PRM mean + probe mean,mid_mean,pooled,auroc,0.918,0.902,0.933,1300
+solution auroc,ALL + PRM mean + probe mean,fin_last,pooled,auroc,0.917,0.9,0.931,1300
+solution auroc,ALL + PRM mean + probe mean,fin_mean,pooled,auroc,0.918,0.901,0.933,1300
+transfer,(f') + probe,mid_mean,gsm8k,exact,60.4,,,207
+transfer,(f') + probe,mid_mean,math,exact,53.3,,,167
+transfer,(f') + probe,mid_mean,olympiadbench,exact,42.3,,,189
+transfer,(f') + probe,mid_mean,omnimath,exact,44.9,,,214
+transfer,(f') + probe,mid_mean,pooled,exact,50.2,,,777
