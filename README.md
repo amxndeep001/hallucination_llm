@@ -34,9 +34,13 @@ pip install -q transformers==4.57.6 tqdm
 | 0 Load data | `src/stage0_load_data.py` | `data/raw/*.jsonl` | done |
 | 1 Preprocess (steps, equations, step types) | `src/stage1_preprocess.py` | `data/processed/pb_*.jsonl` | done |
 | 2 Sample N solutions + check | `src/stage2_generate.py`, `src/stage2_check.py`, `colab/run_stage2.ipynb` | `data/processed/samples_*.jsonl` | all four splits done (GSM8K locally, the others on Colab) |
-| 3 Number-based step alignment + step-level evaluation | `src/stage3_align.py`, `src/stage3_evaluate.py`, `tests/test_stage3.py` | `data/processed/s3_*.jsonl`, `results/stage3_summary_*.csv` | GSM8K done; other splits run unchanged once their Stage 2 samples exist |
+| 3 Number-based step alignment + step-level evaluation | `src/stage3_align.py`, `src/stage3_evaluate.py`, `tests/test_stage3.py` | `data/processed/s3_*.jsonl`, `results/stage3_summary_*.csv` | done for all four splits (sampled problems) |
 | 4 SymPy verification + audit | `src/stage4_sympy_verify.py`, `src/stage4_audit.py`, `src/stage4_precision.py` | `data/processed/s4_*.jsonl`, `results/stage4_*.csv` | done |
-| 7 Answer consistency, semantic entropy, first combined classifier | `src/stage7_consistency.py`, `src/stage7_evaluate.py`, `tests/test_stage7.py` | `data/processed/s7_*.jsonl`, `results/stage7_ablation_*.csv` | GSM8K done; other splits run unchanged once their Stage 2 samples exist |
+| 5–6 Claim extraction + evidence (RAG pilot) | `src/rag_pilot_sample.py`, `src/stage5_claims.py`, `src/stage6_evidence.py`, `src/rag_pilot_evaluate.py`, `tests/test_rag_pilot.py` | `data/processed/rag_pilot_claims.jsonl`, `results/rag_pilot_*.csv` | pilot done (150 solutions); source B chosen for the full run |
+| 7 Answer consistency, semantic entropy, first combined classifier | `src/stage7_consistency.py`, `src/stage7_evaluate.py`, `tests/test_stage7.py` | `data/processed/s7_*.jsonl`, `results/stage7_ablation_*.csv` | done for all four splits (sampled problems) |
+
+The combined classifier currently lives in Stage 7 (`src/stage7_evaluate.py`, `src/evaluate_all.py`); separate
+fusion and output stages are not built yet.
 
 ## Run order
 
@@ -306,7 +310,7 @@ The tables above use the default rule so that GSM8K's earlier outputs stay uncha
 - **Stage 3 (where the error is).** Step-level localisation works on GSM8K only; on the three
   competition splits Stage 3 is barely above chance.
 
-## RAG pilot (Stages 5–6, branch `nli`)
+## RAG pilot (Stages 5–6)
 
 A cheap pilot to find out which evidence sources for *claims* work before building the full Stage 5–6.
 150 solutions (GSM8K 40, MATH 40, OlympiadBench 35, Omni-MATH 35; about half erroneous, 29 hard cases
@@ -325,7 +329,7 @@ python src/stage6_evidence.py build-index            # D: 5,000 ProofWiki statem
 python src/stage6_evidence.py retrieve               # D: top-5 per knowledge_claim step, NLI, rag_retrieval_audit.csv
 python src/stage6_evidence.py benchmark              # runtime of each source alone
 python src/rag_pilot_evaluate.py                     # -> results/rag_pilot_eval.csv, results/logs/rag_pilot_evaluate.txt
-python src/rag_retrieval_precision.py                # after filling my_verdict in rag_retrieval_audit.csv
+python src/rag_retrieval_precision.py results/rag_retrieval_audit_claude.csv   # my_verdict filled by Claude (not yet fully hand-checked)
 python tests/test_rag_pilot.py
 ```
 
@@ -348,7 +352,30 @@ Solution-level AUROC vs process error, TEST (n = 74), bootstrap 95% CI; threshol
 - **C** fires on 23 of ~13,600 symbolic equations in all 1,300 problems (rules v2, after inspecting the v1
   failure list; both lists in `results/`). Almost all equations with variables are conditions to solve, not identities.
 - **Step level** (exact / within one step, chance 17.2% / 47.7%): A 21% / 42%, A2 21% / 58%, B 21% / 47%.
-- D retrieval precision awaits the hand audit (`results/rag_retrieval_audit.csv`, 50 rows).
+- **D retrieval precision** (`results/rag_retrieval_audit_claude.csv`, log `results/logs/rag_retrieval_precision.txt`):
+  50 rows = 25 knowledge_claim steps × 2 retrievers (bm25, bge). All rows: precision@1 18.0% [9.8, 30.8],
+  hit@5 22.0% [12.8, 35.2], precision@5 4.4%. Only 6 of the 25 steps have any relevant passage (3 of them from
+  olympiadbench-118). The relevance verdicts were made by Claude using the rubric, with a one-line reason per row
+  in the file's `rationale` column and close calls flagged in `borderline`; they have **not yet been fully
+  hand-checked by me**, so this is not a hand audit.
+
+**Decision**
+
+- **B** (samples as NLI evidence) is kept for the full run.
+- **A and A2** are at chance and **C** fires too rarely, so they are documented here as negative results and not run
+  on all problems.
+- **D** is dropped: retrieval finds the right theorem rarely, and only 12 of 74 TEST solutions have a
+  knowledge_claim step.
+
+**Source B on all 1,300 problems** (`src/rag_full_b_features.py`, `src/evaluate_with_b.py`; same models, folds, seed
+and bootstrap as the all-splits tables; `results/ablation_with_B*.csv`, log `results/logs/ablation_with_B.txt`):
+
+- B alone (the pilot's two solution scores, logistic regression): pooled AUROC 0.738 [0.709, 0.765] (GSM8K 0.839).
+- ALL 0.897 vs ALL + B 0.896; paired bootstrap difference −0.001 [−0.004, +0.002]. No split shows a reliable gain;
+  OlympiadBench hard is reliably slightly worse (−0.013 [−0.023, −0.005]).
+- The random forest gains +0.010 with B but stays below logistic regression without B (0.884 vs 0.897).
+- Likely reason: B reads the same 5 samples that the agreement and entropy features already use, so it adds little
+  new information. RAG evidence (sources A, A2, B, C, D) is therefore a documented negative result for detection.
 
 ## Layout
 
