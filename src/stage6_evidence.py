@@ -41,7 +41,9 @@ from stage5_claims import (SANITY_IDS, SPLITS, extract_claims, latex_to_plain, l
 
 P = "data/processed"
 DEFAULT_MODEL = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+NLI_REVISION = "6f5cf0a2b59cabb106aca4c287eed12e357e90eb"           # requirements-rag.txt: rev 6f5cf0a2b5
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+EMBED_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"         # requirements-rag.txt: rev 5c38ec7c40
 BGE_QUERY = "Represent this sentence for searching relevant passages: "
 PROOFWIKI_CSV = "data/external/rag_corpus/proofwiki_theorems/proof_wiki_theorems.csv"
 INDEX_DIR = f"{P}/rag_index"
@@ -90,14 +92,16 @@ def top_sentences(query, sents, k):
 class NLI:
     """Any MNLI-style sequence classifier with entailment / neutral / contradiction labels."""
 
-    def __init__(self, model=DEFAULT_MODEL, batch_size=16, max_length=512, device="cpu", threads=None):
+    def __init__(self, model=DEFAULT_MODEL, batch_size=16, max_length=512, device="cpu", threads=None, revision=None):
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
         if threads:
             torch.set_num_threads(threads)
         self.torch, self.name, self.batch_size, self.max_length, self.device = torch, model, batch_size, max_length, device
-        self.tok = AutoTokenizer.from_pretrained(model)
-        self.model = AutoModelForSequenceClassification.from_pretrained(model).to(device).eval()
+        if revision is None:                                   # the pinned revision for the default model only
+            revision = NLI_REVISION if model == DEFAULT_MODEL else "main"
+        self.tok = AutoTokenizer.from_pretrained(model, revision=revision)
+        self.model = AutoModelForSequenceClassification.from_pretrained(model, revision=revision).to(device).eval()
         names = {i: n.lower() for i, n in self.model.config.id2label.items()}
         find = lambda key: next(i for i, n in names.items() if n.startswith(key))
         self.idx = (find("entail"), find("neutral"), find("contradict"))
@@ -463,7 +467,7 @@ def _pw_plain(s):
     return latex_to_plain(s)
 
 
-def build_index(csv_path, out_dir, embed_model, batch_size, max_passages):
+def build_index(csv_path, out_dir, embed_model, batch_size, max_passages, revision=EMBED_REVISION):
     csv.field_size_limit(10 ** 9)
     with open(csv_path, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -490,7 +494,7 @@ def build_index(csv_path, out_dir, embed_model, batch_size, max_passages):
     import numpy as np
     from sentence_transformers import SentenceTransformer
     t0 = time.time()
-    emb = SentenceTransformer(embed_model, device="cpu").encode([p["text"] for p in passages], batch_size=batch_size,
+    emb = SentenceTransformer(embed_model, revision=revision, device="cpu").encode([p["text"] for p in passages], batch_size=batch_size,
                                                                 normalize_embeddings=True, show_progress_bar=True)
     np.save(f"{out_dir}/bge_embeddings.npy", emb.astype("float32"))
     print(f"{len(passages)} of {len(rows)} ProofWiki statements kept -> {out_dir}/passages.jsonl; "
@@ -547,7 +551,7 @@ def run_nli(a):
           f"{len(ids) - len(todo)} solutions already done")
     if not todo:
         return
-    nli = NLI(a.model, a.batch_size, a.max_length, a.device, a.threads)
+    nli = NLI(a.model, a.batch_size, a.max_length, a.device, a.threads, a.revision)
     samples = {}
     if a.source == "B":
         for spl in SPLITS:
@@ -660,7 +664,7 @@ def run_retrieve(a):
     t0 = time.time()
     bm = BM25([p["text"] for p in passages])
     t_bm_build = time.time() - t0
-    enc = SentenceTransformer(EMBED_MODEL, device="cpu")
+    enc = SentenceTransformer(EMBED_MODEL, revision=a.embed_revision, device="cpu")
     t_bm = t_emb = 0.0
     for q in queries:
         t = time.time()
@@ -672,7 +676,7 @@ def run_retrieve(a):
         q["bge"] = [int(k) for k in np.argsort(-(emb @ qv), kind="stable")[:5]]
         t_emb += time.time() - t
     n_cl = sum(len(q["claims"]) for q in queries)
-    nli = NLI(a.model, a.batch_size, a.max_length, a.device, a.threads)
+    nli = NLI(a.model, a.batch_size, a.max_length, a.device, a.threads, a.revision)
     t = time.time()
     with open(f"{P}/rag_pilot_nli_D.jsonl", "w", encoding="utf-8") as f:
         for q in queries:
@@ -712,7 +716,7 @@ def run_benchmark(a):
     for c in flat:
         numeric_check(c["latex"])
     log_runtime("C", "sympy", len(flat), 0, time.time() - t, "", "benchmark: every 10th pilot claim")
-    nli = NLI(a.model, a.batch_size, a.max_length, a.device, a.threads)
+    nli = NLI(a.model, a.batch_size, a.max_length, a.device, a.threads, a.revision)
     for src in ("A", "A2", "B"):
         t, n_pairs = time.time(), 0
         for i, cl in by_id.items():
@@ -744,7 +748,7 @@ def write_audit(queries, passages, a):
             import numpy as np
             from sentence_transformers import SentenceTransformer
             emb = np.load(f"{INDEX_DIR}/bge_embeddings.npy")
-            enc = SentenceTransformer(EMBED_MODEL, device="cpu")
+            enc = SentenceTransformer(EMBED_MODEL, revision=a.embed_revision, device="cpu")
             for q in extra:
                 sc = bm.scores(q["query"])
                 q["bm25"] = sorted(range(len(sc)), key=lambda k: (-sc[k], k))[:5]
@@ -772,6 +776,9 @@ if __name__ == "__main__":
     ap.add_argument("--claims", default=f"{P}/rag_pilot_claims.jsonl")
     ap.add_argument("--sample", default="results/rag_pilot_sample.csv")
     ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--revision", default=None,
+                    help=f"NLI model revision (default: {NLI_REVISION[:10]} for the default model, else main)")
+    ap.add_argument("--embed-revision", default=EMBED_REVISION, help="bge-small revision (default: the recorded one)")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--device", default="cpu")
@@ -790,7 +797,7 @@ if __name__ == "__main__":
     elif a.command == "numeric":
         run_numeric(a)
     elif a.command == "build-index":
-        build_index(PROOFWIKI_CSV, INDEX_DIR, EMBED_MODEL, a.batch_size * 4, a.max_passages)
+        build_index(PROOFWIKI_CSV, INDEX_DIR, EMBED_MODEL, a.batch_size * 4, a.max_passages, a.embed_revision)
     elif a.command == "benchmark":
         run_benchmark(a)
     else:
