@@ -1,0 +1,176 @@
+section,variant,vs,group,metric,delta_mean,delta_min,delta_max,seeds_ci_above_0,seeds_ci_below_0,ci_low,ci_high
+localisation,(e) (b) + EMB,(b),gsm8k,exact,3.1,1.9,4.3,7,0,,
+localisation,(e) (b) + EMB,(b),gsm8k,within_one,2.4,1.4,3.4,6,0,,
+localisation,(e) (b) + EMB,(b),math,exact,-0.7,-3.6,1.2,0,0,,
+localisation,(e) (b) + EMB,(b),math,within_one,0.8,-1.2,3.6,1,0,,
+localisation,(e) (b) + EMB,(b),olympiadbench,exact,-0.5,-2.1,0.5,0,0,,
+localisation,(e) (b) + EMB,(b),olympiadbench,within_one,1.3,-0.5,2.6,1,0,,
+localisation,(e) (b) + EMB,(b),omnimath,exact,0.4,-1.4,2.8,1,0,,
+localisation,(e) (b) + EMB,(b),omnimath,within_one,1.4,0.0,3.7,1,0,,
+localisation,(e) (b) + EMB,(b),pooled,exact,0.7,-0.1,1.3,0,0,,
+localisation,(e) (b) + EMB,(b),pooled,within_one,1.5,0.5,2.1,7,0,,
+localisation,(e) (b) + EMB,(b) + PRM,gsm8k,exact,-7.3,-9.7,-5.3,0,9,,
+localisation,(e) (b) + EMB,(b) + PRM,gsm8k,within_one,-3.4,-4.8,-1.4,0,0,,
+localisation,(e) (b) + EMB,(b) + PRM,math,exact,-13.7,-16.8,-11.4,0,10,,
+localisation,(e) (b) + EMB,(b) + PRM,math,within_one,-9.5,-12.6,-7.2,0,10,,
+localisation,(e) (b) + EMB,(b) + PRM,olympiadbench,exact,0.5,-0.5,2.6,0,0,,
+localisation,(e) (b) + EMB,(b) + PRM,olympiadbench,within_one,2.4,1.1,4.2,0,0,,
+localisation,(e) (b) + EMB,(b) + PRM,omnimath,exact,-2.4,-5.1,0.5,0,0,,
+localisation,(e) (b) + EMB,(b) + PRM,omnimath,within_one,1.2,-0.5,3.7,0,0,,
+localisation,(e) (b) + EMB,(b) + PRM,pooled,exact,-5.4,-6.4,-4.1,0,10,,
+localisation,(e) (b) + EMB,(b) + PRM,pooled,within_one,-2.0,-3.3,-0.5,0,1,,
+localisation,(f) (b) + LP,(b),gsm8k,exact,6.4,4.8,8.2,9,0,,
+localisation,(f) (b) + LP,(b),gsm8k,within_one,-2.8,-4.8,-0.5,0,0,,
+localisation,(f) (b) + LP,(b),math,exact,4.2,0.6,9.6,3,0,,
+localisation,(f) (b) + LP,(b),math,within_one,2.6,0.0,4.8,0,0,,
+localisation,(f) (b) + LP,(b),olympiadbench,exact,2.1,0.5,3.2,0,0,,
+localisation,(f) (b) + LP,(b),olympiadbench,within_one,2.4,1.1,4.2,0,0,,
+localisation,(f) (b) + LP,(b),omnimath,exact,3.2,0.9,6.1,1,0,,
+localisation,(f) (b) + LP,(b),omnimath,within_one,2.6,-0.5,5.1,0,0,,
+localisation,(f) (b) + LP,(b),pooled,exact,4.0,2.8,5.1,10,0,,
+localisation,(f) (b) + LP,(b),pooled,within_one,1.1,-0.6,2.1,0,0,,
+localisation,(f) (b) + LP,(b) + PRM,gsm8k,exact,-4.0,-6.3,-1.9,0,0,,
+localisation,(f) (b) + LP,(b) + PRM,gsm8k,within_one,-8.5,-10.1,-7.2,0,10,,
+localisation,(f) (b) + LP,(b) + PRM,math,exact,-8.8,-10.8,-6.0,0,8,,
+localisation,(f) (b) + LP,(b) + PRM,math,within_one,-7.7,-10.2,-4.8,0,6,,
+localisation,(f) (b) + LP,(b) + PRM,olympiadbench,exact,3.1,2.1,4.8,0,0,,
+localisation,(f) (b) + LP,(b) + PRM,olympiadbench,within_one,3.5,2.1,5.8,0,0,,
+localisation,(f) (b) + LP,(b) + PRM,omnimath,exact,0.4,-2.3,2.8,0,0,,
+localisation,(f) (b) + LP,(b) + PRM,omnimath,within_one,2.4,0.0,5.6,0,0,,
+localisation,(f) (b) + LP,(b) + PRM,pooled,exact,-2.1,-3.1,-1.4,0,0,,
+localisation,(f) (b) + LP,(b) + PRM,pooled,within_one,-2.4,-3.3,-1.5,0,2,,
+localisation,(g) (b) + EMB + LP,(b),gsm8k,exact,7.6,5.3,9.2,9,0,,
+localisation,(g) (b) + EMB + LP,(b),gsm8k,within_one,-3.0,-4.3,-1.9,0,0,,
+localisation,(g) (b) + EMB + LP,(b),math,exact,4.0,1.2,7.2,2,0,,
+localisation,(g) (b) + EMB + LP,(b),math,within_one,2.5,0.6,4.8,0,0,,
+localisation,(g) (b) + EMB + LP,(b),olympiadbench,exact,2.8,0.0,4.8,0,0,,
+localisation,(g) (b) + EMB + LP,(b),olympiadbench,within_one,3.1,1.6,5.3,0,0,,
+localisation,(g) (b) + EMB + LP,(b),omnimath,exact,3.1,0.0,5.6,0,0,,
+localisation,(g) (b) + EMB + LP,(b),omnimath,within_one,3.2,0.5,6.1,1,0,,
+localisation,(g) (b) + EMB + LP,(b),pooled,exact,4.4,3.7,5.5,10,0,,
+localisation,(g) (b) + EMB + LP,(b),pooled,within_one,1.4,0.0,2.2,0,0,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,gsm8k,exact,-2.8,-5.3,-1.4,0,0,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,gsm8k,within_one,-8.8,-10.1,-7.7,0,10,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,math,exact,-9.0,-10.8,-6.0,0,7,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,math,within_one,-7.7,-10.2,-5.4,0,7,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,olympiadbench,exact,3.9,1.6,5.3,0,0,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,olympiadbench,within_one,4.3,2.1,5.8,0,0,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,omnimath,exact,0.3,-1.9,3.7,0,0,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,omnimath,within_one,3.0,0.9,6.1,0,0,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,pooled,exact,-1.7,-2.6,-0.4,0,0,,
+localisation,(g) (b) + EMB + LP,(b) + PRM,pooled,within_one,-2.1,-2.8,-1.0,0,0,,
+localisation,(e') (b) + PRM + EMB,(b),gsm8k,exact,9.7,7.7,11.6,10,0,,
+localisation,(e') (b) + PRM + EMB,(b),gsm8k,within_one,5.4,3.4,7.7,3,0,,
+localisation,(e') (b) + PRM + EMB,(b),math,exact,11.7,8.4,16.8,10,0,,
+localisation,(e') (b) + PRM + EMB,(b),math,within_one,9.9,7.2,12.6,10,0,,
+localisation,(e') (b) + PRM + EMB,(b),olympiadbench,exact,-0.7,-2.1,2.1,0,0,,
+localisation,(e') (b) + PRM + EMB,(b),olympiadbench,within_one,-0.3,-2.6,2.1,0,0,,
+localisation,(e') (b) + PRM + EMB,(b),omnimath,exact,2.7,-0.9,5.6,1,0,,
+localisation,(e') (b) + PRM + EMB,(b),omnimath,within_one,-0.3,-4.2,2.8,0,0,,
+localisation,(e') (b) + PRM + EMB,(b),pooled,exact,5.6,4.2,6.4,10,0,,
+localisation,(e') (b) + PRM + EMB,(b),pooled,within_one,3.4,2.4,4.1,7,0,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,gsm8k,exact,-0.7,-2.4,1.0,0,0,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,gsm8k,within_one,-0.4,-1.4,0.5,0,0,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,math,exact,-1.3,-3.6,0.6,0,0,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,math,within_one,-0.3,-2.4,2.4,0,0,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,olympiadbench,exact,0.4,-0.5,1.1,0,0,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,olympiadbench,within_one,0.9,-1.1,3.2,1,0,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,omnimath,exact,-0.1,-3.7,2.8,0,1,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,omnimath,within_one,-0.5,-1.9,0.9,0,0,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,pooled,exact,-0.4,-1.4,0.5,0,0,,
+localisation,(e') (b) + PRM + EMB,(b) + PRM,pooled,within_one,-0.1,-1.0,0.9,0,0,,
+localisation,(f') (b) + PRM + LP,(b),gsm8k,exact,15.2,11.1,16.9,10,0,,
+localisation,(f') (b) + PRM + LP,(b),gsm8k,within_one,4.9,3.4,6.8,2,0,,
+localisation,(f') (b) + PRM + LP,(b),math,exact,9.7,6.0,12.6,9,0,,
+localisation,(f') (b) + PRM + LP,(b),math,within_one,4.7,2.4,7.8,1,0,,
+localisation,(f') (b) + PRM + LP,(b),olympiadbench,exact,4.8,3.2,7.4,1,0,,
+localisation,(f') (b) + PRM + LP,(b),olympiadbench,within_one,5.3,3.7,6.9,0,0,,
+localisation,(f') (b) + PRM + LP,(b),omnimath,exact,4.9,1.9,7.9,2,0,,
+localisation,(f') (b) + PRM + LP,(b),omnimath,within_one,2.7,0.9,5.1,0,0,,
+localisation,(f') (b) + PRM + LP,(b),pooled,exact,8.6,8.1,9.3,10,0,,
+localisation,(f') (b) + PRM + LP,(b),pooled,within_one,4.4,3.7,5.0,10,0,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,gsm8k,exact,4.8,3.4,5.8,9,0,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,gsm8k,within_one,-0.8,-3.9,0.5,0,0,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,math,exact,-3.3,-6.0,-1.8,0,2,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,math,within_one,-5.6,-9.0,-3.0,0,5,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,olympiadbench,exact,5.9,3.2,7.4,6,0,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,olympiadbench,within_one,6.5,5.3,7.4,10,0,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,omnimath,exact,2.1,-0.9,5.1,0,0,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,omnimath,within_one,2.5,0.9,4.2,0,0,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,pooled,exact,2.6,1.7,3.2,5,0,,
+localisation,(f') (b) + PRM + LP,(b) + PRM,pooled,within_one,0.8,0.0,1.9,0,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),gsm8k,exact,15.2,11.6,17.4,10,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),gsm8k,within_one,4.2,2.4,5.3,0,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),math,exact,8.8,4.8,12.6,9,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),math,within_one,5.7,4.2,8.4,1,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),olympiadbench,exact,4.2,1.6,5.8,0,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),olympiadbench,within_one,3.0,1.1,5.3,0,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),omnimath,exact,5.4,3.3,8.4,3,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),omnimath,within_one,3.0,1.4,5.1,0,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),pooled,exact,8.4,7.5,9.8,10,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b),pooled,within_one,3.9,3.1,4.6,7,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,gsm8k,exact,4.8,3.4,5.8,6,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,gsm8k,within_one,-1.5,-4.3,-0.5,0,1,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,math,exact,-4.2,-7.2,-2.4,0,2,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,math,within_one,-4.5,-7.2,-1.8,0,3,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,olympiadbench,exact,5.2,1.1,6.9,7,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,olympiadbench,within_one,4.2,2.1,5.8,2,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,omnimath,exact,2.6,-0.5,5.6,1,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,omnimath,within_one,2.8,1.4,4.7,0,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,pooled,exact,2.4,1.7,3.2,4,0,,
+localisation,(g') (b) + PRM + EMB + LP,(b) + PRM,pooled,within_one,0.4,-0.4,1.2,0,0,,
+"exact, invisible true step",(e) (b) + EMB,(b),pooled,exact,-0.2,,,0,1,,
+"exact, visible true step",(e) (b) + EMB,(b),pooled,exact,1.0,,,0,0,,
+"exact, invisible true step",(f) (b) + LP,(b),pooled,exact,-0.5,,,0,0,,
+"exact, visible true step",(f) (b) + LP,(b),pooled,exact,5.8,,,10,0,,
+"exact, invisible true step",(g) (b) + EMB + LP,(b),pooled,exact,0.1,,,0,0,,
+"exact, visible true step",(g) (b) + EMB + LP,(b),pooled,exact,6.1,,,10,0,,
+"exact, invisible true step",(b) + PRM,(b),pooled,exact,2.9,,,0,0,,
+"exact, visible true step",(b) + PRM,(b),pooled,exact,7.3,,,10,0,,
+"exact, invisible true step",(e') (b) + PRM + EMB,(b) + PRM,pooled,exact,-0.2,,,0,0,,
+"exact, visible true step",(e') (b) + PRM + EMB,(b) + PRM,pooled,exact,-0.5,,,0,0,,
+"exact, invisible true step",(f') (b) + PRM + LP,(b) + PRM,pooled,exact,1.6,,,0,0,,
+"exact, visible true step",(f') (b) + PRM + LP,(b) + PRM,pooled,exact,3.0,,,7,0,,
+"exact, invisible true step",(g') (b) + PRM + EMB + LP,(b) + PRM,pooled,exact,2.3,,,0,0,,
+"exact, visible true step",(g') (b) + PRM + EMB + LP,(b) + PRM,pooled,exact,2.4,,,3,0,,
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),gsm8k,all LR,-0.002,,,,,-0.003,-0.0
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),gsm8k,all LR,0.006,,,,,-0.002,0.015
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),gsm8k,all RF,-0.003,,,,,-0.01,0.003
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),gsm8k,all RF,-0.005,,,,,-0.013,0.003
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),math,all LR,0.005,,,,,-0.004,0.015
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),math,all LR,0.001,,,,,-0.006,0.008
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),math,all RF,0.005,,,,,-0.006,0.016
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),math,all RF,0.012,,,,,-0.002,0.027
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),olympiadbench,all LR,0.014,,,,,-0.007,0.036
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),olympiadbench,all LR,0.023,,,,,0.003,0.044
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),olympiadbench,all RF,0.014,,,,,-0.01,0.039
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),olympiadbench,all RF,0.033,,,,,0.008,0.06
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),omnimath,all LR,0.003,,,,,-0.017,0.022
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),omnimath,all LR,0.022,,,,,-0.004,0.046
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),omnimath,all RF,-0.001,,,,,-0.015,0.014
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),omnimath,all RF,0.015,,,,,-0.005,0.035
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),pooled (gsm8k + math + olympiadbench + omnimath),all LR,0.002,,,,,-0.002,0.006
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),pooled (gsm8k + math + olympiadbench + omnimath),all LR,0.005,,,,,0.001,0.011
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),pooled (gsm8k + math + olympiadbench + omnimath),all RF,0.004,,,,,-0.002,0.01
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),pooled (gsm8k + math + olympiadbench + omnimath),all RF,0.011,,,,,0.004,0.018
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),math,hard LR,0.004,,,,,-0.036,0.046
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),math,hard LR,0.023,,,,,-0.023,0.08
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),math,hard RF,0.008,,,,,-0.015,0.034
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),math,hard RF,0.014,,,,,-0.014,0.044
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),olympiadbench,hard LR,0.012,,,,,-0.026,0.05
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),olympiadbench,hard LR,0.004,,,,,-0.019,0.027
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),olympiadbench,hard RF,0.014,,,,,-0.015,0.043
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),olympiadbench,hard RF,0.007,,,,,-0.016,0.03
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),omnimath,hard LR,0.019,,,,,-0.014,0.052
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),omnimath,hard LR,0.03,,,,,-0.005,0.069
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),omnimath,hard RF,0.032,,,,,0.005,0.06
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),omnimath,hard RF,0.042,,,,,0.013,0.074
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),pooled (gsm8k + math + olympiadbench + omnimath),hard LR,0.009,,,,,-0.002,0.022
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),pooled (gsm8k + math + olympiadbench + omnimath),hard LR,0.014,,,,,0.001,0.029
+solution AUROC,ALL + EMB mean,ALL (Stage 4 + 7),pooled (gsm8k + math + olympiadbench + omnimath),hard RF,0.008,,,,,-0.002,0.018
+solution AUROC,ALL + LP mean,ALL (Stage 4 + 7),pooled (gsm8k + math + olympiadbench + omnimath),hard RF,0.009,,,,,0.001,0.018
+transfer (leave one split out),(f') (b) + PRM + LP,(b) + PRM,gsm8k,exact,4.3,,,,,0.0,8.7
+transfer (leave one split out),(f') (b) + PRM + LP,(b) + PRM,math,exact,-0.6,,,,,-5.4,4.2
+transfer (leave one split out),(f') (b) + PRM + LP,(b) + PRM,olympiadbench,exact,4.8,,,,,0.0,9.0
+transfer (leave one split out),(f') (b) + PRM + LP,(b) + PRM,omnimath,exact,4.7,,,,,0.5,8.9
+transfer (leave one split out),(f') (b) + PRM + LP,(b) + PRM,pooled,exact,3.5,,,,,1.2,5.7
