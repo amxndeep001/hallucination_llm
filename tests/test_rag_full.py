@@ -72,6 +72,30 @@ def test_full_sample_is_every_sampled_problem():
     assert sum(r["half"] != "none" for r in full) == len(pilot)
 
 
+def test_b_features_contain_no_label():
+    """The source-B feature file and the code that builds it never carry the human label or the answer flag."""
+    import ast
+    from evaluate_all import FORBIDDEN
+    from rag_full_b_features import COLUMNS, FEATURES
+    targets = {"label", "final_answer_correct", "stratum", "half", "split"}
+    assert not (set(COLUMNS) - {"id"}) & (FORBIDDEN | targets)
+    assert not set(FEATURES) & (FORBIDDEN | targets)
+    src = open(os.path.join(ROOT, "src", "rag_full_b_features.py"), encoding="utf-8").read()
+    code = ast.parse(src)
+    used = {n.value for n in ast.walk(code) if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+    used |= {n.attr for n in ast.walk(code) if isinstance(n, ast.Attribute)}
+    used |= {n.id for n in ast.walk(code) if isinstance(n, ast.Name)}
+    assert not used & {"label", "final_answer_correct", "rag_full_sample.csv", "results/rag_full_sample.csv"}
+    path = os.path.join(P, "rag_full_b_features.jsonl")
+    if not os.path.exists(path):
+        print("    (feature file not built: checked the code only)")
+        return
+    recs = read_jsonl(path)
+    assert len(recs) == 1300
+    for r in recs:
+        assert list(r) == COLUMNS, list(r)                  # exactly id + B scores + claim count, nothing else
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in sorted(globals().items()) if n.startswith("test_")]
     for name, f in tests:
