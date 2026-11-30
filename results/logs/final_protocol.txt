@@ -1,0 +1,39 @@
+===== Final system in the ProcessBench protocol (flag if error score > threshold, then the step rule)
+CAVEAT: our 1,300-problem sample of ProcessBench (GSM8K 400, MATH / OlympiadBench / Omni-MATH 300 each, seed 0), not the full 3,400-problem benchmark.
+CAVEAT: supervised in-distribution: the error score and the step localiser are trained by cross-validation on ProcessBench labels of the other folds; published zero-shot PRMs never see ProcessBench labels.
+CAVEAT: the PRM is Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B, revision 98d69606595eedbdbbbf0a7d28efdcd462ba6a67, under the Skywork Community License; its training data is not disclosed, so overlap with these GSM8K / MATH test problems cannot be ruled out.
+CAVEAT: per-split threshold rows are an upper bound (they pick the threshold with that split's own labels).
+
+## Error scores: pooled out-of-fold AUROC [95% CI], logistic regression
+  ALL: 0.897 [0.877, 0.914]
+  ALL + PRM mean: 0.916 [0.899, 0.931]
+  ALL + PRM mean + LP mean: 0.919 [0.903, 0.934]
+  ALL + PRM mean + LP mean minus ALL + PRM mean, paired: +0.003 [+0.000, +0.006]
+
+reproduced: ALL + (b) matches results/processbench_protocol.csv on every row (GSM8K mean F1 42.8)
+
+## GSM8K-chosen threshold: F1 (acc erroneous / acc correct)
+
+| error score | step rule | gsm8k | math | olympiadbench | omnimath | pooled | mean F1 |
+|---|---|---|---|---|---|---|---|
+| ALL | (b) | 57.4 (42.0 / 90.7) | 42.5 (28.1 / 86.5) | 32.7 (23.8 / 52.3) | 38.7 (28.5 / 60.5) | 44.0 (30.9 / 76.5) | 42.8 |
+| ALL + PRM mean | (b) | 58.3 (43.0 / 90.7) | 43.0 (28.7 / 85.7) | 34.7 (24.9 / 57.7) | 38.4 (29.0 / 57.0) | 44.8 (31.7 / 76.9) | 43.6 |
+| ALL + PRM mean | (b) + PRM | 67.4 (54.6 / 88.1) | 57.6 (43.7 / 84.2) | 32.7 (23.3 / 55.0) | 37.9 (29.0 / 54.7) | 50.0 (37.6 / 74.6) | 48.9 |
+| ALL + PRM mean | (f') (b) + PRM + LP | 72.5 (60.4 / 90.7) | 54.7 (40.1 / 85.7) | 37.3 (27.5 / 57.7) | 41.2 (32.2 / 57.0) | 52.9 (40.3 / 76.9) | 51.4 |
+| ALL + PRM mean + LP mean | (b) | 58.4 (43.5 / 89.1) | 44.0 (29.9 / 82.7) | 34.2 (25.4 / 52.3) | 38.1 (29.0 / 55.8) | 44.9 (32.2 / 74.2) | 43.7 |
+| ALL + PRM mean + LP mean | (b) + PRM | 67.9 (55.1 / 88.6) | 58.2 (44.9 / 82.7) | 32.2 (23.3 / 52.3) | 38.5 (29.4 / 55.8) | 50.3 (38.1 / 74.0) | 49.2 |
+| ALL + PRM mean + LP mean | (f') (b) + PRM + LP | 72.5 (61.4 / 88.6) | 54.6 (40.7 / 82.7) | 36.5 (28.0 / 52.3) | 41.2 (32.7 / 55.8) | 52.7 (40.9 / 74.0) | 51.2 |
+
+## per-split threshold (upper bound): F1 (acc erroneous / acc correct)
+
+| error score | step rule | gsm8k | math | olympiadbench | omnimath | pooled | mean F1 |
+|---|---|---|---|---|---|---|---|
+| ALL | (b) | 57.4 (42.0 / 90.7) | 42.6 (28.1 / 88.0) | 34.0 (23.8 / 59.5) | 39.4 (28.0 / 66.3) | 44.3 (30.8 / 79.3) | 43.4 |
+| ALL + PRM mean | (b) | 58.3 (43.0 / 90.7) | 43.6 (28.7 / 90.2) | 35.4 (24.9 / 61.3) | 40.6 (27.6 / 76.7) | 45.3 (31.3 / 82.0) | 44.5 |
+| ALL + PRM mean | (b) + PRM | 67.4 (54.6 / 88.1) | 58.7 (46.7 / 78.9) | 33.0 (23.3 / 56.8) | 40.7 (28.5 / 70.9) | 50.8 (38.1 / 76.3) | 49.9 |
+| ALL + PRM mean | (f') (b) + PRM + LP | 72.5 (60.4 / 90.7) | 55.3 (40.1 / 88.7) | 38.0 (27.0 / 64.0) | 44.0 (30.8 / 76.7) | 53.6 (39.8 / 82.2) | 52.4 |
+| ALL + PRM mean + LP mean | (b) | 58.4 (43.5 / 89.1) | 44.3 (29.9 / 85.0) | 35.2 (24.9 / 60.4) | 41.1 (28.0 / 76.7) | 45.5 (31.8 / 79.9) | 44.8 |
+| ALL + PRM mean + LP mean | (b) + PRM | 67.9 (55.1 / 88.6) | 58.9 (44.3 / 88.0) | 33.0 (22.8 / 60.4) | 41.2 (28.5 / 74.4) | 51.2 (37.6 / 80.1) | 50.3 |
+| ALL + PRM mean + LP mean | (f') (b) + PRM + LP | 72.5 (61.4 / 88.6) | 55.1 (40.1 / 88.0) | 37.8 (27.5 / 60.4) | 44.1 (32.2 / 69.8) | 53.7 (40.5 / 79.3) | 52.4 |
+
+-> results/final_protocol.csv

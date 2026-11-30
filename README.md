@@ -377,6 +377,61 @@ and bootstrap as the all-splits tables; `results/ablation_with_B*.csv`, log `res
 - Likely reason: B reads the same 5 samples that the agreement and entropy features already use, so it adds little
   new information. RAG evidence (sources A, A2, B, C, D) is therefore a documented negative result for detection.
 
+## Final results
+
+Every number below is in `results/final_summary.csv` (key, value, interval and the result file it was read from;
+`tests/test_final_summary.py` checks each one against its source). All on our 1,300 sampled problems, CPU.
+
+**Best system.** Error score: ALL (Stage 4 + 7) + the mean Skywork-o1-Open-PRM-Qwen-2.5-1.5B step score. Step rule:
+variant (f′) = (b) + PRM + token log-prob features, logistic regression, first-error rule (`src/final_protocol.py`).
+
+Detection, process-error AUROC (logistic regression, 5-fold × 10 CV, bootstrap 95% CI):
+
+| | GSM8K | MATH | OlympiadBench | Omni-MATH | Pooled |
+|---|---|---|---|---|---|
+| ALL | 0.940 | 0.915 | 0.773 | 0.835 | 0.897 [0.877, 0.914] |
+| **ALL + PRM mean** | **0.961** | **0.924** | **0.816** | **0.869** | **0.916 [0.899, 0.931]** |
+| PRM mean alone | 0.903 | 0.865 | 0.807 | 0.839 | 0.854 |
+| Agreement alone | 0.922 | 0.857 | 0.675 | 0.713 | 0.836 |
+| Stage 3 alone | 0.894 | 0.774 | 0.640 | 0.757 | 0.777 |
+| SelfCheck-NLI-style | 0.838 | 0.749 | 0.607 | 0.593 | 0.733 |
+| Semantic entropy alone | 0.581 | 0.605 | 0.586 | 0.598 | 0.646 |
+
+Adding the log-prob mean as well gives 0.919 pooled (+0.003 [0.000, +0.006]). Fitted on three splits and tested on the
+fourth, ALL + PRM keeps 0.911 pooled (`results/transfer_loso.csv`).
+
+First-wrong-step localisation, exact match % on erroneous solutions (learned rows: mean over 10 fold seeds):
+
+| | GSM8K | MATH | OlympiadBench | Omni-MATH | Pooled |
+|---|---|---|---|---|---|
+| Chance | 20.8 | 18.1 | 13.1 | 14.4 | 16.6 |
+| Always middle step | 30.9 | 27.5 | 15.9 | 20.1 | 23.6 |
+| Stage 3 (forced) | 49.3 | 28.1 | 20.6 | 23.8 | 30.8 |
+| (b) learned | 46.3 | 33.1 | 27.6 | 30.5 | 34.6 |
+| (b) + PRM | 56.7 | 46.1 | 26.6 | 33.3 | 40.6 |
+| **(f′) (b) + PRM + LP** | **61.4** | 42.8 | **32.4** | **35.3** | **43.2** |
+
+ProcessBench protocol (flag if the error score exceeds a threshold chosen on GSM8K only, then the step rule; F1 of
+accuracy on erroneous and on correct solutions), mean F1 of the four splits: ALL + (b) 42.8; ALL + PRM with (b) + PRM
+48.9; **ALL + PRM with (f′) 51.4** (pooled 52.9: 40.3% of erroneous solutions flagged with the exact step, 76.9% of correct
+solutions not flagged). Choosing the threshold per split (an upper bound) gives 52.4. `results/final_protocol.csv`.
+
+Negative results: RAG evidence (sources A, A2, C, D) and source B add nothing to detection or localisation
+(ALL + B minus ALL −0.001 [−0.004, +0.002]); embedding step support adds nothing to localisation.
+
+**Limitations**
+
+- **Invisible steps.** 28.7% of first wrong steps have no key number and no SymPy-checkable equation; the best system
+  finds 18.4% of those exactly versus 53.2% of the visible ones, and no tested signal reliably closes that gap.
+- **Supervised in-distribution.** The error score and the localiser are trained by cross-validation on ProcessBench
+  labels; published PRMs are zero-shot. Our numbers are on a 1,300-problem sample, not the full 3,400.
+- **PRM training data undisclosed.** Skywork does not publish it, so overlap with these GSM8K / MATH test problems cannot
+  be ruled out (Skywork Community License, revision 98d6960).
+- **Retrieval audit.** The relevance verdicts for source D were made by Claude with the rubric and are not yet fully
+  hand-checked.
+- **Variant selection.** (f′) is the best of 8 localiser variants fixed in advance and evaluated on the same data
+  ((b), (e), (f), (g) and the same on (b) + PRM), so its lead over the others is slightly optimistic.
+
 ## Layout
 
 ```
