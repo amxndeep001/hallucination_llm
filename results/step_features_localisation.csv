@@ -1,0 +1,62 @@
+section,variant,group,n,exact_mean,exact_min,exact_max,within_one_mean
+localisation,(b),gsm8k,207,46.3,45.4,47.3,78.1
+localisation,(b),math,167,33.1,30.5,34.7,67.4
+localisation,(b),olympiadbench,189,27.6,26.5,28.0,52.9
+localisation,(b),omnimath,214,30.5,27.6,31.8,61.8
+localisation,(b),pooled,777,34.6,33.7,35.4,65.2
+localisation,(e) (b) + EMB,gsm8k,207,49.4,47.8,50.7,80.4
+localisation,(e) (b) + EMB,math,167,32.5,31.1,34.7,68.1
+localisation,(e) (b) + EMB,olympiadbench,189,27.1,25.9,28.6,54.2
+localisation,(e) (b) + EMB,omnimath,214,30.8,29.4,32.2,63.2
+localisation,(e) (b) + EMB,pooled,777,35.2,34.6,36.2,66.7
+localisation,(f) (b) + LP,gsm8k,207,52.7,51.2,54.1,75.3
+localisation,(f) (b) + LP,math,167,37.3,35.3,40.1,69.9
+localisation,(f) (b) + LP,olympiadbench,189,29.7,28.6,30.7,55.3
+localisation,(f) (b) + LP,omnimath,214,33.7,32.2,35.0,64.3
+localisation,(f) (b) + LP,pooled,777,38.5,37.3,39.1,66.3
+localisation,(g) (b) + EMB + LP,gsm8k,207,53.9,52.7,55.1,75.0
+localisation,(g) (b) + EMB + LP,math,167,37.1,34.7,38.3,69.9
+localisation,(g) (b) + EMB + LP,olympiadbench,189,30.4,28.0,31.7,56.0
+localisation,(g) (b) + EMB + LP,omnimath,214,33.6,31.3,36.4,65.0
+localisation,(g) (b) + EMB + LP,pooled,777,39.0,38.2,39.9,66.5
+localisation,(b) + PRM,gsm8k,207,56.7,55.1,58.5,83.8
+localisation,(b) + PRM,math,167,46.1,44.3,48.5,77.6
+localisation,(b) + PRM,olympiadbench,189,26.6,25.4,28.0,51.7
+localisation,(b) + PRM,omnimath,214,33.3,31.3,34.6,62.0
+localisation,(b) + PRM,pooled,777,40.6,39.8,41.7,68.7
+localisation,(e') (b) + PRM + EMB,gsm8k,207,55.9,54.6,57.5,83.4
+localisation,(e') (b) + PRM + EMB,math,167,44.8,41.9,47.3,77.3
+localisation,(e') (b) + PRM + EMB,olympiadbench,189,26.9,25.9,28.6,52.6
+localisation,(e') (b) + PRM + EMB,omnimath,214,33.1,30.8,35.0,61.5
+localisation,(e') (b) + PRM + EMB,pooled,777,40.2,39.1,41.1,68.6
+localisation,(f') (b) + PRM + LP,gsm8k,207,61.4,58.5,63.3,83.0
+localisation,(f') (b) + PRM + LP,math,167,42.8,39.5,44.3,72.0
+localisation,(f') (b) + PRM + LP,olympiadbench,189,32.4,30.7,35.4,58.3
+localisation,(f') (b) + PRM + LP,omnimath,214,35.3,33.2,36.9,64.4
+localisation,(f') (b) + PRM + LP,pooled,777,43.2,42.2,44.3,69.5
+localisation,(g') (b) + PRM + EMB + LP,gsm8k,207,61.5,58.9,63.3,82.3
+localisation,(g') (b) + PRM + EMB + LP,math,167,41.9,38.3,44.3,73.1
+localisation,(g') (b) + PRM + EMB + LP,olympiadbench,189,31.8,28.6,33.9,55.9
+localisation,(g') (b) + PRM + EMB + LP,omnimath,214,35.8,34.1,37.4,64.8
+localisation,(g') (b) + PRM + EMB + LP,pooled,777,43.0,42.3,44.1,69.1
+"exact, invisible true step",(b),pooled,223,13.9,,,
+"exact, visible true step",(b),pooled,554,42.9,,,
+"exact, invisible true step",(e) (b) + EMB,pooled,223,13.8,,,
+"exact, visible true step",(e) (b) + EMB,pooled,554,43.8,,,
+"exact, invisible true step",(f) (b) + LP,pooled,223,13.5,,,
+"exact, visible true step",(f) (b) + LP,pooled,554,48.6,,,
+"exact, invisible true step",(g) (b) + EMB + LP,pooled,223,14.1,,,
+"exact, visible true step",(g) (b) + EMB + LP,pooled,554,49.0,,,
+"exact, invisible true step",(b) + PRM,pooled,223,16.9,,,
+"exact, visible true step",(b) + PRM,pooled,554,50.2,,,
+"exact, invisible true step",(e') (b) + PRM + EMB,pooled,223,16.7,,,
+"exact, visible true step",(e') (b) + PRM + EMB,pooled,554,49.7,,,
+"exact, invisible true step",(f') (b) + PRM + LP,pooled,223,18.4,,,
+"exact, visible true step",(f') (b) + PRM + LP,pooled,554,53.2,,,
+"exact, invisible true step",(g') (b) + PRM + EMB + LP,pooled,223,19.2,,,
+"exact, visible true step",(g') (b) + PRM + EMB + LP,pooled,554,52.6,,,
+transfer (leave one split out),(f') (b) + PRM + LP,gsm8k,207,54.6,,,76.3
+transfer (leave one split out),(f') (b) + PRM + LP,math,167,38.9,,,72.5
+transfer (leave one split out),(f') (b) + PRM + LP,olympiadbench,189,30.7,,,55.6
+transfer (leave one split out),(f') (b) + PRM + LP,omnimath,214,29.9,,,60.3
+transfer (leave one split out),(f') (b) + PRM + LP,pooled,777,38.6,,,66.0
