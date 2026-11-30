@@ -19,6 +19,9 @@ import argparse, json, os, random, re, time
 from fractions import Fraction
 
 SYSTEM_PROMPT = "Please reason step by step, and put your final answer within \\boxed{}."
+# Revision of Qwen/Qwen2.5-Math-1.5B-Instruct. INFERRED: Stage 2 did not pin it when the samples were made (October
+# 2026); this commit has been the Hub main since 2024-09-23 (huggingface_hub.list_repo_commits), so it is what was loaded.
+MODEL_REVISION = "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35"
 
 
 # ---------------------------------------------------------------- answers
@@ -83,7 +86,7 @@ class MockBackend:
 
 
 class HFBackend:
-    def __init__(self, model_name, temperature, top_p, max_new_tokens):
+    def __init__(self, model_name, temperature, top_p, max_new_tokens, revision=None):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.torch = torch
@@ -91,11 +94,11 @@ class HFBackend:
         if self.device == "cpu":
             print("WARNING: no GPU found. Sampling on CPU will be very slow; use a GPU (e.g. Colab).")
         dtype = torch.float16 if self.device == "cuda" else torch.float32
-        self.tok = AutoTokenizer.from_pretrained(model_name)
+        self.tok = AutoTokenizer.from_pretrained(model_name, revision=revision)
         self.tok.padding_side = "left"
         if self.tok.pad_token is None:
             self.tok.pad_token = self.tok.eos_token
-        self.model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype).to(self.device).eval()
+        self.model = AutoModelForCausalLM.from_pretrained(model_name, revision=revision, torch_dtype=dtype).to(self.device).eval()
         eos = self.model.generation_config.eos_token_id
         eos = eos if isinstance(eos, list) else [eos]
         eos = [e for e in eos if e is not None] + ([self.tok.eos_token_id] if self.tok.eos_token_id is not None else [])
@@ -151,6 +154,8 @@ def main():
     ap.add_argument("--output", required=True)
     ap.add_argument("--backend", default="hf", choices=["hf", "mock"])
     ap.add_argument("--model", default="Qwen/Qwen2.5-Math-1.5B-Instruct")
+    ap.add_argument("--revision", default=MODEL_REVISION,
+                    help="model revision (default: the recorded, inferred Stage 2 revision; 'main' for the latest)")
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--top-p", type=float, default=0.95)
@@ -167,7 +172,7 @@ def main():
     if a.backend == "hf":
         import torch
         torch.manual_seed(a.seed)
-        backend = HFBackend(a.model, a.temperature, a.top_p, a.max_new_tokens)
+        backend = HFBackend(a.model, a.temperature, a.top_p, a.max_new_tokens, a.revision)
     else:
         backend = MockBackend(a.seed)
 
