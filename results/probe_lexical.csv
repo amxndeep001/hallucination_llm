@@ -1,0 +1,57 @@
+control,method,setting,group,metric,value,low,high,interval_type,n
+lexical,(f'),,gsm8k,exact,61.4,58.5,63.3,seed range,207
+lexical,(f'),,gsm8k,within_one,83.0,81.2,84.5,seed range,207
+lexical,(f'),,math,exact,42.8,39.5,44.3,seed range,167
+lexical,(f'),,math,within_one,72.0,70.1,73.7,seed range,167
+lexical,(f'),,olympiadbench,exact,32.4,30.7,35.4,seed range,189
+lexical,(f'),,olympiadbench,within_one,58.3,57.1,59.8,seed range,189
+lexical,(f'),,omnimath,exact,35.3,33.2,36.9,seed range,214
+lexical,(f'),,omnimath,within_one,64.4,63.1,65.9,seed range,214
+lexical,(f'),,pooled,exact,43.2,42.2,44.3,seed range,777
+lexical,(f'),,pooled,within_one,69.5,68.9,70.1,seed range,777
+lexical,(f'),,invisible,exact,18.4,17.5,19.7,seed range,223
+lexical,(f'),,invisible,within_one,58.1,56.1,59.6,seed range,223
+lexical,(f'),,visible,exact,53.2,52.2,54.3,seed range,554
+lexical,(f'),,visible,within_one,74.1,73.5,74.9,seed range,554
+lexical,(f') + probe,mid_mean,gsm8k,exact,66.5,62.3,68.6,seed range,207
+lexical,(f') + probe,mid_mean,gsm8k,within_one,83.5,81.6,85.5,seed range,207
+lexical,(f') + probe,mid_mean,math,exact,53.8,51.5,55.7,seed range,167
+lexical,(f') + probe,mid_mean,math,within_one,76.9,74.9,79.0,seed range,167
+lexical,(f') + probe,mid_mean,olympiadbench,exact,41.3,39.7,42.3,seed range,189
+lexical,(f') + probe,mid_mean,olympiadbench,within_one,63.1,61.4,64.0,seed range,189
+lexical,(f') + probe,mid_mean,omnimath,exact,45.9,44.4,48.6,seed range,214
+lexical,(f') + probe,mid_mean,omnimath,within_one,71.9,69.2,73.8,seed range,214
+lexical,(f') + probe,mid_mean,pooled,exact,52.0,50.6,53.0,seed range,777
+lexical,(f') + probe,mid_mean,pooled,within_one,73.9,73.2,74.5,seed range,777
+lexical,(f') + probe,mid_mean,invisible,exact,34.1,31.8,36.3,seed range,223
+lexical,(f') + probe,mid_mean,invisible,within_one,63.0,61.9,64.6,seed range,223
+lexical,(f') + probe,mid_mean,visible,exact,59.1,57.8,60.1,seed range,554
+lexical,(f') + probe,mid_mean,visible,within_one,78.3,77.4,79.2,seed range,554
+lexical,lexical alone,lexical,gsm8k,exact,36.4,33.8,38.2,seed range,207
+lexical,lexical alone,lexical,gsm8k,within_one,64.1,62.8,65.2,seed range,207
+lexical,lexical alone,lexical,math,exact,30.2,28.1,31.7,seed range,167
+lexical,lexical alone,lexical,math,within_one,63.4,61.7,66.5,seed range,167
+lexical,lexical alone,lexical,olympiadbench,exact,22.6,19.6,25.4,seed range,189
+lexical,lexical alone,lexical,olympiadbench,within_one,47.1,45.5,48.7,seed range,189
+lexical,lexical alone,lexical,omnimath,exact,22.9,22.0,24.3,seed range,214
+lexical,lexical alone,lexical,omnimath,within_one,55.7,53.3,57.0,seed range,214
+lexical,lexical alone,lexical,pooled,exact,28.0,27.0,28.7,seed range,777
+lexical,lexical alone,lexical,pooled,within_one,57.5,56.6,58.2,seed range,777
+lexical,lexical alone,lexical,invisible,exact,31.3,28.7,33.2,seed range,223
+lexical,lexical alone,lexical,invisible,within_one,64.3,61.9,65.9,seed range,223
+lexical,lexical alone,lexical,visible,exact,26.7,25.6,27.4,seed range,554
+lexical,lexical alone,lexical,visible,within_one,54.7,53.6,56.0,seed range,554
+lexical,(f') + lexical,lexical,gsm8k,exact,62.9,61.4,65.2,seed range,207
+lexical,(f') + lexical,lexical,gsm8k,within_one,81.1,79.7,82.6,seed range,207
+lexical,(f') + lexical,lexical,math,exact,45.8,43.1,49.1,seed range,167
+lexical,(f') + lexical,lexical,math,within_one,75.0,73.1,76.6,seed range,167
+lexical,(f') + lexical,lexical,olympiadbench,exact,35.9,34.4,37.6,seed range,189
+lexical,(f') + lexical,lexical,olympiadbench,within_one,56.8,54.0,59.8,seed range,189
+lexical,(f') + lexical,lexical,omnimath,exact,35.2,33.6,36.4,seed range,214
+lexical,(f') + lexical,lexical,omnimath,within_one,64.7,62.6,66.4,seed range,214
+lexical,(f') + lexical,lexical,pooled,exact,45.0,43.8,46.3,seed range,777
+lexical,(f') + lexical,lexical,pooled,within_one,69.3,67.7,70.9,seed range,777
+lexical,(f') + lexical,lexical,invisible,exact,24.2,22.4,26.0,seed range,223
+lexical,(f') + lexical,lexical,invisible,within_one,60.7,58.3,62.8,seed range,223
+lexical,(f') + lexical,lexical,visible,exact,53.4,52.0,54.7,seed range,554
+lexical,(f') + lexical,lexical,visible,within_one,72.8,70.6,74.7,seed range,554

@@ -1,0 +1,34 @@
+===== Nested selection over the four probe settings (inner 5-fold picks the setting by (f') + probe exact match)
+PRE-REGISTERED READING: the gain is "not a shortcut" if (f') + probe still improves exact match by at least +4 points pooled over (f'), with the paired interval above zero on at least 8 of 10 seeds, under leave-one-generator-out AND the lexical control reaches less than half of the hidden-state gain.
+  seed 0: done
+  seed 1: done
+  seed 2: done
+  seed 3: done
+  seed 4: done
+  seed 5: done
+  seed 6: done
+  seed 7: done
+  seed 8: done
+  seed 9: done
+
+chosen setting over 50 outer folds: layer 19, last token 0, layer 19, mean 49, layer 28, last token 0, layer 28, mean 1; best fixed setting: layer 19, mean
+
+## Exact / within one %, mean over fold seeds 0-9
+
+| system | gsm8k | math | olympiadbench | omnimath | pooled | invisible | visible |
+|---|---|---|---|---|---|---|---|
+| (f') | 61.4 / 83.0 | 42.8 / 72.0 | 32.4 / 58.3 | 35.3 / 64.4 | 43.2 / 69.5 | 18.4 / 58.1 | 53.2 / 74.1 |
+| (f') + probe, nested-selected setting | 66.5 / 83.4 | 53.8 / 76.8 | 41.3 / 63.1 | 45.6 / 71.7 | 51.9 / 73.8 | 34.0 / 62.9 | 59.1 / 78.2 |
+| (f') + probe [layer 19, last token] | 61.6 / 82.1 | 49.9 / 76.3 | 36.4 / 60.4 | 42.6 / 70.8 | 47.7 / 72.5 | 30.9 / 59.8 | 54.5 / 77.6 |
+| (f') + probe [layer 19, mean] | 66.5 / 83.5 | 53.8 / 76.9 | 41.3 / 63.1 | 45.9 / 71.9 | 52.0 / 73.9 | 34.1 / 63.0 | 59.1 / 78.3 |
+| (f') + probe [layer 28, last token] | 61.4 / 79.3 | 50.4 / 74.6 | 34.9 / 58.3 | 42.9 / 70.0 | 47.5 / 70.6 | 27.7 / 56.2 | 55.5 / 76.4 |
+| (f') + probe [layer 28, mean] | 64.9 / 81.5 | 51.7 / 75.1 | 38.8 / 58.5 | 42.1 / 69.4 | 49.4 / 71.2 | 29.7 / 58.6 | 57.4 / 76.3 |
+
+## Paired, exact, points (seeds with CI > 0, CI < 0)
+
+| comparison | gsm8k | math | olympiadbench | omnimath | pooled | invisible | visible |
+|---|---|---|---|---|---|---|---|
+| optimism: layer 19, mean minus nested | +0.0 (0) | +0.0 (0) | +0.1 (0) | +0.3 (0) | +0.1 (0) | +0.1 (0) | +0.1 (0) |
+| nested minus (f') | +5.0 (3) | +11.0 (10) | +8.8 (9) | +10.3 (9) | +8.7 (10) | +15.6 (10) | +5.9 (10) |
+-> results/probe_nested.csv
+-> results/probe_nested_delta.csv

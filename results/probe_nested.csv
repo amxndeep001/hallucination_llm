@@ -1,0 +1,89 @@
+control,method,setting,group,metric,value,low,high,interval_type,n
+nested settings,(f'),,gsm8k,exact,61.4,58.5,63.3,seed range,207
+nested settings,(f'),,gsm8k,within_one,83.0,81.2,84.5,seed range,207
+nested settings,(f'),,math,exact,42.8,39.5,44.3,seed range,167
+nested settings,(f'),,math,within_one,72.0,70.1,73.7,seed range,167
+nested settings,(f'),,olympiadbench,exact,32.4,30.7,35.4,seed range,189
+nested settings,(f'),,olympiadbench,within_one,58.3,57.1,59.8,seed range,189
+nested settings,(f'),,omnimath,exact,35.3,33.2,36.9,seed range,214
+nested settings,(f'),,omnimath,within_one,64.4,63.1,65.9,seed range,214
+nested settings,(f'),,pooled,exact,43.2,42.2,44.3,seed range,777
+nested settings,(f'),,pooled,within_one,69.5,68.9,70.1,seed range,777
+nested settings,(f'),,invisible,exact,18.4,17.5,19.7,seed range,223
+nested settings,(f'),,invisible,within_one,58.1,56.1,59.6,seed range,223
+nested settings,(f'),,visible,exact,53.2,52.2,54.3,seed range,554
+nested settings,(f'),,visible,within_one,74.1,73.5,74.9,seed range,554
+nested settings,"(f') + probe, nested-selected setting",nested,gsm8k,exact,66.5,62.3,68.6,seed range,207
+nested settings,"(f') + probe, nested-selected setting",nested,gsm8k,within_one,83.4,81.6,85.5,seed range,207
+nested settings,"(f') + probe, nested-selected setting",nested,math,exact,53.8,51.5,55.7,seed range,167
+nested settings,"(f') + probe, nested-selected setting",nested,math,within_one,76.8,74.9,79.0,seed range,167
+nested settings,"(f') + probe, nested-selected setting",nested,olympiadbench,exact,41.3,39.7,42.3,seed range,189
+nested settings,"(f') + probe, nested-selected setting",nested,olympiadbench,within_one,63.1,60.8,64.0,seed range,189
+nested settings,"(f') + probe, nested-selected setting",nested,omnimath,exact,45.6,43.0,48.6,seed range,214
+nested settings,"(f') + probe, nested-selected setting",nested,omnimath,within_one,71.7,69.2,73.4,seed range,214
+nested settings,"(f') + probe, nested-selected setting",nested,pooled,exact,51.9,50.6,53.0,seed range,777
+nested settings,"(f') + probe, nested-selected setting",nested,pooled,within_one,73.8,73.2,74.5,seed range,777
+nested settings,"(f') + probe, nested-selected setting",nested,invisible,exact,34.0,31.8,36.3,seed range,223
+nested settings,"(f') + probe, nested-selected setting",nested,invisible,within_one,62.9,61.9,64.6,seed range,223
+nested settings,"(f') + probe, nested-selected setting",nested,visible,exact,59.1,57.8,60.1,seed range,554
+nested settings,"(f') + probe, nested-selected setting",nested,visible,within_one,78.2,77.4,79.2,seed range,554
+nested settings,"(f') + probe, fixed setting",mid_last,gsm8k,exact,61.6,59.4,64.3,seed range,207
+nested settings,"(f') + probe, fixed setting",mid_last,gsm8k,within_one,82.1,80.2,83.6,seed range,207
+nested settings,"(f') + probe, fixed setting",mid_last,math,exact,49.9,48.5,51.5,seed range,167
+nested settings,"(f') + probe, fixed setting",mid_last,math,within_one,76.3,73.1,78.4,seed range,167
+nested settings,"(f') + probe, fixed setting",mid_last,olympiadbench,exact,36.4,35.4,38.1,seed range,189
+nested settings,"(f') + probe, fixed setting",mid_last,olympiadbench,within_one,60.4,58.7,61.9,seed range,189
+nested settings,"(f') + probe, fixed setting",mid_last,omnimath,exact,42.6,39.3,46.7,seed range,214
+nested settings,"(f') + probe, fixed setting",mid_last,omnimath,within_one,70.8,68.2,73.8,seed range,214
+nested settings,"(f') + probe, fixed setting",mid_last,pooled,exact,47.7,46.6,48.6,seed range,777
+nested settings,"(f') + probe, fixed setting",mid_last,pooled,within_one,72.5,71.4,73.6,seed range,777
+nested settings,"(f') + probe, fixed setting",mid_last,invisible,exact,30.9,28.7,33.2,seed range,223
+nested settings,"(f') + probe, fixed setting",mid_last,invisible,within_one,59.8,57.8,62.3,seed range,223
+nested settings,"(f') + probe, fixed setting",mid_last,visible,exact,54.5,53.6,55.4,seed range,554
+nested settings,"(f') + probe, fixed setting",mid_last,visible,within_one,77.6,76.2,78.5,seed range,554
+nested settings,"(f') + probe, fixed setting",mid_mean,gsm8k,exact,66.5,62.3,68.6,seed range,207
+nested settings,"(f') + probe, fixed setting",mid_mean,gsm8k,within_one,83.5,81.6,85.5,seed range,207
+nested settings,"(f') + probe, fixed setting",mid_mean,math,exact,53.8,51.5,55.7,seed range,167
+nested settings,"(f') + probe, fixed setting",mid_mean,math,within_one,76.9,74.9,79.0,seed range,167
+nested settings,"(f') + probe, fixed setting",mid_mean,olympiadbench,exact,41.3,39.7,42.3,seed range,189
+nested settings,"(f') + probe, fixed setting",mid_mean,olympiadbench,within_one,63.1,61.4,64.0,seed range,189
+nested settings,"(f') + probe, fixed setting",mid_mean,omnimath,exact,45.9,44.4,48.6,seed range,214
+nested settings,"(f') + probe, fixed setting",mid_mean,omnimath,within_one,71.9,69.2,73.8,seed range,214
+nested settings,"(f') + probe, fixed setting",mid_mean,pooled,exact,52.0,50.6,53.0,seed range,777
+nested settings,"(f') + probe, fixed setting",mid_mean,pooled,within_one,73.9,73.2,74.5,seed range,777
+nested settings,"(f') + probe, fixed setting",mid_mean,invisible,exact,34.1,31.8,36.3,seed range,223
+nested settings,"(f') + probe, fixed setting",mid_mean,invisible,within_one,63.0,61.9,64.6,seed range,223
+nested settings,"(f') + probe, fixed setting",mid_mean,visible,exact,59.1,57.8,60.1,seed range,554
+nested settings,"(f') + probe, fixed setting",mid_mean,visible,within_one,78.3,77.4,79.2,seed range,554
+nested settings,"(f') + probe, fixed setting",fin_last,gsm8k,exact,61.4,58.0,63.3,seed range,207
+nested settings,"(f') + probe, fixed setting",fin_last,gsm8k,within_one,79.3,77.8,80.7,seed range,207
+nested settings,"(f') + probe, fixed setting",fin_last,math,exact,50.4,47.9,52.1,seed range,167
+nested settings,"(f') + probe, fixed setting",fin_last,math,within_one,74.6,73.1,76.6,seed range,167
+nested settings,"(f') + probe, fixed setting",fin_last,olympiadbench,exact,34.9,31.7,37.0,seed range,189
+nested settings,"(f') + probe, fixed setting",fin_last,olympiadbench,within_one,58.3,56.1,59.8,seed range,189
+nested settings,"(f') + probe, fixed setting",fin_last,omnimath,exact,42.9,40.7,45.3,seed range,214
+nested settings,"(f') + probe, fixed setting",fin_last,omnimath,within_one,70.0,68.7,72.0,seed range,214
+nested settings,"(f') + probe, fixed setting",fin_last,pooled,exact,47.5,45.6,49.0,seed range,777
+nested settings,"(f') + probe, fixed setting",fin_last,pooled,within_one,70.6,69.9,71.6,seed range,777
+nested settings,"(f') + probe, fixed setting",fin_last,invisible,exact,27.7,25.6,30.5,seed range,223
+nested settings,"(f') + probe, fixed setting",fin_last,invisible,within_one,56.2,54.7,59.2,seed range,223
+nested settings,"(f') + probe, fixed setting",fin_last,visible,exact,55.5,53.4,56.9,seed range,554
+nested settings,"(f') + probe, fixed setting",fin_last,visible,within_one,76.4,75.5,77.6,seed range,554
+nested settings,"(f') + probe, fixed setting",fin_mean,gsm8k,exact,64.9,63.3,66.7,seed range,207
+nested settings,"(f') + probe, fixed setting",fin_mean,gsm8k,within_one,81.5,80.2,83.1,seed range,207
+nested settings,"(f') + probe, fixed setting",fin_mean,math,exact,51.7,50.3,54.5,seed range,167
+nested settings,"(f') + probe, fixed setting",fin_mean,math,within_one,75.1,74.3,77.8,seed range,167
+nested settings,"(f') + probe, fixed setting",fin_mean,olympiadbench,exact,38.8,37.0,40.2,seed range,189
+nested settings,"(f') + probe, fixed setting",fin_mean,olympiadbench,within_one,58.5,57.1,59.3,seed range,189
+nested settings,"(f') + probe, fixed setting",fin_mean,omnimath,exact,42.1,40.7,44.4,seed range,214
+nested settings,"(f') + probe, fixed setting",fin_mean,omnimath,within_one,69.4,68.2,70.6,seed range,214
+nested settings,"(f') + probe, fixed setting",fin_mean,pooled,exact,49.4,48.6,50.2,seed range,777
+nested settings,"(f') + probe, fixed setting",fin_mean,pooled,within_one,71.2,70.8,71.8,seed range,777
+nested settings,"(f') + probe, fixed setting",fin_mean,invisible,exact,29.7,26.9,32.7,seed range,223
+nested settings,"(f') + probe, fixed setting",fin_mean,invisible,within_one,58.6,56.1,60.5,seed range,223
+nested settings,"(f') + probe, fixed setting",fin_mean,visible,exact,57.4,56.3,58.3,seed range,554
+nested settings,"(f') + probe, fixed setting",fin_mean,visible,within_one,76.3,75.1,77.4,seed range,554
+nested settings,times chosen,mid_last,pooled,count,0,,,,50
+nested settings,times chosen,mid_mean,pooled,count,49,,,,50
+nested settings,times chosen,fin_last,pooled,count,0,,,,50
+nested settings,times chosen,fin_mean,pooled,count,1,,,,50
