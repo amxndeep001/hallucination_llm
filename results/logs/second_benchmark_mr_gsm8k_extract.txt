@@ -1,0 +1,108 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: no GPU found. Sampling on CPU will be very slow; use a GPU (e.g. Colab).
+140 problems, 20 already done, 136 to do
+  2/136 problems | 2.1 min elapsed | ETA 139.6 min
+  4/136 problems | 3.5 min elapsed | ETA 115.4 min
+  6/136 problems | 4.9 min elapsed | ETA 105.1 min
+  8/136 problems | 14.3 min elapsed | ETA 228.8 min
+  10/136 problems | 16.7 min elapsed | ETA 210.0 min
+  12/136 problems | 19.0 min elapsed | ETA 196.7 min
+  14/136 problems | 20.8 min elapsed | ETA 181.1 min
+  16/136 problems | 23.0 min elapsed | ETA 172.6 min
+  18/136 problems | 24.1 min elapsed | ETA 157.9 min
+  20/136 problems | 25.6 min elapsed | ETA 148.8 min
+  22/136 problems | 28.1 min elapsed | ETA 145.5 min
+  24/136 problems | 32.4 min elapsed | ETA 151.0 min
+  26/136 problems | 33.9 min elapsed | ETA 143.3 min
+  28/136 problems | 38.5 min elapsed | ETA 148.6 min
+  30/136 problems | 43.1 min elapsed | ETA 152.2 min
+  32/136 problems | 45.0 min elapsed | ETA 146.2 min
+  34/136 problems | 48.2 min elapsed | ETA 144.5 min
+  36/136 problems | 49.6 min elapsed | ETA 137.7 min
+  38/136 problems | 51.4 min elapsed | ETA 132.4 min
+  40/136 problems | 54.9 min elapsed | ETA 131.9 min
+  42/136 problems | 57.1 min elapsed | ETA 127.9 min
+  44/136 problems | 61.5 min elapsed | ETA 128.6 min
+  46/136 problems | 64.9 min elapsed | ETA 126.9 min
+  48/136 problems | 67.3 min elapsed | ETA 123.4 min
+  50/136 problems | 94.6 min elapsed | ETA 162.7 min
+  52/136 problems | 100.8 min elapsed | ETA 162.8 min
+  54/136 problems | 102.1 min elapsed | ETA 155.0 min
+  56/136 problems | 158.2 min elapsed | ETA 226.0 min
+  58/136 problems | 171.0 min elapsed | ETA 230.0 min
+  60/136 problems | 172.2 min elapsed | ETA 218.1 min
+  62/136 problems | 176.7 min elapsed | ETA 210.9 min
+  64/136 problems | 181.0 min elapsed | ETA 203.6 min
+  66/136 problems | 183.3 min elapsed | ETA 194.4 min
+  68/136 problems | 187.9 min elapsed | ETA 187.9 min
+  70/136 problems | 192.8 min elapsed | ETA 181.8 min
+  72/136 problems | 194.4 min elapsed | ETA 172.8 min
+  74/136 problems | 196.5 min elapsed | ETA 164.6 min
+  76/136 problems | 199.3 min elapsed | ETA 157.3 min
+  78/136 problems | 201.5 min elapsed | ETA 149.8 min
+  80/136 problems | 202.7 min elapsed | ETA 141.9 min
+  82/136 problems | 205.7 min elapsed | ETA 135.5 min
+  84/136 problems | 207.9 min elapsed | ETA 128.7 min
+  86/136 problems | 213.5 min elapsed | ETA 124.1 min
+  88/136 problems | 273.5 min elapsed | ETA 149.2 min
+  90/136 problems | 278.0 min elapsed | ETA 142.1 min
+  92/136 problems | 279.5 min elapsed | ETA 133.7 min
+  94/136 problems | 282.2 min elapsed | ETA 126.1 min
+  96/136 problems | 285.9 min elapsed | ETA 119.1 min
+  98/136 problems | 289.9 min elapsed | ETA 112.4 min
+  100/136 problems | 291.5 min elapsed | ETA 104.9 min
+  102/136 problems | 292.9 min elapsed | ETA 97.6 min
+  104/136 problems | 295.8 min elapsed | ETA 91.0 min
+  106/136 problems | 297.3 min elapsed | ETA 84.2 min
+  108/136 problems | 299.1 min elapsed | ETA 77.5 min
+  110/136 problems | 300.2 min elapsed | ETA 71.0 min
+  112/136 problems | 302.0 min elapsed | ETA 64.7 min
+  114/136 problems | 304.2 min elapsed | ETA 58.7 min
+  116/136 problems | 306.2 min elapsed | ETA 52.8 min
+  118/136 problems | 311.1 min elapsed | ETA 47.5 min
+  120/136 problems | 312.3 min elapsed | ETA 41.6 min
+  122/136 problems | 315.1 min elapsed | ETA 36.2 min
+  124/136 problems | 317.4 min elapsed | ETA 30.7 min
+  126/136 problems | 318.9 min elapsed | ETA 25.3 min
+  128/136 problems | 320.8 min elapsed | ETA 20.1 min
+  130/136 problems | 323.2 min elapsed | ETA 14.9 min
+  132/136 problems | 325.6 min elapsed | ETA 9.9 min
+  134/136 problems | 327.8 min elapsed | ETA 4.9 min
+  136/136 problems | 330.2 min elapsed | ETA 0.0 min
+done -> data/processed/sb_mr_gsm8k_samples.jsonl
+stage 2 wall time 19822 s
+mr_gsm8k: 140 solutions, 136 to do; device cpu, fp32
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2492.16it/s]
+  10/136: PRM 132 s, Qwen 138 s (26.92 s per solution, 276 tokens per solution)
+  20/136: PRM 694 s, Qwen 1559 s (112.68 s per solution, 277 tokens per solution)
+  30/136: PRM 743 s, Qwen 1614 s (78.55 s per solution, 268 tokens per solution)
+  40/136: PRM 779 s, Qwen 1656 s (60.88 s per solution, 279 tokens per solution)
+  50/136: PRM 912 s, Qwen 1802 s (54.28 s per solution, 284 tokens per solution)
+  60/136: PRM 4383 s, Qwen 7473 s (197.60 s per solution, 279 tokens per solution)
+  70/136: PRM 10658 s, Qwen 12179 s (326.24 s per solution, 285 tokens per solution)
+  80/136: PRM 14748 s, Qwen 20295 s (438.03 s per solution, 281 tokens per solution)
+  90/136: PRM 20541 s, Qwen 29273 s (553.49 s per solution, 283 tokens per solution)
+  100/136: PRM 23231 s, Qwen 33897 s (571.29 s per solution, 287 tokens per solution)
+  110/136: PRM 30355 s, Qwen 41473 s (652.98 s per solution, 283 tokens per solution)
+/opt/homebrew/Cellar/python@3.11/3.11.18/Frameworks/Python.framework/Versions/3.11/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+mr_gsm8k: 140 solutions, 22 to do; device cpu, fp32
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 2478.90it/s]
+  PRM 10/22: 11 s (1.05 s per solution)
+  PRM 20/22: 15 s (0.76 s per solution)
+  PRM 22/22: 16 s (0.72 s per solution)
+'(ReadTimeoutError("HTTPSConnectionPool(host='huggingface.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 16dd6667-e071-4faa-b0db-bc9eb4ee0642)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py
+Retrying in 1s [Retry 1/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 36d64ac0-6761-43ff-be16-4c7fa097c491)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py
+Retrying in 2s [Retry 2/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: a73fbdc5-9c66-44a4-bd77-b2faf9ede7f1)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py
+Retrying in 4s [Retry 3/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 3a48a7d3-bc52-4290-a7dc-c46c3e524e31)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py
+Retrying in 8s [Retry 4/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 6033b42d-8fbb-45f2-a44d-726e186dee7f)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py
+Retrying in 8s [Retry 5/5].
+'(MaxRetryError('HTTPSConnectionPool(host=\'huggingface.co\', port=443): Max retries exceeded with url: /Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py (Caused by NameResolutionError("HTTPSConnection(host=\'huggingface.co\', port=443): Failed to resolve \'huggingface.co\' ([Errno 8] nodename nor servname provided, or not known)"))'), '(Request ID: 85327e7e-3953-4ba6-bd0f-c39c230cc0ac)')' thrown while requesting HEAD https://huggingface.co/Qwen/Qwen2.5-Math-1.5B-Instruct/resolve/aafeb0fc6f22cbf0eaeed126eff8be45b0360a35/custom_generate/generate.py
+  Qwen 10/22: 7 s (0.73 s per solution, 270 tokens per solution)
+  Qwen 20/22: 13 s (0.67 s per solution, 259 tokens per solution)
+  Qwen 22/22: 15 s (0.68 s per solution, 253 tokens per solution)
+mr_gsm8k: s4 140, s3 140, s7 140, claims 1338
