@@ -1,0 +1,30 @@
+===== Verification: one-model-at-a-time forward pass vs the earlier extraction, 20 MR-GSM8K solutions
+ids: mr_gsm8k-17, mr_gsm8k-54, mr_gsm8k-96, mr_gsm8k-125, mr_gsm8k-128, mr_gsm8k-195, mr_gsm8k-209, mr_gsm8k-215, mr_gsm8k-228, mr_gsm8k-230, mr_gsm8k-233, mr_gsm8k-253, mr_gsm8k-279, mr_gsm8k-299, mr_gsm8k-312, mr_gsm8k-316, mr_gsm8k-368, mr_gsm8k-388, mr_gsm8k-409, mr_gsm8k-416
+
+## Features (exact equality per solution)
+
+| feature file | identical | of |
+|---|---|---|
+| PRM step scores | 20 | 20 |
+| token log-prob features (lp_mean, lp_min, lp_num_mean, lp_n_num, lp_delta) | 20 | 20 |
+| hidden states (4 matrices, float16) | 20 | 20 |  (max abs difference 0)
+
+## Frozen-model outputs on the earlier vs the recomputed features
+
+| output | values | identical | max abs difference |
+|---|---|---|---|
+| score ALL + PRM | 20 | yes | 0 |
+| score PRM alone | 20 | yes | 0 |
+| hazards (b) | 184 | yes | 0 |
+| hazards (b) + PRM | 184 | yes | 0 |
+| hazards (f') | 184 | yes | 0 |
+| probe log-odds | 184 | yes | 0 |
+| hazards (f') + probe | 184 | yes | 0 |
+| predicted first wrong step, (b) | 20 | yes | |
+| predicted first wrong step, (b) + PRM | 20 | yes | |
+| predicted first wrong step, (f') | 20 | yes | |
+| predicted first wrong step, always-middle | 20 | yes | |
+| predicted first wrong step, (f') + probe | 20 | yes | |
+| predicted first wrong step, PRM first below t | 20 | yes | |
+
+RESULT: all features and all probabilities are IDENTICAL

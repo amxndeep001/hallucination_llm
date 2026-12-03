@@ -1,0 +1,3 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+--- restart Thu Dec  3 22:22:43 IST 2026 after a stalled batch (swap thrash); resumes from 250 done
+`torch_dtype` is deprecated! Use `dtype` instead!

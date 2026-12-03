@@ -26,6 +26,14 @@ from stage1_preprocess import extract_equations, normalize, tag_step
 EXT = "data/external"
 P = "data/processed"
 BENCHES = ["mr_gsm8k", "hard2verify"]
+# mr_gsm8k_500: the originally planned seed-0 sample of 500 MR-GSM8K solutions (the committed 140 are a subset), in
+# its own sb_mr_gsm8k_500_* files so the committed 140-problem files stay unchanged
+EXTRA = {"mr_gsm8k_500": "mr_gsm8k"}
+ALL_BENCHES = BENCHES + list(EXTRA)
+
+
+def base(bench):
+    return EXTRA.get(bench, bench)
 MR_PATH = f"{EXT}/mr_gsm8k/MR-GSM8K.json"
 H2V_PATH = f"{EXT}/hard2verify/test.jsonl"
 PREFIX = re.compile(r"^\s*Step\s*\d+\s*:\s*")
@@ -88,6 +96,7 @@ def h2v_record(k, x):
 
 def load_raw(bench):
     """All records of a benchmark (raw format: problem, steps, label, final_answer_correct)."""
+    bench = base(bench)
     if bench == "mr_gsm8k":
         return [mr_record(k, x) for k, x in enumerate(json.load(open(MR_PATH, encoding="utf-8")))]
     if bench == "hard2verify":

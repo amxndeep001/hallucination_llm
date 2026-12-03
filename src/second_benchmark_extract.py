@@ -33,7 +33,7 @@ from collections import Counter
 import numpy as np
 import second_benchmark_data as d
 
-CAP = {"mr_gsm8k": 768, "hard2verify": 1024}
+CAP = {"mr_gsm8k": 768, "mr_gsm8k_500": 768, "hard2verify": 1024}
 # CPU time per problem (20-problem timing): MR-GSM8K 3.3 s forward + 46 s Stage 2 -> 500 problems ~6.9 h, over the
 # 2-hour budget, so a seed-0 class-balanced subset of the 500 is used (140 problems, ~1.9 h).
 REDUCED = {"mr_gsm8k": 140}
@@ -210,6 +210,31 @@ def derive(bench):
     print(f"{bench}: s4 {len(s4)}, s3 {len(s3)}, s7 {len(s7)}, claims {len(claims)}")
 
 
+def reuse(bench, source):
+    """Copy already-extracted Stage 2 samples, PRM, log-prob records and hidden shards of `source` for the ids in `bench`'s
+    sample (same ids, same settings), so only the remaining ids are extracted. Existing records are kept."""
+    import shutil
+    pa, ps = d.paths(bench), d.paths(source)
+    ids = {r["id"] for r in d.read_jsonl(pa["pb"])}
+    for k in ("samples", "prm", "lp"):
+        have = {r["id"] for r in d.read_jsonl(pa[k])} if os.path.exists(pa[k]) else set()
+        new = [r for r in d.read_jsonl(ps[k]) if r["id"] in ids and r["id"] not in have]
+        seen = set()
+        new = [r for r in new if not (r["id"] in seen or seen.add(r["id"]))]
+        with open(pa[k], "a", encoding="utf-8") as f:
+            for r in new:
+                f.write(json.dumps(r) + "\n")
+        print(f"{k}: {len(new)} records copied from {ps[k]}")
+    os.makedirs(pa["hidden"], exist_ok=True)
+    n = 0
+    for i in ids:
+        src, dst = f"{ps['hidden']}/{i}.npz", f"{pa['hidden']}/{i}.npz"
+        if os.path.exists(src) and not os.path.exists(dst):
+            shutil.copy2(src, dst)
+            n += 1
+    print(f"hidden: {n} shards copied from {ps['hidden']}")
+
+
 def package(bench, out=None):
     """Only the extracted features of the sampled ids; Stage 2 records without the (benchmark) problem text."""
     pa = d.paths(bench)
@@ -244,13 +269,14 @@ def package(bench, out=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "prepare", "samples", "forward", "derive", "package"])
-    ap.add_argument("--bench", choices=d.BENCHES)
+    ap.add_argument("cmd", choices=["fetch", "prepare", "samples", "forward", "derive", "package", "reuse"])
+    ap.add_argument("--bench", choices=d.ALL_BENCHES)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--n-max", type=int, default=0, help="prepare: seed-0 balanced subset of at most this many")
     ap.add_argument("--device", default="cpu", help="forward: cpu or cuda")
     ap.add_argument("--root", default=".", help="repository root (all paths are relative to it)")
     ap.add_argument("--out", default=None, help="package: output .tar.gz")
+    ap.add_argument("--source", default="mr_gsm8k", help="reuse: benchmark whose extracted records are copied")
     a = ap.parse_args()
     os.chdir(a.root)
     benches = [a.bench] if a.bench else d.BENCHES
@@ -262,6 +288,8 @@ if __name__ == "__main__":
         samples(a.bench, a.limit)
     elif a.cmd == "forward":
         forward(a.bench, a.limit, a.device)
+    elif a.cmd == "reuse":
+        reuse(a.bench, a.source)
     elif a.cmd == "package":
         package(a.bench, a.out)
     else:

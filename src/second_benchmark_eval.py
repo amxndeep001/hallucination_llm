@@ -53,7 +53,7 @@ SCORES = {"ALL": ALL, "ALL + PRM": fp.SCORES["ALL + PRM mean"]}
 T_ALL_PRM_FP = 0.4582                      # results/final_protocol.csv, ALL + PRM mean, (f'), GSM8K-chosen
 T_PRM_FLAG, T_PRM_STEP = 0.3421, 0.5348    # results/protocol_prm_alone.csv / protocol_prm_alone.COMMITTED_STEP_T
 COMMITTED_PROBE_MEAN_F1 = 57.5             # results/probe_protocol.csv
-NAMES = {"mr_gsm8k": "MR-GSM8K", "hard2verify": "Hard2Verify"}
+NAMES = {"mr_gsm8k": "MR-GSM8K", "mr_gsm8k_500": "MR-GSM8K (500)", "hard2verify": "Hard2Verify"}
 READING = ("PRE-REGISTERED READING: the probe \"transfers\" to a new benchmark if (f') + probe beats (f') by at least +3 "
            "points exact match with the paired interval above zero, and beats always-middle.")
 
@@ -255,7 +255,7 @@ def evaluate(bench, recs, sols, scores, steps, t_probe, log):
         log(f"| {a_m} minus {b_m} | " + " | ".join(cells) + " |")
 
     # breakdowns (descriptive)
-    key = "question_type" if bench == "mr_gsm8k" else "generator"
+    key = "question_type" if d.base(bench) == "mr_gsm8k" else "generator"
     log(f"\n## Exact match by {key.replace('_', ' ')} (descriptive)\n")
     log(f"| {key.replace('_', ' ')} | n erroneous | " + " | ".join(methods) + " |")
     log("|---|---|" + "---|" * len(methods))
@@ -376,6 +376,15 @@ if __name__ == "__main__":
         r, dl = evaluate(b, brecs, bsols, scores, steps, t_probe, log)
         all_rows += r
         all_deltas += dl
+    if "mr_gsm8k_500" in a.benches and os.path.exists("results/second_benchmark_delta.csv"):
+        log("\n# Earlier look (140 problems, a subset of the 500; committed results/second_benchmark_delta.csv), "
+            "kept for reference -- the 500-problem result above is the PRIMARY result\n")
+        log("| comparison | group | difference [95% CI] | n |")
+        log("|---|---|---|---|")
+        for r in csv.DictReader(open("results/second_benchmark_delta.csv", encoding="utf-8")):
+            if r["benchmark"] == "mr_gsm8k" and r["section"] == "localisation" and r["group"] == "erroneous":
+                log(f"| {r['method']} minus {r['vs']} | {r['group']} | {float(r['delta']):+.1f} [{float(r['ci_low']):+.1f}, "
+                    f"{float(r['ci_high']):+.1f}] | {r['n']} |")
     for path, rr in ((a.out, all_rows), (a.delta_out, all_deltas)):
         with open(path, "w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(rr[0]))

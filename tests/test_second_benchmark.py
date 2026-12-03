@@ -100,13 +100,23 @@ def test_real_files_when_present():
         assert len(h) == 200 and sum(r["label"] != -1 for r in h) == 158
         assert len({r["problem"] for r in h}) == 79
         assert all(len(r["step_labels"]) == len(r["steps"]) for r in h)
-    for b, n, n_err in (("mr_gsm8k", 140, 70), ("hard2verify", 200, 158)):
+    for b, n, n_err in (("mr_gsm8k", 140, 70), ("mr_gsm8k_500", 500, 250), ("hard2verify", 200, 158)):
         p = d.paths(b)["raw"]
         if os.path.exists(p):
             recs = d.read_jsonl(p)
             assert len(recs) == n and sum(r["label"] != -1 for r in recs) == n_err
             if os.path.exists("results/rag_full_sample.csv"):
                 assert not any(d.overlap(recs, d.our_problems()).values()), "a sampled problem overlaps our 1,300"
+
+
+def test_500_sample_contains_the_140_unchanged():
+    os.chdir(ROOT)
+    a, b = d.paths("mr_gsm8k")["pb"], d.paths("mr_gsm8k_500")["pb"]
+    if os.path.exists(a) and os.path.exists(b):
+        small = {r["id"]: r for r in d.read_jsonl(a)}
+        big = {r["id"]: r for r in d.read_jsonl(b)}
+        assert len(small) == 140 and len(big) == 500 and all(big.get(i) == r for i, r in small.items())
+    assert d.base("mr_gsm8k_500") == "mr_gsm8k" and d.base("hard2verify") == "hard2verify"
 
 
 def test_package_holds_only_features_and_no_problem_text():
