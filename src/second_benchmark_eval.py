@@ -53,6 +53,9 @@ SCORES = {"ALL": ALL, "ALL + PRM": fp.SCORES["ALL + PRM mean"]}
 T_ALL_PRM_FP = 0.4582                      # results/final_protocol.csv, ALL + PRM mean, (f'), GSM8K-chosen
 T_PRM_FLAG, T_PRM_STEP = 0.3421, 0.5348    # results/protocol_prm_alone.csv / protocol_prm_alone.COMMITTED_STEP_T
 COMMITTED_PROBE_MEAN_F1 = 57.5             # results/probe_protocol.csv
+# secondary reading, set before the Hard2Verify result was seen
+SECONDARY = {"hard2verify": "SECONDARY READING (set before the Hard2Verify result): on invisible first wrong steps, "
+                            "(f') + probe beats (f') by at least +4 points exact match with the paired interval above zero."}
 NAMES = {"mr_gsm8k": "MR-GSM8K", "mr_gsm8k_500": "MR-GSM8K (500)", "hard2verify": "Hard2Verify"}
 READING = ("PRE-REGISTERED READING: the probe \"transfers\" to a new benchmark if (f') + probe beats (f') by at least +3 "
            "points exact match with the paired interval above zero, and beats always-middle.")
@@ -192,6 +195,7 @@ def evaluate(bench, recs, sols, scores, steps, t_probe, log):
     log(f"\n# {name}: {len(recs)} solutions ({n_err} erroneous, {n_ok} correct)\n")
     row("sample", "", "all", "n_solutions", len(recs), n=len(recs))
     row("sample", "", "all", "n_erroneous", n_err, n=len(recs))
+    row("sample", "", "all", "n_correct", n_ok, n=len(recs))
 
     # solution-level AUROC
     log("## Solution-level AUROC [bootstrap 95% CI] (error = label != -1)\n")
@@ -345,6 +349,18 @@ def evaluate(bench, recs, sols, scores, steps, t_probe, log):
         + ("the whole step system is NOT distinguishable from always-middle on this benchmark"
            if near else "the step system stays above always-middle"))
     row("reading", "(f')", "erroneous", "near_always_middle", float(near), n=n_err)
+    # plain statement when the primary estimate is near zero (|difference| < 1 point of exact match)
+    if abs(dprobe["delta"]) < 1:
+        log(f"  NOTE: the point estimate {dprobe['delta']:+.1f} is NEAR ZERO (|difference| < 1 point)")
+    if bench in SECONDARY:
+        dinv = next(x for x in deltas if x["section"] == "localisation" and x["method"] == "(f') + probe"
+                    and x["vs"] == "(f')" and x["group"] == "invisible")
+        c3 = dinv["delta"] >= 4 and dinv["ci_low"] > 0
+        log(f"\n{SECONDARY[bench]}")
+        log(f"  (f') + probe minus (f') on invisible first wrong steps: {dinv['delta']:+.1f} [{dinv['ci_low']:+.1f}, "
+            f"{dinv['ci_high']:+.1f}], {dinv['n']} invisible erroneous solutions -> {'MET' if c3 else 'NOT MET'} "
+            "(needs >= +4 and lower bound > 0)")
+        row("reading", "(f') + probe", "invisible", "secondary_met", float(c3), n=dinv["n"])
     return rows, deltas
 
 

@@ -18,6 +18,11 @@ SOURCES = [
      "ci_high", "interval_type"),
     ("results/second_benchmark_500_delta.csv", ["benchmark", "section", "method", "vs", "group", "metric"], "delta",
      "ci_low", "ci_high", "95% CI"),
+    # Hard2Verify: all 200 solutions, features extracted on Colab (colab/hard2verify_colab.ipynb), evaluated here
+    ("results/second_benchmark_hard2verify.csv", ["benchmark", "section", "method", "group", "metric"], "value",
+     "ci_low", "ci_high", "interval_type"),
+    ("results/second_benchmark_hard2verify_delta.csv", ["benchmark", "section", "method", "vs", "group", "metric"],
+     "delta", "ci_low", "ci_high", "95% CI"),
 ]
 STATUS = {"results/second_benchmark.csv": "earlier look (140 problems)",
           "results/second_benchmark_delta.csv": "earlier look (140 problems)",
@@ -35,7 +40,8 @@ def build():
     for path, keys, vcol, lcol, hcol, itype in SOURCES:
         tag = {"results/second_benchmark_inspect.csv": "inspect", "results/second_benchmark.csv": "result",
                "results/second_benchmark_delta.csv": "delta", "results/second_benchmark_500.csv": "result",
-               "results/second_benchmark_500_delta.csv": "delta"}[path]
+               "results/second_benchmark_500_delta.csv": "delta", "results/second_benchmark_hard2verify.csv": "result",
+               "results/second_benchmark_hard2verify_delta.csv": "delta"}[path]
         for r in csv.DictReader(open(path, encoding="utf-8", newline="")):
             sel = {k: r[k] for k in keys}
             key = "second." + tag + "." + ".".join(slug(r[k]) for k in keys)
