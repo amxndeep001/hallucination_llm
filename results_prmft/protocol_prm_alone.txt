@@ -1,0 +1,26 @@
+===== ProcessBench protocol: Skywork PRM alone (no fitted model) next to our final rows
+NOTE: the PRM-alone rows fit no model: they use only two thresholds picked on GSM8K (the step threshold for 'first below t' and the error-flag threshold), so they are zero-shot except for those thresholds. Our rows (ALL + ...) are cross-validated models trained on ProcessBench labels, so the comparison favours ours somewhat.
+NOTE: PRM = Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B, revision 98d69606595eedbdbbbf0a7d28efdcd462ba6a67 (Skywork Community License); its training data is undisclosed.
+NOTE: our 1,300-problem sample of ProcessBench, not the full 3,400 problems; per-split threshold rows are upper bounds.
+
+error score 1 - mean PRM step score: pooled AUROC 0.868 [0.848, 0.887] (raw, no model); step threshold t = 0.8366 (GSM8K, as results/prm_feature_localisation.csv)
+
+## GSM8K-chosen threshold: F1 (acc erroneous / acc correct)
+
+| error score | step rule | trained on labels | gsm8k | math | olympiadbench | omnimath | pooled | mean F1 |
+|---|---|---|---|---|---|---|---|---|
+| PRM mean alone | PRM alone: first below t | thresholds only (GSM8K) | 65.8 (58.0 / 76.2) | 52.2 (48.5 / 56.4) | 37.3 (38.6 / 36.0) | 38.8 (42.1 / 36.0) | 51.0 (46.8 / 56.0) | 48.5 |
+| PRM mean alone | PRM alone: largest drop | thresholds only (GSM8K) | 66.6 (59.4 / 75.6) | 54.8 (53.3 / 56.4) | 39.5 (45.0 / 35.1) | 39.6 (43.9 / 36.0) | 52.8 (50.3 / 55.6) | 50.1 |
+| ALL | (b) | yes (CV) | 57.4 (42.0 / 90.7) | 42.5 (28.1 / 86.5) | 32.7 (23.8 / 52.3) | 38.7 (28.5 / 60.5) | 44.0 (30.9 / 76.5) | 42.8 |
+| ALL + PRM mean | (f') (b) + PRM + LP | yes (CV) | 72.5 (60.4 / 90.7) | 54.7 (40.1 / 85.7) | 37.3 (27.5 / 57.7) | 41.2 (32.2 / 57.0) | 52.9 (40.3 / 76.9) | 51.4 |
+
+## per-split threshold (upper bound): F1 (acc erroneous / acc correct)
+
+| error score | step rule | trained on labels | gsm8k | math | olympiadbench | omnimath | pooled | mean F1 |
+|---|---|---|---|---|---|---|---|---|
+| PRM mean alone | PRM alone: first below t | thresholds only (GSM8K) | 65.8 (58.0 / 76.2) | 57.2 (47.3 / 72.2) | 46.1 (35.4 / 65.8) | 45.1 (37.4 / 57.0) | 54.4 (44.5 / 69.8) | 53.6 |
+| PRM mean alone | PRM alone: largest drop | thresholds only (GSM8K) | 66.6 (59.4 / 75.6) | 60.5 (52.1 / 72.2) | 50.1 (38.1 / 73.0) | 46.2 (37.9 / 59.3) | 56.5 (46.7 / 71.5) | 55.8 |
+| ALL | (b) | yes (CV) | 57.4 (42.0 / 90.7) | 42.6 (28.1 / 88.0) | 34.0 (23.8 / 59.5) | 39.4 (28.0 / 66.3) | 44.3 (30.8 / 79.3) | 43.4 |
+| ALL + PRM mean | (f') (b) + PRM + LP | yes (CV) | 72.5 (60.4 / 90.7) | 55.3 (40.1 / 88.7) | 38.0 (27.0 / 64.0) | 44.0 (30.8 / 76.7) | 53.6 (39.8 / 82.2) | 52.4 |
+
+-> results_prmft/protocol_prm_alone.csv

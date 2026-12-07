@@ -1,0 +1,55 @@
+===== Skywork-o1-Open-PRM-Qwen-2.5-1.5B as a step signal (revision 98d6960, fp32, CPU; our step boundaries)
+step-level: 777 erroneous solutions; (b) and (b) + PRM over fold seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], first-error rule
+(b) reproduces results/step_localisation_seeds.csv (mean over seeds, every split and metric)
+
+## Localisation: exact / within one, % (learned rows: mean over 10 fold seeds [min, max])
+
+| method | gsm8k | math | olympiadbench | omnimath | pooled |
+|---|---|---|---|---|---|
+| PRM alone: largest drop | 64.7 / 81.2 | 56.3 / 74.9 | 46.6 / 61.4 | 45.3 / 65.0 | 53.2 / 70.5 |
+| PRM alone: first step below t = 0.8366 (GSM8K) | 59.4 / 75.4 | 49.7 / 73.1 | 40.2 / 59.8 | 42.1 / 65.9 | 47.9 / 68.5 |
+| (b) | 46.3 [45.4, 47.3] / 78.1 | 33.1 [30.5, 34.7] / 67.4 | 27.6 [26.5, 28.0] / 52.9 | 30.5 [27.6, 31.8] / 61.8 | 34.6 [33.7, 35.4] / 65.2 |
+| (b) + PRM | 62.9 [61.8, 63.8] / 82.6 | 62.3 [61.1, 62.9] / 81.5 | 42.3 [41.3, 43.4] / 63.9 | 51.2 [50.0, 52.8] / 75.3 | 54.5 [53.8, 55.2] / 75.8 |
+
+## Paired difference (b) + PRM minus (b), percentage points: mean over seeds [min, max]; seeds whose paired bootstrap CI is above / below zero; seed 0 CI
+
+| group | metric | mean [min, max] | CI > 0 | CI < 0 | seed 0 [95% CI] |
+|---|---|---|---|---|---|
+| gsm8k | exact | +16.6 [+14.5, +17.4] | 10/10 | 0/10 | +15.9 [+7.7, +23.7] |
+| gsm8k | within_one | +4.5 [+2.9, +5.3] | 0/10 | 0/10 | +4.3 [-1.9, +11.1] |
+| math | exact | +29.2 [+27.5, +31.1] | 10/10 | 0/10 | +31.1 [+22.2, +39.5] |
+| math | within_one | +14.1 [+12.0, +16.2] | 10/10 | 0/10 | +15.6 [+7.8, +23.4] |
+| olympiadbench | exact | +14.7 [+13.2, +15.9] | 10/10 | 0/10 | +14.3 [+6.3, +22.8] |
+| olympiadbench | within_one | +11.0 [+9.0, +12.7] | 10/10 | 0/10 | +10.1 [+1.6, +18.5] |
+| omnimath | exact | +20.7 [+18.7, +23.4] | 10/10 | 0/10 | +18.7 [+10.3, +26.6] |
+| omnimath | within_one | +13.5 [+11.7, +15.9] | 10/10 | 0/10 | +12.6 [+5.6, +20.1] |
+| pooled | exact | +20.0 [+19.2, +20.6] | 10/10 | 0/10 | +19.6 [+15.3, +23.6] |
+| pooled | within_one | +10.6 [+9.7, +11.7] | 10/10 | 0/10 | +10.4 [+6.9, +14.3] |
+
+## Exact match by visibility of the true first wrong step (pooled; learned rows mean over seeds)
+
+| method | invisible (n) | visible (n) |
+|---|---|---|
+| PRM alone: largest drop | 40.4 (223) | 58.3 (554) |
+| PRM alone: first step below t = 0.8366 (GSM8K) | 44.4 (223) | 49.3 (554) |
+| (b) | 13.9 (223) | 42.9 (554) |
+| (b) + PRM | 43.6 (223) | 58.9 (554) |
+  invisible: (b) + PRM minus (b), exact, seed 0: +29.6 [+22.0, +36.8]
+  visible: (b) + PRM minus (b), exact, seed 0: +15.5 [+10.6, +20.6]
+
+## Solution level: process-error AUROC [95% CI], logistic regression (RF in the CSV)
+
+| group | subset | PRM mean only | ALL | ALL + PRM mean | ALL + PRM minus ALL, paired [95% CI] |
+|---|---|---|---|---|---|
+| gsm8k | all | 0.904 [0.873, 0.931] | 0.940 [0.912, 0.965] | 0.970 [0.955, 0.983] | +0.030 [+0.014, +0.048] * |
+| math | all | 0.866 [0.822, 0.905] | 0.915 [0.879, 0.949] | 0.927 [0.894, 0.956] | +0.012 [-0.002, +0.028] |
+| olympiadbench | all | 0.845 [0.797, 0.892] | 0.773 [0.715, 0.827] | 0.851 [0.804, 0.894] | +0.078 [+0.042, +0.116] * |
+| omnimath | all | 0.806 [0.749, 0.859] | 0.835 [0.785, 0.884] | 0.869 [0.825, 0.910] | +0.033 [+0.006, +0.058] * |
+| pooled (gsm8k + math + olympiadbench + omnimath) | all | 0.868 [0.848, 0.887] | 0.897 [0.877, 0.914] | 0.923 [0.907, 0.937] | +0.026 [+0.017, +0.036] * |
+| math | hard | 0.847 [0.755, 0.924] | 0.783 [0.697, 0.863] | 0.825 [0.730, 0.904] | +0.042 [-0.044, +0.129] |
+| olympiadbench | hard | 0.863 [0.807, 0.916] | 0.709 [0.621, 0.792] | 0.839 [0.772, 0.900] | +0.130 [+0.068, +0.197] * |
+| omnimath | hard | 0.775 [0.701, 0.842] | 0.794 [0.722, 0.861] | 0.821 [0.752, 0.880] | +0.027 [-0.010, +0.065] |
+| pooled (gsm8k + math + olympiadbench + omnimath) | hard | 0.880 [0.853, 0.906] | 0.839 [0.803, 0.873] | 0.894 [0.868, 0.920] | +0.055 [+0.031, +0.079] * |
+-> results_prmft/prm_feature_localisation.csv
+-> results_prmft/prm_feature_auroc.csv
+-> results_prmft/prm_feature_delta.csv

@@ -71,7 +71,7 @@ if __name__ == "__main__":
         res = evaluate_set(matrix(recs, feats), y, "LR", boots)
         p[name], auc[name] = res["p"], (roc_auc_score(y, res["p"]), res["ci_low"], res["ci_high"])
     assert round(auc["ALL"][0], 3) == 0.897, auc["ALL"]
-    assert round(auc["ALL + PRM mean"][0], 3) == 0.916, auc["ALL + PRM mean"]
+    assert round(auc["ALL + PRM mean"][0], 3) == 0.923, auc["ALL + PRM mean"]
     d, lo, hi = paired_delta(y, p["ALL + PRM mean + LP mean"], p["ALL + PRM mean"], boots)
 
     err, _ = sl.load()

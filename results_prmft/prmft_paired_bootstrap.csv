@@ -1,0 +1,4 @@
+question,comparison,metric,a,b,diff,ci_low,ci_high,verdict
+Q1,ALL + PRM mean AUROC: our PRM minus Skywork,pooled AUROC,0.923,0.916,0.007,-0.001,0.015,
+Q2,ALL + PRM mean + (f') minus our PRM alone (first below t),"protocol F1, GSM8K-chosen thresholds, mean of 4 splits",59.1,48.5,10.6,7.8,13.4,adds something
+Q2,ALL + PRM mean + (f') minus our PRM alone (largest drop),"protocol F1, GSM8K-chosen thresholds, mean of 4 splits",59.1,50.1,9.0,6.1,11.9,adds something

@@ -24,7 +24,7 @@ import step_localisation_learned as sl
 
 P = "data/processed"
 SPLITS = ["gsm8k", "math", "olympiadbench", "omnimath"]
-COMMITTED_STEP_T = 0.5348
+COMMITTED_STEP_T = 0.8366
 NOTES = [
     "NOTE: the PRM-alone rows fit no model: they use only two thresholds picked on GSM8K (the step threshold for 'first "
     "below t' and the error-flag threshold), so they are zero-shot except for those thresholds. Our rows (ALL + ...) are "
