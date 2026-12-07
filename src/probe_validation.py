@@ -511,7 +511,7 @@ def control_protocol():
             recs.append(r)
     y = np.array([r["label"] != -1 for r in recs], dtype=int)
     p = evaluate_set(matrix(recs, fpm.SCORES["ALL + PRM mean"]), y, "LR", boot_idx(y))["p"]
-    assert round(roc_auc_score(y, p), 3) == 0.916
+    assert round(roc_auc_score(y, p), 3) == 0.923
     steps = {"(f')": run_fixed(sols, lambda s: s["F"], outer_folds(sols, 0))}
     for k in SETTINGS:
         steps[f"(f') + probe [{SETTING_NAMES[k]}]"] = run_probe(sols, HiddenProbe(load_hidden(f"{P}/step_hidden_states.npz", k)), 0)[1]
@@ -534,7 +534,7 @@ def control_protocol():
                                  "value": round(v, 1), "low": "", "high": "", "interval_type": "", "n": len(ss)})
             rows.append({"control": "protocol", "method": rule, "setting": mode, "group": "mean of 4 splits", "metric": "f1",
                          "value": round(float(np.mean(f1s)), 1), "low": "", "high": "", "interval_type": "", "n": len(ps)})
-    ref = next(r for r in csv.DictReader(open("results/final_protocol.csv", encoding="utf-8")) if r["kind"] == "protocol"
+    ref = next(r for r in csv.DictReader(open("results_prmft/final_protocol.csv", encoding="utf-8")) if r["kind"] == "protocol"
                and r["error_score"] == "ALL + PRM mean" and r["step_rule"] == "(f') (b) + PRM + LP"
                and r["threshold_mode"] == "GSM8K-chosen threshold" and r["group"] == "mean of 4 splits")
     mine = next(r for r in rows if r["method"] == "(f')" and r["setting"] == "GSM8K-chosen threshold" and r["group"] == "mean of 4 splits")

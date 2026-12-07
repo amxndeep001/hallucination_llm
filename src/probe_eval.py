@@ -283,7 +283,7 @@ if __name__ == "__main__":
     boots = boot_idx(y)
     base = fp.SCORES["ALL + PRM mean"]
     p_base = evaluate_set(matrix(recs, base), y, "LR", boots)["p"]
-    assert round(roc_auc_score(y, p_base), 3) == 0.916
+    assert round(roc_auc_score(y, p_base), 3) == 0.923
     by_id = {s["id"]: s for s in sols}
     full_H = H
     log("\n## Solution level: ALL + PRM mean + mean probe log-odds vs ALL + PRM mean (pooled, logistic regression)\n")
