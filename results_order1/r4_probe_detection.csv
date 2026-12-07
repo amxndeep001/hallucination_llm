@@ -1,0 +1,4 @@
+method,n_features,auroc,ci_low,ci_high,delta_vs_R3,delta_ci_low,delta_ci_high
+R3 (S7_TEXT + S4 + S3 + prm_mean + S7_LOGIT + LP3),26,0.9187,0.9021,0.9332,,,
+"R4 = R3 + probe_max (layer 19, mean pooling)",27,0.9235,0.9082,0.9375,0.0048,0.0013,0.0084
+"check: ALL + PRM mean + probe mean (committed 0.918, delta +0.002 [-0.001, +0.005])",,0.9184,,,,,

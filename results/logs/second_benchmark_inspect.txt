@@ -1,0 +1,41 @@
+===== Second benchmark: steps 0 and 1
+## Step 0: held-out generator families (committed generator control, layer 19 mean, leave-one-family-out)
+
+| held-out family | solutions | erroneous | (f') exact | (f') + probe exact | difference, mean over seeds (range) | seeds with paired CI > 0 / < 0 |
+|---|---|---|---|---|---|---|
+| Llama-3.1 | 305 | 192 | 44.8 | 52.2 | +7.4 (+6.8 to +8.3) | 10 / 0 |
+| Meta-Llama-3 | 121 | 69 | 53.6 | 66.5 | +12.9 (+11.6 to +14.5) | 10 / 0 |
+| Qwen2 | 331 | 216 | 42.1 | 57.3 | +15.2 (+14.4 to +15.7) | 10 / 0 |
+| Qwen2.5 | 275 | 156 | 38.5 | 50.1 | +11.6 (+10.9 to +12.8) | 10 / 0 |
+| Qwen2.5-Math | 268 | 144 | 38.9 | 39.2 | +0.3 (+0.0 to +1.4) | 0 / 0 |
+
+The committed log stores, per seed, only whether the paired bootstrap interval lies above or below zero; 0 / 0 means every seed's interval contains zero.
+
+## Step 1: candidate benchmarks
+
+### mr_gsm8k
+
+- source: github.com/dvlab-research/MR-GSM8K @ 3f666d60dd5f2fe31d619c528076bac54f4a13b7 (dataset/MR-GSM8K.json, 5.6 MB)
+- licence: MIT
+- research use: yes (MIT: any use with attribution)
+- label format: first-error step index (manual), 1-based in the file (converted to 0-based); solution correctness (manual); no per-step labels
+- generators: MetaMath-7B, temperature 1 (paper section 3.1)
+- step format: list of 'Step k: ...' strings, k from 1 (one line each)
+- size: 2999 solutions to 2678 distinct problems; 1571 erroneous, 1428 correct; types {'original': 1418, 'POT': 222, 'reversed': 1359}; generators {'MetaMath-7B': 2999}
+- our splitter reproduces the benchmark's split on 2987 of 2999 solutions (99.6%); the pipeline uses the benchmark's own steps (as for ProcessBench), prefix removed
+- overlap with our 1,300 ProcessBench problems: 467 solutions (375 distinct problems) by exact normalised text, 37 more near-duplicates (word Jaccard >= 0.8); all excluded from the sample
+- usable (research use allowed and first-error / per-step labels): YES
+
+### hard2verify
+
+- source: huggingface.co/datasets/Salesforce/Hard2Verify @ 8f1226246127de3775e92006435ec84781183079 (test.jsonl, 1.5 MB, fields XOR-encrypted, key from each row's canary)
+- licence: CC-BY-NC-4.0
+- research use: yes, non-commercial research only (card: 'for research purposes only'; 'should not be used to develop competing products')
+- label format: per-step human labels (1 correct / 0 incorrect) and the first-error index (0-based, -1 none)
+- generators: GPT-5, Gemini 2.5 Pro, Claude Sonnet 4 (from unique_id)
+- step format: list of 'Step k: ...' strings, k from 0 (a step can span several paragraphs)
+- size: 200 solutions to 79 distinct problems; 158 erroneous, 42 correct; types {'proof': 200}; generators {'claude-sonnet-4': 72, 'gemini-2.5-pro': 57, 'GPT-5': 71}
+- our splitter reproduces the benchmark's split on 99 of 200 solutions (49.5%); the pipeline uses the benchmark's own steps (as for ProcessBench), prefix removed
+- overlap with our 1,300 ProcessBench problems: 0 solutions (0 distinct problems) by exact normalised text, 0 more near-duplicates (word Jaccard >= 0.8); all excluded from the sample
+- usable (research use allowed and first-error / per-step labels): YES
+
