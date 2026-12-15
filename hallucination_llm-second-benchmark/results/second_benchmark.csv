@@ -1,0 +1,61 @@
+benchmark,section,method,group,metric,value,ci_low,ci_high,interval_type,n
+mr_gsm8k,sample,,all,n_solutions,140,,,,140
+mr_gsm8k,sample,,all,n_erroneous,70,,,,140
+mr_gsm8k,detection,ALL,all,auroc,0.927,0.876,0.969,95% CI,140
+mr_gsm8k,detection,ALL + PRM,all,auroc,0.948,0.91,0.979,95% CI,140
+mr_gsm8k,detection,PRM alone,all,auroc,0.901,0.85,0.944,95% CI,140
+mr_gsm8k,localisation,,erroneous,invisible_share,25.7,,,,70
+mr_gsm8k,localisation,always-middle,erroneous,exact,14.3,7.1,22.9,95% CI,70
+mr_gsm8k,localisation,always-middle,erroneous,within_one,42.9,31.4,54.3,95% CI,70
+mr_gsm8k,localisation,always-middle,invisible,exact,0.0,,,,18
+mr_gsm8k,localisation,always-middle,visible,exact,19.2,,,,52
+mr_gsm8k,localisation,(b),erroneous,exact,35.7,25.7,47.1,95% CI,70
+mr_gsm8k,localisation,(b),erroneous,within_one,60.0,48.6,71.4,95% CI,70
+mr_gsm8k,localisation,(b),invisible,exact,11.1,,,,18
+mr_gsm8k,localisation,(b),visible,exact,44.2,,,,52
+mr_gsm8k,localisation,(b) + PRM,erroneous,exact,48.6,37.1,60.0,95% CI,70
+mr_gsm8k,localisation,(b) + PRM,erroneous,within_one,64.3,52.9,75.7,95% CI,70
+mr_gsm8k,localisation,(b) + PRM,invisible,exact,16.7,,,,18
+mr_gsm8k,localisation,(b) + PRM,visible,exact,59.6,,,,52
+mr_gsm8k,localisation,(f'),erroneous,exact,48.6,37.1,60.0,95% CI,70
+mr_gsm8k,localisation,(f'),erroneous,within_one,64.3,52.9,75.7,95% CI,70
+mr_gsm8k,localisation,(f'),invisible,exact,11.1,,,,18
+mr_gsm8k,localisation,(f'),visible,exact,61.5,,,,52
+mr_gsm8k,localisation,(f') + probe,erroneous,exact,57.1,45.7,68.6,95% CI,70
+mr_gsm8k,localisation,(f') + probe,erroneous,within_one,74.3,62.9,84.3,95% CI,70
+mr_gsm8k,localisation,(f') + probe,invisible,exact,33.3,,,,18
+mr_gsm8k,localisation,(f') + probe,visible,exact,65.4,,,,52
+mr_gsm8k,localisation,always-middle,question_type=POT,exact,0.0,,,,3
+mr_gsm8k,localisation,(b),question_type=POT,exact,0.0,,,,3
+mr_gsm8k,localisation,(b) + PRM,question_type=POT,exact,33.3,,,,3
+mr_gsm8k,localisation,(f'),question_type=POT,exact,0.0,,,,3
+mr_gsm8k,localisation,(f') + probe,question_type=POT,exact,0.0,,,,3
+mr_gsm8k,localisation,always-middle,question_type=original,exact,19.2,,,,26
+mr_gsm8k,localisation,(b),question_type=original,exact,46.2,,,,26
+mr_gsm8k,localisation,(b) + PRM,question_type=original,exact,65.4,,,,26
+mr_gsm8k,localisation,(f'),question_type=original,exact,65.4,,,,26
+mr_gsm8k,localisation,(f') + probe,question_type=original,exact,65.4,,,,26
+mr_gsm8k,localisation,always-middle,question_type=reversed,exact,12.2,,,,41
+mr_gsm8k,localisation,(b),question_type=reversed,exact,31.7,,,,41
+mr_gsm8k,localisation,(b) + PRM,question_type=reversed,exact,39.0,,,,41
+mr_gsm8k,localisation,(f'),question_type=reversed,exact,41.5,,,,41
+mr_gsm8k,localisation,(f') + probe,question_type=reversed,exact,56.1,,,,41
+mr_gsm8k,protocol,PRM alone,all,f1,55.5,44.8,64.5,95% CI,140
+mr_gsm8k,protocol,PRM alone,all,acc_erroneous,44.3,,,,70
+mr_gsm8k,protocol,PRM alone,all,acc_correct,74.3,,,,70
+mr_gsm8k,protocol,PRM alone,all,flagged_pct,57.1,,,,140
+mr_gsm8k,protocol,PRM alone,all,threshold,0.3421,,,,
+mr_gsm8k,protocol,ALL + PRM + (f'),all,f1,62.0,50.8,71.3,95% CI,140
+mr_gsm8k,protocol,ALL + PRM + (f'),all,acc_erroneous,48.6,,,,70
+mr_gsm8k,protocol,ALL + PRM + (f'),all,acc_correct,85.7,,,,70
+mr_gsm8k,protocol,ALL + PRM + (f'),all,flagged_pct,55.0,,,,140
+mr_gsm8k,protocol,ALL + PRM + (f'),all,threshold,0.4582,,,,
+mr_gsm8k,protocol,ALL + PRM + (f') + probe,all,f1,67.5,57.6,75.6,95% CI,140
+mr_gsm8k,protocol,ALL + PRM + (f') + probe,all,acc_erroneous,55.7,,,,70
+mr_gsm8k,protocol,ALL + PRM + (f') + probe,all,acc_correct,85.7,,,,70
+mr_gsm8k,protocol,ALL + PRM + (f') + probe,all,flagged_pct,55.0,,,,140
+mr_gsm8k,protocol,ALL + PRM + (f') + probe,all,threshold,0.4582,,,,
+mr_gsm8k,reading,(f') + probe minus (f'),erroneous,interval_width,20.0,,,,70
+mr_gsm8k,reading,(f') + probe,erroneous,inconclusive,1.0,,,,70
+mr_gsm8k,reading,(f') + probe,erroneous,transfers,0.0,,,,70
+mr_gsm8k,reading,(f'),erroneous,near_always_middle,0.0,,,,70

@@ -1,0 +1,18 @@
+benchmark,section,method,vs,group,metric,delta,ci_low,ci_high,n
+mr_gsm8k_500,detection,ALL + PRM,ALL,all,auroc,0.015,0.005,0.027,500
+mr_gsm8k_500,localisation,(f') + probe,(f'),erroneous,exact,0.4,-6.0,6.8,250
+mr_gsm8k_500,localisation,(f') + probe,(f'),invisible,exact,18.2,6.1,30.3,66
+mr_gsm8k_500,localisation,(f') + probe,(f'),visible,exact,-6.0,-13.6,1.6,184
+mr_gsm8k_500,localisation,(f') + probe,always-middle,erroneous,exact,37.2,30.0,44.0,250
+mr_gsm8k_500,localisation,(f') + probe,always-middle,invisible,exact,25.8,13.6,37.9,66
+mr_gsm8k_500,localisation,(f') + probe,always-middle,visible,exact,41.3,33.2,49.5,184
+mr_gsm8k_500,localisation,(f'),always-middle,erroneous,exact,36.8,29.6,44.0,250
+mr_gsm8k_500,localisation,(f'),always-middle,invisible,exact,7.6,0.0,16.7,66
+mr_gsm8k_500,localisation,(f'),always-middle,visible,exact,47.3,39.1,56.0,184
+mr_gsm8k_500,localisation,(b),always-middle,erroneous,exact,18.4,11.2,25.2,250
+mr_gsm8k_500,localisation,(b),always-middle,invisible,exact,0.0,-7.6,7.6,66
+mr_gsm8k_500,localisation,(b),always-middle,visible,exact,25.0,16.3,33.7,184
+mr_gsm8k_500,localisation,(f'),(b),erroneous,exact,18.4,12.8,24.0,250
+mr_gsm8k_500,localisation,(f'),(b),invisible,exact,7.6,0.0,16.7,66
+mr_gsm8k_500,localisation,(f'),(b),visible,exact,22.3,15.2,29.9,184
+mr_gsm8k_500,protocol,ALL + PRM + (f') + probe,ALL + PRM + (f'),all,f1,-0.6,-5.7,4.7,500

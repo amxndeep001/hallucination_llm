@@ -1,0 +1,16 @@
+===== Fold-seed robustness: variant (b) position + Stage 3 + SymPy + type, first-error rule, seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; seed 0 reproduces results/step_localisation_learned.csv
+Baselines use no folds, so they are the same for every seed.
+
+| group | metric | (b) mean [min, max] | Stage 3 forced | middle | (b) − Stage 3: mean [min, max], seeds CI>0 | (b) − middle: mean [min, max], seeds CI>0 |
+|---|---|---|---|---|---|---|
+| gsm8k | exact | 46.3 [45.4, 47.3] | 49.3 | 30.9 | -3.0 [-3.9, -1.9], 0/10 | +15.4 [+14.5, +16.4], 10/10 |
+| gsm8k | within_one | 78.1 [77.3, 79.2] | 79.2 | 77.3 | -1.2 [-1.9, +0.0], 0/10 | +0.8 [+0.0, +1.9], 0/10 |
+| math | exact | 33.1 [30.5, 34.7] | 28.1 | 27.5 | +5.0 [+2.4, +6.6], 0/10 | +5.6 [+3.0, +7.2], 0/10 |
+| math | within_one | 67.4 [65.9, 68.9] | 60.5 | 66.5 | +6.9 [+5.4, +8.4], 1/10 | +0.9 [-0.6, +2.4], 0/10 |
+| olympiadbench | exact | 27.6 [26.5, 28.0] | 20.6 | 15.9 | +7.0 [+5.8, +7.4], 9/10 | +11.7 [+10.6, +12.2], 10/10 |
+| olympiadbench | within_one | 52.9 [51.9, 54.0] | 41.3 | 43.4 | +11.6 [+10.6, +12.7], 10/10 | +9.5 [+8.5, +10.6], 10/10 |
+| omnimath | exact | 30.5 [27.6, 31.8] | 23.8 | 20.1 | +6.6 [+3.7, +7.9], 6/10 | +10.4 [+7.5, +11.7], 9/10 |
+| omnimath | within_one | 61.8 [59.8, 63.1] | 49.1 | 54.2 | +12.7 [+10.7, +14.0], 10/10 | +7.6 [+5.6, +8.9], 7/10 |
+| pooled | exact | 34.6 [33.7, 35.4] | 30.8 | 23.6 | +3.8 [+3.0, +4.6], 9/10 | +11.0 [+10.2, +11.8], 10/10 |
+| pooled | within_one | 65.2 [64.5, 65.8] | 57.7 | 60.4 | +7.5 [+6.8, +8.1], 10/10 | +4.8 [+4.1, +5.4], 10/10 |
+-> results/step_localisation_seeds.csv

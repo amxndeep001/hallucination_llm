@@ -1,0 +1,21 @@
+group,method,vs,metric,delta_pct_points,ci_low,ci_high
+gsm8k,B (max p_contradict),Stage 3 (forced),exact,-26.6,-34.8,-17.9
+gsm8k,B (max p_contradict),Stage 3 (forced),within_one,-25.1,-33.3,-16.9
+gsm8k,Stage 3 + B (rank average),Stage 3 (forced),exact,-22.2,-30.0,-15.0
+gsm8k,Stage 3 + B (rank average),Stage 3 (forced),within_one,-24.2,-31.9,-16.4
+math,B (max p_contradict),Stage 3 (forced),exact,-3.6,-12.0,5.4
+math,B (max p_contradict),Stage 3 (forced),within_one,-9.6,-18.6,-0.6
+math,Stage 3 + B (rank average),Stage 3 (forced),exact,-6.6,-14.4,0.6
+math,Stage 3 + B (rank average),Stage 3 (forced),within_one,-12.6,-21.0,-4.2
+olympiadbench,B (max p_contradict),Stage 3 (forced),exact,-5.8,-13.2,1.6
+olympiadbench,B (max p_contradict),Stage 3 (forced),within_one,2.1,-7.9,11.1
+olympiadbench,Stage 3 + B (rank average),Stage 3 (forced),exact,-2.1,-8.5,4.2
+olympiadbench,Stage 3 + B (rank average),Stage 3 (forced),within_one,3.2,-5.3,11.1
+omnimath,B (max p_contradict),Stage 3 (forced),exact,-4.7,-12.1,1.9
+omnimath,B (max p_contradict),Stage 3 (forced),within_one,-8.4,-17.3,-0.5
+omnimath,Stage 3 + B (rank average),Stage 3 (forced),exact,-3.7,-10.3,1.9
+omnimath,Stage 3 + B (rank average),Stage 3 (forced),within_one,-8.4,-15.4,-1.9
+pooled,B (max p_contradict),Stage 3 (forced),exact,-10.6,-14.7,-6.7
+pooled,B (max p_contradict),Stage 3 (forced),within_one,-10.6,-14.9,-6.2
+pooled,Stage 3 + B (rank average),Stage 3 (forced),exact,-8.9,-12.4,-5.4
+pooled,Stage 3 + B (rank average),Stage 3 (forced),within_one,-10.7,-14.5,-6.7

@@ -1,0 +1,73 @@
+===== ProcessBench protocol: flag if ALL error score > threshold, then the step rule; acc on erroneous (flagged and exact first wrong step), acc on correct (not flagged), F1 = harmonic mean
+NOTE: this is our 1,300-problem sample (GSM8K 400, MATH / OlympiadBench / Omni-MATH 300 each, seed 0), not the full ProcessBench (3,400 problems); numbers are not directly comparable to the full-benchmark tables.
+NOTE: the step localiser (and the error score) are trained by cross-validation on ProcessBench labels of the other folds; published zero-shot PRMs never see ProcessBench labels. Our numbers are supervised in-distribution.
+NOTE: the per-split threshold rows are an upper bound: they pick the threshold with the split's own labels.
+error score: pooled ALL LR out-of-fold, AUROC 0.897 (must be 0.897)
+
+## (b) learned, first-error rule — GSM8K-chosen threshold
+
+| group | n (err / correct) | threshold | flagged % | acc erroneous | acc correct | F1 |
+|---|---|---|---|---|---|---|
+| gsm8k | 400 (207 / 193) | 0.449 | 52.0 | 42.0 | 90.7 | 57.4 |
+| math | 300 (167 / 133) | 0.449 | 55.3 | 28.1 | 86.5 | 42.5 |
+| olympiadbench | 300 (189 / 111) | 0.449 | 74.0 | 23.8 | 52.3 | 32.7 |
+| omnimath | 300 (214 / 86) | 0.449 | 76.0 | 28.5 | 60.5 | 38.7 |
+| pooled | 1300 (777 / 523) | GSM8K | 63.4 | 30.9 | 76.5 | 44.0 |
+| mean of 4 splits | | | | | | 42.8 |
+
+## (b) learned, first-error rule — per-split threshold (upper bound)
+
+| group | n (err / correct) | threshold | flagged % | acc erroneous | acc correct | F1 |
+|---|---|---|---|---|---|---|
+| gsm8k | 400 (207 / 193) | 0.449 | 52.0 | 42.0 | 90.7 | 57.4 |
+| math | 300 (167 / 133) | 0.4992 | 53.7 | 28.1 | 88.0 | 42.6 |
+| olympiadbench | 300 (189 / 111) | 0.5632 | 68.7 | 23.8 | 59.5 | 34.0 |
+| omnimath | 300 (214 / 86) | 0.5414 | 71.7 | 28.0 | 66.3 | 39.4 |
+| pooled | 1300 (777 / 523) | per split | 60.8 | 30.8 | 79.3 | 44.3 |
+| mean of 4 splits | | | | | | 43.4 |
+
+## Stage 3 (forced) — GSM8K-chosen threshold
+
+| group | n (err / correct) | threshold | flagged % | acc erroneous | acc correct | F1 |
+|---|---|---|---|---|---|---|
+| gsm8k | 400 (207 / 193) | 0.449 | 52.0 | 45.4 | 90.7 | 60.5 |
+| math | 300 (167 / 133) | 0.449 | 55.3 | 25.7 | 86.5 | 39.7 |
+| olympiadbench | 300 (189 / 111) | 0.449 | 74.0 | 18.0 | 52.3 | 26.8 |
+| omnimath | 300 (214 / 86) | 0.449 | 76.0 | 20.6 | 60.5 | 30.7 |
+| pooled | 1300 (777 / 523) | GSM8K | 63.4 | 27.7 | 76.5 | 40.6 |
+| mean of 4 splits | | | | | | 39.4 |
+
+## Stage 3 (forced) — per-split threshold (upper bound)
+
+| group | n (err / correct) | threshold | flagged % | acc erroneous | acc correct | F1 |
+|---|---|---|---|---|---|---|
+| gsm8k | 400 (207 / 193) | 0.449 | 52.0 | 45.4 | 90.7 | 60.5 |
+| math | 300 (167 / 133) | 0.2078 | 62.7 | 27.5 | 77.4 | 40.6 |
+| olympiadbench | 300 (189 / 111) | 0.5632 | 68.7 | 18.0 | 59.5 | 27.6 |
+| omnimath | 300 (214 / 86) | 0.3873 | 78.3 | 21.5 | 57.0 | 31.2 |
+| pooled | 1300 (777 / 523) | per split | 64.4 | 28.3 | 75.1 | 41.1 |
+| mean of 4 splits | | | | | | 40.0 |
+
+## middle step — GSM8K-chosen threshold
+
+| group | n (err / correct) | threshold | flagged % | acc erroneous | acc correct | F1 |
+|---|---|---|---|---|---|---|
+| gsm8k | 400 (207 / 193) | 0.3454 | 54.2 | 28.5 | 86.5 | 42.9 |
+| math | 300 (167 / 133) | 0.3454 | 57.3 | 24.6 | 83.5 | 37.9 |
+| olympiadbench | 300 (189 / 111) | 0.3454 | 78.3 | 14.3 | 44.1 | 21.6 |
+| omnimath | 300 (214 / 86) | 0.3454 | 80.3 | 18.7 | 51.2 | 27.4 |
+| pooled | 1300 (777 / 523) | GSM8K | 66.5 | 21.5 | 70.9 | 33.0 |
+| mean of 4 splits | | | | | | 32.4 |
+
+## middle step — per-split threshold (upper bound)
+
+| group | n (err / correct) | threshold | flagged % | acc erroneous | acc correct | F1 |
+|---|---|---|---|---|---|---|
+| gsm8k | 400 (207 / 193) | 0.3454 | 54.2 | 28.5 | 86.5 | 42.9 |
+| math | 300 (167 / 133) | 0.1844 | 66.7 | 26.9 | 69.9 | 38.9 |
+| olympiadbench | 300 (189 / 111) | 0.4036 | 74.3 | 14.3 | 52.3 | 22.4 |
+| omnimath | 300 (214 / 86) | 0.5414 | 71.7 | 18.2 | 66.3 | 28.6 |
+| pooled | 1300 (777 / 523) | per split | 65.8 | 21.9 | 71.7 | 33.5 |
+| mean of 4 splits | | | | | | 33.2 |
+
+-> results/processbench_protocol.csv

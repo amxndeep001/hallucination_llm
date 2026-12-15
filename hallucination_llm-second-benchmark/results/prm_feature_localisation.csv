@@ -1,0 +1,29 @@
+section,method,group,n,exact_mean,exact_min,exact_max,within_one_mean,within_one_min,within_one_max
+localisation,PRM alone: largest drop,gsm8k,207,52.2,,,70.5,,
+localisation,PRM alone: largest drop,math,167,34.7,,,62.9,,
+localisation,PRM alone: largest drop,olympiadbench,189,11.1,,,28.6,,
+localisation,PRM alone: largest drop,omnimath,214,13.6,,,36.9,,
+localisation,PRM alone: largest drop,pooled,777,27.8,,,49.4,,
+localisation,PRM alone: first step below t = 0.5348 (GSM8K),gsm8k,207,54.6,,,69.1,,
+localisation,PRM alone: first step below t = 0.5348 (GSM8K),math,167,35.3,,,62.9,,
+localisation,PRM alone: first step below t = 0.5348 (GSM8K),olympiadbench,189,12.7,,,31.7,,
+localisation,PRM alone: first step below t = 0.5348 (GSM8K),omnimath,214,15.0,,,38.3,,
+localisation,PRM alone: first step below t = 0.5348 (GSM8K),pooled,777,29.3,,,50.2,,
+localisation,(b),gsm8k,207,46.3,45.4,47.3,78.1,77.3,79.2
+localisation,(b),math,167,33.1,30.5,34.7,67.4,65.9,68.9
+localisation,(b),olympiadbench,189,27.6,26.5,28.0,52.9,51.9,54.0
+localisation,(b),omnimath,214,30.5,27.6,31.8,61.8,59.8,63.1
+localisation,(b),pooled,777,34.6,33.7,35.4,65.2,64.5,65.8
+localisation,(b) + PRM,gsm8k,207,56.7,55.1,58.5,83.8,82.6,85.0
+localisation,(b) + PRM,math,167,46.1,44.3,48.5,77.6,76.0,79.6
+localisation,(b) + PRM,olympiadbench,189,26.6,25.4,28.0,51.7,50.3,52.9
+localisation,(b) + PRM,omnimath,214,33.3,31.3,34.6,62.0,59.8,63.1
+localisation,(b) + PRM,pooled,777,40.6,39.8,41.7,68.7,67.6,69.2
+exact by visibility: invisible,PRM alone: largest drop,pooled,223,17.5,,,,,
+exact by visibility: visible,PRM alone: largest drop,pooled,554,31.9,,,,,
+exact by visibility: invisible,PRM alone: first step below t = 0.5348 (GSM8K),pooled,223,20.6,,,,,
+exact by visibility: visible,PRM alone: first step below t = 0.5348 (GSM8K),pooled,554,32.9,,,,,
+exact by visibility: invisible,(b),pooled,223,13.9,,,,,
+exact by visibility: visible,(b),pooled,554,42.9,,,,,
+exact by visibility: invisible,(b) + PRM,pooled,223,16.9,,,,,
+exact by visibility: visible,(b) + PRM,pooled,554,50.2,,,,,

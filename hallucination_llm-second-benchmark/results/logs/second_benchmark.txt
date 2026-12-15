@@ -1,0 +1,66 @@
+===== Second benchmark: frozen final system (trained on our 1,300 ProcessBench problems), applied unchanged
+PRE-REGISTERED READING: the probe "transfers" to a new benchmark if (f') + probe beats (f') by at least +3 points exact match with the paired interval above zero, and beats always-middle.
+ProcessBench check: the fold-seed-0 ALL + PRM + (f') + probe run reproduces the committed mean F1 57.5; its GSM8K-chosen threshold is 0.4582
+
+# MR-GSM8K: 140 solutions (70 erroneous, 70 correct)
+
+## Solution-level AUROC [bootstrap 95% CI] (error = label != -1)
+
+| error score | AUROC |
+|---|---|
+| ALL | 0.927 [0.876, 0.969] |
+| ALL + PRM | 0.948 [0.910, 0.979] |
+| PRM alone | 0.901 [0.850, 0.944] |
+
+ALL + PRM minus ALL: +0.021 [-0.000, +0.050]
+
+## First wrong step on the 70 erroneous solutions: exact / within one, % [bootstrap 95% CI]
+
+invisible first wrong steps (no key number, no SymPy-checked equation): 18 of 70 (25.7%)
+
+| method | exact | within one | exact, invisible | exact, visible |
+|---|---|---|---|---|
+| always-middle | 14.3 [7.1, 22.9] | 42.9 [31.4, 54.3] | 0.0 (n=18) | 19.2 (n=52) |
+| (b) | 35.7 [25.7, 47.1] | 60.0 [48.6, 71.4] | 11.1 (n=18) | 44.2 (n=52) |
+| (b) + PRM | 48.6 [37.1, 60.0] | 64.3 [52.9, 75.7] | 16.7 (n=18) | 59.6 (n=52) |
+| (f') | 48.6 [37.1, 60.0] | 64.3 [52.9, 75.7] | 11.1 (n=18) | 61.5 (n=52) |
+| (f') + probe | 57.1 [45.7, 68.6] | 74.3 [62.9, 84.3] | 33.3 (n=18) | 65.4 (n=52) |
+
+## Paired differences, exact match, points [bootstrap 95% CI]
+
+| comparison | all erroneous | invisible | visible |
+|---|---|---|---|
+| (f') + probe minus (f') | +8.6 [-1.4, +18.6] | +22.2 [+0.0, +50.0] | +3.8 [-5.8, +15.4] |
+| (f') + probe minus always-middle | +42.9 [+28.6, +55.7] | +33.3 [+11.1, +55.6] | +46.2 [+28.8, +61.5] |
+| (f') minus always-middle | +34.3 [+20.0, +47.1] | +11.1 [+0.0, +27.8] | +42.3 [+25.0, +59.6] |
+| (b) minus always-middle | +21.4 [+8.6, +34.3] | +11.1 [+0.0, +27.8] | +25.0 [+9.6, +42.3] |
+| (f') minus (b) | +12.9 [+1.4, +24.3] | +0.0 [-16.7, +16.7] | +17.3 [+3.8, +30.8] |
+
+## Exact match by question type (descriptive)
+
+| question type | n erroneous | always-middle | (b) | (b) + PRM | (f') | (f') + probe |
+|---|---|---|---|---|---|---|
+| POT | 3 | 0.0 | 0.0 | 33.3 | 0.0 | 0.0 |
+| original | 26 | 19.2 | 46.2 | 65.4 | 65.4 | 65.4 |
+| reversed | 41 | 12.2 | 31.7 | 39.0 | 41.5 | 56.1 |
+
+## ProcessBench protocol, GSM8K-chosen thresholds from ProcessBench: F1 [bootstrap 95% CI] (acc erroneous / acc correct), % flagged
+
+| error score | step rule | threshold | F1 | acc erroneous | acc correct | flagged |
+|---|---|---|---|---|---|---|
+| PRM alone | PRM first below t | 0.3421 | 55.5 [44.8, 64.5] | 44.3 | 74.3 | 57.1 |
+| ALL + PRM | (f') | 0.4582 | 62.0 [50.8, 71.3] | 48.6 | 85.7 | 55.0 |
+| ALL + PRM | (f') + probe | 0.4582 | 67.5 [57.6, 75.6] | 55.7 | 85.7 | 55.0 |
+
+ALL + PRM + (f') + probe minus ALL + PRM + (f'), F1: +5.5 [-2.2, +13.7]
+
+PRE-REGISTERED READING: the probe "transfers" to a new benchmark if (f') + probe beats (f') by at least +3 points exact match with the paired interval above zero, and beats always-middle.
+ADDED RULE (set before the MR-GSM8K result): if the point estimate of (f') + probe minus (f') is positive but the paired interval includes zero, it is reported as "consistent with transfer, not conclusive at this sample size", not as a pass or a failure.
+  (f') + probe minus (f'): +8.6 [-1.4, +18.6], interval width 20.0 points, 70 erroneous solutions -> NOT MET (needs >= +3 and lower bound > 0)
+  (f') + probe minus always-middle: +42.9 [+28.6, +55.7] -> MET (beats: difference > 0 with lower bound > 0)
+  => MR-GSM8K: the probe is CONSISTENT WITH TRANSFER, NOT CONCLUSIVE AT THIS SAMPLE SIZE (neither a pass nor a failure)
+  whole system: (f') minus always-middle +34.3 [+20.0, +47.1] -> the step system stays above always-middle
+
+# Hard2Verify: NOT EVALUATED (no extracted features; see colab/README_second_benchmark.md)
+-> results/second_benchmark.csv
+-> results/second_benchmark_delta.csv

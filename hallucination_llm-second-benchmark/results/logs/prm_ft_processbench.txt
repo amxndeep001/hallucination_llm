@@ -1,0 +1,270 @@
+{
+  "lora_training_audit": {
+    "base_model": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lr": 0.0001,
+    "head_lr": 0.001,
+    "effective_batch_size": 16,
+    "epochs": 1,
+    "n_train": 11955,
+    "n_val": 491,
+    "total_steps": 747,
+    "elapsed_min": 51.6,
+    "checkpoints": [
+      {
+        "step": 100,
+        "val_step_auroc": 0.7556,
+        "val_traj_auroc": 0.6244,
+        "val_first_wrong_exact_05_pct": 3.21
+      },
+      {
+        "step": 200,
+        "val_step_auroc": 0.8428,
+        "val_traj_auroc": 0.7465,
+        "val_first_wrong_exact_05_pct": 29.68
+      },
+      {
+        "step": 300,
+        "val_step_auroc": 0.8793,
+        "val_traj_auroc": 0.795,
+        "val_first_wrong_exact_05_pct": 37.43
+      },
+      {
+        "step": 400,
+        "val_step_auroc": 0.8961,
+        "val_traj_auroc": 0.7956,
+        "val_first_wrong_exact_05_pct": 44.65
+      },
+      {
+        "step": 500,
+        "val_step_auroc": 0.9028,
+        "val_traj_auroc": 0.8165,
+        "val_first_wrong_exact_05_pct": 36.1
+      },
+      {
+        "step": 600,
+        "val_step_auroc": 0.9048,
+        "val_traj_auroc": 0.8126,
+        "val_first_wrong_exact_05_pct": 46.79
+      },
+      {
+        "step": 700,
+        "val_step_auroc": 0.9059,
+        "val_traj_auroc": 0.8187,
+        "val_first_wrong_exact_05_pct": 43.85
+      },
+      {
+        "step": 747,
+        "val_step_auroc": 0.906,
+        "val_traj_auroc": 0.8188,
+        "val_first_wrong_exact_05_pct": 43.85
+      }
+    ],
+    "monotonic_val_step_auroc": true,
+    "best_val_step_auroc": 0.906,
+    "final_val_traj_auroc": 0.8188,
+    "peak_exact_05_pct": 46.79,
+    "final_exact_05_pct": 43.85
+  },
+  "processbench_1300_prm_ft": {
+    "tag": "PRM800K-LoRA-FT (1.5B)",
+    "detection": {
+      "PRM_mean_only": [
+        0.8684,
+        0.8482,
+        0.8871
+      ],
+      "ALL_no_prm": [
+        0.8969,
+        0.8771,
+        0.9137
+      ],
+      "ALL_plus_PRM": [
+        0.9233,
+        0.9072,
+        0.9369
+      ],
+      "delta_ALL_plus_PRM_minus_ALL": [
+        0.0265,
+        0.0175,
+        0.0362
+      ],
+      "hard_subset_ALL_plus_PRM": [
+        0.894,
+        0.8679,
+        0.9196
+      ],
+      "loso_ALL_plus_PRM": [
+        0.9172,
+        0.9003,
+        0.9321
+      ],
+      "per_split_ALL_plus_PRM": {
+        "gsm8k": 0.9696,
+        "math": 0.927,
+        "olympiadbench": 0.8508,
+        "omnimath": 0.8689
+      }
+    },
+    "localisation_10seed_mean": {
+      "PRM_alone_exact": 47.88,
+      "(b)_plus_PRM": {
+        "exact": 54.54,
+        "within_one": 75.79,
+        "invisible_exact": 43.63
+      },
+      "(f')": {
+        "exact": 53.95,
+        "within_one": 74.72,
+        "invisible_exact": 40.31
+      },
+      "(f')_plus_Probe_L19m": {
+        "exact": 54.58,
+        "within_one": 74.99,
+        "invisible_exact": 40.72
+      }
+    },
+    "protocol_gsm8k_threshold": {
+      "PRM_alone": {
+        "t_flag": 0.084,
+        "per_split_f1": {
+          "gsm8k": 65.83,
+          "math": 52.15,
+          "olympiadbench": 37.29,
+          "omnimath": 38.82
+        },
+        "mean_f1": 48.52,
+        "pooled_f1": 51.03,
+        "pooled_acc_err": 46.85,
+        "pooled_acc_corr": 56.02
+      },
+      "ALL_plus_PRM_fprime": {
+        "t_flag": 0.3969,
+        "per_split_f1": {
+          "gsm8k": 71.81,
+          "math": 67.66,
+          "olympiadbench": 46.83,
+          "omnimath": 50.03
+        },
+        "mean_f1": 59.08,
+        "pooled_f1": 60.4,
+        "pooled_acc_err": 50.06,
+        "pooled_acc_corr": 76.1
+      },
+      "ALL_plus_PRM_fprime_probe": {
+        "t_flag": 0.3969,
+        "per_split_f1": {
+          "gsm8k": 75.5,
+          "math": 67.66,
+          "olympiadbench": 48.72,
+          "omnimath": 49.45
+        },
+        "mean_f1": 60.33,
+        "pooled_f1": 61.69,
+        "pooled_acc_err": 51.87,
+        "pooled_acc_corr": 76.1
+      }
+    }
+  },
+  "processbench_1300_skywork_reference": {
+    "tag": "Skywork-o1-Open-PRM (1.5B)",
+    "detection": {
+      "PRM_mean_only": [
+        0.8548,
+        0.8335,
+        0.8753
+      ],
+      "ALL_no_prm": [
+        0.8969,
+        0.8771,
+        0.9137
+      ],
+      "ALL_plus_PRM": [
+        0.9163,
+        0.899,
+        0.931
+      ],
+      "delta_ALL_plus_PRM_minus_ALL": [
+        0.0194,
+        0.0117,
+        0.028
+      ],
+      "hard_subset_ALL_plus_PRM": [
+        0.8756,
+        0.8447,
+        0.9025
+      ],
+      "loso_ALL_plus_PRM": [
+        0.911,
+        0.8933,
+        0.9269
+      ],
+      "per_split_ALL_plus_PRM": {
+        "gsm8k": 0.9614,
+        "math": 0.9235,
+        "olympiadbench": 0.8158,
+        "omnimath": 0.8695
+      }
+    },
+    "localisation_10seed_mean": {
+      "PRM_alone_exact": 29.34,
+      "(b)_plus_PRM": {
+        "exact": 40.63,
+        "within_one": 68.66,
+        "invisible_exact": 16.86
+      },
+      "(f')": {
+        "exact": 43.19,
+        "within_one": 69.51,
+        "invisible_exact": 18.43
+      },
+      "(f')_plus_Probe_L19m": {
+        "exact": 51.9,
+        "within_one": 74.36,
+        "invisible_exact": 35.02
+      }
+    },
+    "protocol_gsm8k_threshold": {
+      "PRM_alone": {
+        "t_flag": 0.3421,
+        "per_split_f1": {
+          "gsm8k": 62.58,
+          "math": 43.81,
+          "olympiadbench": 17.7,
+          "omnimath": 20.05
+        },
+        "mean_f1": 36.04,
+        "pooled_f1": 37.61,
+        "pooled_acc_err": 27.8,
+        "pooled_acc_corr": 58.13
+      },
+      "ALL_plus_PRM_fprime": {
+        "t_flag": 0.4582,
+        "per_split_f1": {
+          "gsm8k": 72.49,
+          "math": 54.66,
+          "olympiadbench": 37.25,
+          "omnimath": 41.18
+        },
+        "mean_f1": 51.39,
+        "pooled_f1": 52.86,
+        "pooled_acc_err": 40.28,
+        "pooled_acc_corr": 76.86
+      },
+      "ALL_plus_PRM_fprime_probe": {
+        "t_flag": 0.4582,
+        "per_split_f1": {
+          "gsm8k": 74.88,
+          "math": 63.4,
+          "olympiadbench": 45.1,
+          "omnimath": 48.08
+        },
+        "mean_f1": 57.86,
+        "pooled_f1": 59.29,
+        "pooled_acc_err": 48.26,
+        "pooled_acc_corr": 76.86
+      }
+    }
+  }
+}

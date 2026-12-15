@@ -1,0 +1,1 @@
+1300 solutions: 9022 original steps, 60779 sample steps, 61332 distinct texts embedded; model load 0 s, embedding 440 s (7.2 ms per text) -> data/processed/step_embed_support.jsonl

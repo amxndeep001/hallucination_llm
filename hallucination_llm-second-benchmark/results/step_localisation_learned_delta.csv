@@ -1,0 +1,61 @@
+group,method,vs,metric,delta_pct_points,ci_low,ci_high
+gsm8k,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),exact,-34.3,-42.5,-26.6
+gsm8k,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),within_one,-43.5,-51.7,-35.7
+gsm8k,(b) position + Stage 3 + SymPy + type [argmax],middle step,exact,-15.9,-24.2,-7.7
+gsm8k,(b) position + Stage 3 + SymPy + type [argmax],middle step,within_one,-41.5,-50.2,-31.9
+gsm8k,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],exact,0.5,-1.9,2.9
+gsm8k,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],within_one,1.9,0.0,4.3
+gsm8k,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),exact,-3.4,-8.7,1.9
+gsm8k,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),within_one,-1.4,-6.3,3.9
+gsm8k,(b) position + Stage 3 + SymPy + type [first],middle step,exact,15.0,6.3,23.7
+gsm8k,(b) position + Stage 3 + SymPy + type [first],middle step,within_one,0.5,-5.8,6.8
+gsm8k,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],exact,2.4,-1.9,6.8
+gsm8k,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],within_one,2.9,-1.0,6.8
+math,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),exact,-15.0,-24.0,-6.0
+math,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),within_one,-29.3,-38.9,-20.3
+math,(b) position + Stage 3 + SymPy + type [argmax],middle step,exact,-14.4,-22.8,-6.0
+math,(b) position + Stage 3 + SymPy + type [argmax],middle step,within_one,-35.3,-44.9,-25.1
+math,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],exact,-0.6,-1.8,0.0
+math,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],within_one,2.4,0.0,5.4
+math,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),exact,2.4,-4.8,9.6
+math,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),within_one,6.0,-1.2,12.6
+math,(b) position + Stage 3 + SymPy + type [first],middle step,exact,3.0,-6.0,12.0
+math,(b) position + Stage 3 + SymPy + type [first],middle step,within_one,0.0,-7.2,7.2
+math,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],exact,2.4,-2.4,7.2
+math,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],within_one,3.6,-1.2,8.4
+olympiadbench,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),exact,-7.9,-14.8,-1.1
+olympiadbench,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),within_one,-15.3,-24.9,-5.8
+olympiadbench,(b) position + Stage 3 + SymPy + type [argmax],middle step,exact,-3.2,-10.1,4.8
+olympiadbench,(b) position + Stage 3 + SymPy + type [argmax],middle step,within_one,-17.5,-28.0,-7.4
+olympiadbench,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],exact,-0.5,-3.7,2.6
+olympiadbench,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],within_one,2.1,-1.6,5.8
+olympiadbench,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),exact,7.4,2.1,13.2
+olympiadbench,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),within_one,12.2,4.8,19.6
+olympiadbench,(b) position + Stage 3 + SymPy + type [first],middle step,exact,12.2,5.3,19.1
+olympiadbench,(b) position + Stage 3 + SymPy + type [first],middle step,within_one,10.1,2.1,17.5
+olympiadbench,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],exact,-4.8,-8.5,-1.1
+olympiadbench,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],within_one,-4.2,-8.5,0.0
+omnimath,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),exact,-10.7,-17.3,-4.7
+omnimath,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),within_one,-23.4,-31.8,-15.4
+omnimath,(b) position + Stage 3 + SymPy + type [argmax],middle step,exact,-7.0,-14.5,0.0
+omnimath,(b) position + Stage 3 + SymPy + type [argmax],middle step,within_one,-28.5,-37.9,-19.2
+omnimath,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],exact,-0.5,-2.3,1.4
+omnimath,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],within_one,-0.9,-3.3,1.4
+omnimath,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),exact,7.5,1.4,13.6
+omnimath,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),within_one,13.1,5.6,20.6
+omnimath,(b) position + Stage 3 + SymPy + type [first],middle step,exact,11.2,3.7,19.2
+omnimath,(b) position + Stage 3 + SymPy + type [first],middle step,within_one,7.9,1.4,14.5
+omnimath,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],exact,4.2,-0.5,9.3
+omnimath,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],within_one,-1.9,-6.1,2.3
+pooled,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),exact,-17.2,-21.0,-13.8
+pooled,(b) position + Stage 3 + SymPy + type [argmax],Stage 3 (forced),within_one,-28.1,-32.3,-23.7
+pooled,(b) position + Stage 3 + SymPy + type [argmax],middle step,exact,-10.0,-13.9,-5.8
+pooled,(b) position + Stage 3 + SymPy + type [argmax],middle step,within_one,-30.8,-35.3,-26.0
+pooled,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],exact,-0.3,-1.4,0.9
+pooled,(c) (b) + B [argmax],(b) position + Stage 3 + SymPy + type [argmax],within_one,1.3,-0.1,2.7
+pooled,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),exact,3.5,0.1,6.4
+pooled,(b) position + Stage 3 + SymPy + type [first],Stage 3 (forced),within_one,7.5,3.9,10.8
+pooled,(b) position + Stage 3 + SymPy + type [first],middle step,exact,10.7,6.8,14.8
+pooled,(b) position + Stage 3 + SymPy + type [first],middle step,within_one,4.8,1.2,8.2
+pooled,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],exact,1.2,-1.0,3.6
+pooled,(c) (b) + B [first],(b) position + Stage 3 + SymPy + type [first],within_one,0.0,-2.2,2.3

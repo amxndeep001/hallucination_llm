@@ -1,0 +1,343 @@
+{
+  "processbench_1300_7B": {
+    "detection": {
+      "PRM7B_mean_only": [
+        0.9396,
+        0.9255,
+        0.953
+      ],
+      "ALL_plus_PRM7B": [
+        0.952,
+        0.9394,
+        0.9628
+      ],
+      "delta_vs_ALL": [
+        0.0551,
+        0.0417,
+        0.07
+      ],
+      "hard_subset_ALL_plus_PRM7B": [
+        0.9229,
+        0.8996,
+        0.9448
+      ],
+      "loso_ALL_plus_PRM7B": [
+        0.9501,
+        0.9372,
+        0.9615
+      ],
+      "per_split_ALL_plus_PRM7B": {
+        "gsm8k": 0.9743,
+        "math": 0.9563,
+        "olympiadbench": 0.8905,
+        "omnimath": 0.9206
+      }
+    },
+    "localisation_10seed_mean": {
+      "PRM7B_alone_exact": 60.49,
+      "(b)+PRM-7B": {
+        "exact": 67.99,
+        "within_one": 82.03,
+        "invisible_exact": 58.03,
+        "visible_exact": 72.0
+      },
+      "(f'-7B)": {
+        "exact": 68.04,
+        "within_one": 81.99,
+        "invisible_exact": 57.98,
+        "visible_exact": 72.09
+      },
+      "Probe-7B alone": {
+        "exact": 48.12,
+        "within_one": 74.21,
+        "invisible_exact": 43.18,
+        "visible_exact": 50.11
+      },
+      "(f'-7B)+Probe-7B": {
+        "exact": 68.03,
+        "within_one": 82.5,
+        "invisible_exact": 57.76,
+        "visible_exact": 72.17
+      }
+    },
+    "protocol_gsm8k_threshold": {
+      "PRM7B_alone": {
+        "threshold": 0.0506,
+        "per_split_f1": {
+          "gsm8k": 82.77,
+          "math": 73.51,
+          "olympiadbench": 59.53,
+          "omnimath": 48.58
+        },
+        "mean_f1": 66.1,
+        "pooled_f1": 67.59,
+        "acc_err": 59.07,
+        "acc_corr": 78.97
+      },
+      "ALL_plus_PRM7B_fprime7B": {
+        "threshold": 0.4754,
+        "per_split_f1": {
+          "gsm8k": 83.77,
+          "math": 77.72,
+          "olympiadbench": 64.09,
+          "omnimath": 63.1
+        },
+        "mean_f1": 72.17,
+        "pooled_f1": 73.36,
+        "acc_err": 64.48,
+        "acc_corr": 85.09
+      },
+      "ALL_plus_PRM7B_fprime7B_probe7B": {
+        "threshold": 0.4754,
+        "per_split_f1": {
+          "gsm8k": 84.68,
+          "math": 78.49,
+          "olympiadbench": 64.09,
+          "omnimath": 62.83
+        },
+        "mean_f1": 72.52,
+        "pooled_f1": 73.69,
+        "acc_err": 64.99,
+        "acc_corr": 85.09
+      }
+    }
+  },
+  "zero_shot_hard2verify_200_7B": {
+    "n_total": 200,
+    "n_err": 158,
+    "detection": {
+      "ALL_plus_PRM7B": [
+        0.6371,
+        0.5407,
+        0.7329
+      ],
+      "PRM7B_alone": [
+        0.6484,
+        0.5476,
+        0.75
+      ]
+    },
+    "localisation": {
+      "PRM7B_first_below_t": {
+        "exact": 27.85,
+        "exact_ci": [
+          21.52,
+          34.81
+        ],
+        "within_one": 41.77,
+        "invisible_exact": 30.38
+      },
+      "(f'-7B)": {
+        "exact": 26.58,
+        "exact_ci": [
+          20.25,
+          33.54
+        ],
+        "within_one": 46.84,
+        "invisible_exact": 21.52
+      },
+      "Probe-7B_alone": {
+        "exact": 25.95,
+        "exact_ci": [
+          18.99,
+          32.91
+        ],
+        "within_one": 48.73,
+        "invisible_exact": 26.58
+      },
+      "(f'-7B)+Probe-7B": {
+        "exact": 24.68,
+        "exact_ci": [
+          18.35,
+          31.65
+        ],
+        "within_one": 46.84,
+        "invisible_exact": 17.72
+      }
+    },
+    "protocol_frozen_gsm8k_thr": {
+      "PRM7B_alone": {
+        "threshold": 0.0506,
+        "f1": 11.37,
+        "ci": [
+          0.0,
+          20.42
+        ],
+        "acc_err": 27.85,
+        "acc_corr": 7.14
+      },
+      "ALL_plus_PRM7B_fprime7B": {
+        "threshold": 0.4754,
+        "f1": 16.32,
+        "ci": [
+          5.29,
+          24.29
+        ],
+        "acc_err": 25.95,
+        "acc_corr": 11.9
+      },
+      "ALL_plus_PRM7B_fprime7B_probe7B": {
+        "threshold": 0.4754,
+        "f1": 15.93,
+        "ci": [
+          5.19,
+          23.7
+        ],
+        "acc_err": 24.05,
+        "acc_corr": 11.9
+      }
+    }
+  },
+  "zero_shot_mr_gsm8k_500_7B": {
+    "n_total": 500,
+    "n_err": 250,
+    "detection": {
+      "ALL_plus_PRM7B": [
+        0.9823,
+        0.9698,
+        0.9921
+      ],
+      "PRM7B_alone": [
+        0.9704,
+        0.9549,
+        0.9824
+      ]
+    },
+    "localisation": {
+      "PRM7B_first_below_t": {
+        "exact": 72.0,
+        "exact_ci": [
+          66.4,
+          77.2
+        ],
+        "within_one": 86.0,
+        "invisible_exact": 69.7
+      },
+      "(f'-7B)": {
+        "exact": 70.4,
+        "exact_ci": [
+          64.8,
+          76.0
+        ],
+        "within_one": 83.6,
+        "invisible_exact": 59.09
+      },
+      "Probe-7B_alone": {
+        "exact": 43.2,
+        "exact_ci": [
+          37.19,
+          49.6
+        ],
+        "within_one": 65.2,
+        "invisible_exact": 45.45
+      },
+      "(f'-7B)+Probe-7B": {
+        "exact": 71.6,
+        "exact_ci": [
+          65.6,
+          77.2
+        ],
+        "within_one": 86.0,
+        "invisible_exact": 60.61
+      }
+    },
+    "protocol_frozen_gsm8k_thr": {
+      "PRM7B_alone": {
+        "threshold": 0.0506,
+        "f1": 78.31,
+        "ci": [
+          74.26,
+          82.07
+        ],
+        "acc_err": 70.8,
+        "acc_corr": 87.6
+      },
+      "ALL_plus_PRM7B_fprime7B": {
+        "threshold": 0.4754,
+        "f1": 77.98,
+        "ci": [
+          73.86,
+          81.74
+        ],
+        "acc_err": 68.8,
+        "acc_corr": 90.0
+      },
+      "ALL_plus_PRM7B_fprime7B_probe7B": {
+        "threshold": 0.4754,
+        "f1": 79.0,
+        "ci": [
+          74.96,
+          82.7
+        ],
+        "acc_err": 70.4,
+        "acc_corr": 90.0
+      }
+    }
+  },
+  "ood_prm800k_200_to_100_7B": {
+    "ALL_plus_PRM7B_auroc": [
+      0.944,
+      0.8966,
+      0.9784
+    ],
+    "PRM7B_alone_auroc": [
+      0.924,
+      0.8672,
+      0.9688
+    ],
+    "(f'-7B)_exact_w1": [
+      54.0,
+      60.0
+    ],
+    "(f'-7B)+Probe7B_exact_w1": [
+      54.0,
+      62.0
+    ],
+    "protocol_f1_ours_7B": 65.37,
+    "protocol_f1_prm7B_alone": 63.14
+  },
+  "ood_math_shepherd_200_to_100_7B": {
+    "ALL_plus_PRM7B_auroc": [
+      0.9856,
+      0.9615,
+      1.0
+    ],
+    "PRM7B_alone_auroc": [
+      0.9332,
+      0.8809,
+      0.9731
+    ],
+    "(f'-7B)_exact_w1": [
+      48.0,
+      62.0
+    ],
+    "(f'-7B)+Probe7B_exact_w1": [
+      42.0,
+      66.0
+    ],
+    "protocol_f1_ours_7B": 58.43,
+    "protocol_f1_prm7B_alone": 61.54
+  },
+  "transfer_prm800k_to_math_shepherd_7B": {
+    "ALL_plus_PRM7B_auroc": [
+      0.9632,
+      0.9287,
+      0.9883
+    ],
+    "PRM7B_alone_auroc": [
+      0.9332,
+      0.8809,
+      0.9731
+    ],
+    "(f'-7B)_exact_w1": [
+      52.0,
+      70.0
+    ],
+    "(f'-7B)+Probe7B_exact_w1": [
+      52.0,
+      68.0
+    ],
+    "protocol_f1_ours_7B": 60.39,
+    "protocol_f1_prm7B_alone": 54.84
+  }
+}

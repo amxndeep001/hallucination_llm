@@ -1,0 +1,100 @@
+{"id": "math_shepherd_test-2628", "step_scores": [0.13987, 0.53522], "n_tokens": 143}
+{"id": "math_shepherd_test-8710", "step_scores": [0.96564, 0.9989, 0.11241, 0.69264, 0.83762, 0.51794], "n_tokens": 275}
+{"id": "math_shepherd_test-17458", "step_scores": [0.60903, 0.89661, 0.05665], "n_tokens": 180}
+{"id": "math_shepherd_test-33001", "step_scores": [0.97595, 0.99351, 0.06098, 0.33808], "n_tokens": 236}
+{"id": "math_shepherd_test-39433", "step_scores": [0.88039, 0.99574, 0.99785, 0.13207, 0.17924, 0.0164], "n_tokens": 299}
+{"id": "math_shepherd_test-43313", "step_scores": [0.99898, 0.9972, 0.99813, 0.06854, 0.01691], "n_tokens": 247}
+{"id": "math_shepherd_test-50170", "step_scores": [0.01417, 0.05071, 0.8808, 0.05108, 0.09074], "n_tokens": 260}
+{"id": "math_shepherd_test-53659", "step_scores": [0.00582, 0.05146], "n_tokens": 216}
+{"id": "math_shepherd_test-58314", "step_scores": [0.32595, 0.95946, 0.80441, 0.96814, 0.88914], "n_tokens": 314}
+{"id": "math_shepherd_test-61261", "step_scores": [0.62521, 0.97558, 0.02387], "n_tokens": 270}
+{"id": "math_shepherd_test-62087", "step_scores": [0.66541, 0.05033, 0.01883], "n_tokens": 199}
+{"id": "math_shepherd_test-63913", "step_scores": [0.98776, 0.00639, 0.03114, 0.19559, 0.06804, 0.30487], "n_tokens": 192}
+{"id": "math_shepherd_test-66529", "step_scores": [0.92523, 0.00236, 0.01353], "n_tokens": 139}
+{"id": "math_shepherd_test-70146", "step_scores": [0.30198, 0.62085, 0.00986, 0.03818, 0.54014], "n_tokens": 252}
+{"id": "math_shepherd_test-70955", "step_scores": [0.0184, 0.71063, 0.02865], "n_tokens": 210}
+{"id": "math_shepherd_test-75676", "step_scores": [0.22169, 0.18803, 0.97904, 0.72594, 0.99612, 0.96182, 0.20562], "n_tokens": 272}
+{"id": "math_shepherd_test-82850", "step_scores": [0.95041, 0.75851, 0.2987, 0.08945], "n_tokens": 321}
+{"id": "math_shepherd_test-89207", "step_scores": [0.25349, 0.85537, 0.42626, 0.0538, 0.33677, 0.11358], "n_tokens": 432}
+{"id": "math_shepherd_test-91329", "step_scores": [0.19498, 0.11757], "n_tokens": 185}
+{"id": "math_shepherd_test-97015", "step_scores": [0.24872, 0.97463, 0.95791, 0.85294, 0.97304, 0.60906], "n_tokens": 208}
+{"id": "math_shepherd_test-104126", "step_scores": [0.16053, 0.00806, 0.29747, 0.00712], "n_tokens": 206}
+{"id": "math_shepherd_test-104247", "step_scores": [0.00825, 0.38417], "n_tokens": 134}
+{"id": "math_shepherd_test-108781", "step_scores": [0.15662, 0.34643, 0.21867, 0.49945, 0.10521, 0.12003, 0.32595, 0.17953], "n_tokens": 281}
+{"id": "math_shepherd_test-109776", "step_scores": [0.02049, 0.89479, 0.37248, 0.23441], "n_tokens": 262}
+{"id": "math_shepherd_test-111285", "step_scores": [0.01343, 0.13432, 0.00971], "n_tokens": 220}
+{"id": "math_shepherd_test-121793", "step_scores": [0.98073, 0.99822], "n_tokens": 156}
+{"id": "math_shepherd_test-122738", "step_scores": [0.602, 0.97156, 0.72952], "n_tokens": 254}
+{"id": "math_shepherd_test-125132", "step_scores": [0.96066, 0.99646, 0.99599, 0.99857, 0.9932, 0.99845], "n_tokens": 309}
+{"id": "math_shepherd_test-125854", "step_scores": [0.98795, 0.99898, 0.99848], "n_tokens": 280}
+{"id": "math_shepherd_test-126542", "step_scores": [0.95465, 0.99955, 0.32295, 0.99593], "n_tokens": 244}
+{"id": "math_shepherd_test-127250", "step_scores": [0.99673, 0.99218, 0.99745], "n_tokens": 192}
+{"id": "math_shepherd_test-131647", "step_scores": [0.12379, 0.9772, 0.53116, 0.90599], "n_tokens": 284}
+{"id": "math_shepherd_test-134810", "step_scores": [0.89479, 0.99854, 0.99854, 0.97113], "n_tokens": 199}
+{"id": "math_shepherd_test-135300", "step_scores": [0.99073, 0.99567, 0.98967, 0.02442, 0.94854], "n_tokens": 197}
+{"id": "math_shepherd_test-137041", "step_scores": [0.99371, 0.98527, 0.99859], "n_tokens": 256}
+{"id": "math_shepherd_test-137187", "step_scores": [0.99567, 0.99859], "n_tokens": 154}
+{"id": "math_shepherd_test-137985", "step_scores": [0.97805, 0.99865, 0.99688], "n_tokens": 152}
+{"id": "math_shepherd_test-138933", "step_scores": [0.99341, 0.99865, 0.97364, 0.99942], "n_tokens": 275}
+{"id": "math_shepherd_test-142295", "step_scores": [0.99194, 0.99635, 0.9992], "n_tokens": 164}
+{"id": "math_shepherd_test-143346", "step_scores": [0.99981, 0.99939, 0.99737, 0.89181, 0.99861], "n_tokens": 129}
+{"id": "math_shepherd_test-144040", "step_scores": [0.88991, 0.98728, 0.96036], "n_tokens": 265}
+{"id": "math_shepherd_test-154866", "step_scores": [0.7013, 0.99436], "n_tokens": 209}
+{"id": "math_shepherd_test-155665", "step_scores": [0.94376, 0.84997, 0.99894], "n_tokens": 169}
+{"id": "math_shepherd_test-157201", "step_scores": [0.80069, 0.49597], "n_tokens": 191}
+{"id": "math_shepherd_test-158675", "step_scores": [0.98201, 0.99894, 0.99848], "n_tokens": 202}
+{"id": "math_shepherd_test-158836", "step_scores": [0.73221, 0.2934, 0.96486], "n_tokens": 186}
+{"id": "math_shepherd_test-159132", "step_scores": [0.56386, 0.94929, 0.98849], "n_tokens": 203}
+{"id": "math_shepherd_test-167593", "step_scores": [0.90829, 0.98201], "n_tokens": 114}
+{"id": "math_shepherd_test-170236", "step_scores": [0.97805, 0.95431], "n_tokens": 214}
+{"id": "math_shepherd_test-170388", "step_scores": [0.95791, 0.45659, 0.73211, 0.15817], "n_tokens": 205}
+{"id": "math_shepherd_test-176890", "step_scores": [0.99936, 0.99956, 0.98295, 0.42537, 0.23161, 0.98215, 0.56336, 0.33677, 0.19437], "n_tokens": 284}
+{"id": "math_shepherd_test-185767", "step_scores": [0.99524, 0.00794, 0.02246], "n_tokens": 206}
+{"id": "math_shepherd_test-191440", "step_scores": [0.99795, 0.99933, 0.99827, 0.97304, 0.97667, 0.99749, 0.99792, 0.99945], "n_tokens": 267}
+{"id": "math_shepherd_test-192392", "step_scores": [0.99845, 0.99843, 0.00986, 0.06465], "n_tokens": 228}
+{"id": "math_shepherd_test-195460", "step_scores": [0.99733, 0.99478, 0.01473, 0.10375, 0.80441, 0.9752, 0.65025, 0.9263, 0.68321], "n_tokens": 726}
+{"id": "math_shepherd_test-197840", "step_scores": [0.99361, 0.99453, 0.03705, 0.77322, 0.98757, 0.56674, 0.01578, 0.01343], "n_tokens": 632}
+{"id": "math_shepherd_test-200617", "step_scores": [0.98776, 0.99341, 0.9985, 0.12106], "n_tokens": 355}
+{"id": "math_shepherd_test-201675", "step_scores": [0.00564, 0.11437], "n_tokens": 135}
+{"id": "math_shepherd_test-206319", "step_scores": [0.9985, 0.20118, 0.55797, 0.76489, 0.30116, 0.00971], "n_tokens": 236}
+{"id": "math_shepherd_test-208737", "step_scores": [0.99879, 0.99942, 0.99909, 0.99737, 0.99778, 0.99819, 0.99879, 0.9995, 0.45435, 0.40051, 0.01691], "n_tokens": 307}
+{"id": "math_shepherd_test-209422", "step_scores": [0.99697, 0.99181, 0.92995, 0.95328, 0.13342, 0.47147, 0.55434, 0.04337], "n_tokens": 498}
+{"id": "math_shepherd_test-215694", "step_scores": [0.99652, 0.9996, 0.99966, 0.95465, 0.00137], "n_tokens": 199}
+{"id": "math_shepherd_test-217211", "step_scores": [0.98831, 0.99872, 0.10321, 0.01215, 0.07921], "n_tokens": 183}
+{"id": "math_shepherd_test-217911", "step_scores": [0.99087, 0.16479, 0.02129, 0.01473, 0.89661, 0.01133, 0.03234, 0.01785], "n_tokens": 435}
+{"id": "math_shepherd_test-218165", "step_scores": [0.41913, 0.28857, 0.01869], "n_tokens": 413}
+{"id": "math_shepherd_test-218591", "step_scores": [0.99532, 0.29179, 0.5653, 0.14176], "n_tokens": 237}
+{"id": "math_shepherd_test-219426", "step_scores": [0.99436, 0.23846, 0.01869], "n_tokens": 188}
+{"id": "math_shepherd_test-222011", "step_scores": [0.16559, 0.03091], "n_tokens": 103}
+{"id": "math_shepherd_test-232699", "step_scores": [0.9995, 0.69575], "n_tokens": 119}
+{"id": "math_shepherd_test-233547", "step_scores": [0.99673, 0.00178, 0.00927, 0.01679], "n_tokens": 123}
+{"id": "math_shepherd_test-240471", "step_scores": [0.99943, 0.0737, 0.96095, 0.79182, 0.60894], "n_tokens": 205}
+{"id": "math_shepherd_test-249980", "step_scores": [0.99785, 0.9984, 0.98269, 0.99951], "n_tokens": 180}
+{"id": "math_shepherd_test-252058", "step_scores": [0.99657, 0.99792, 0.99951, 0.99835], "n_tokens": 172}
+{"id": "math_shepherd_test-253404", "step_scores": [0.99242, 0.70579, 0.70619, 0.96666, 0.98117, 0.99206], "n_tokens": 247}
+{"id": "math_shepherd_test-253855", "step_scores": [0.99906, 0.99906, 0.99883], "n_tokens": 137}
+{"id": "math_shepherd_test-255981", "step_scores": [0.71463, 0.85146, 0.99299, 0.99532, 0.98657, 0.98131, 0.9981, 0.99115, 0.99887, 0.9981, 0.99955, 0.99922, 0.03309], "n_tokens": 389}
+{"id": "math_shepherd_test-258033", "step_scores": [0.99804, 0.99771, 0.99962, 0.9932, 0.99943], "n_tokens": 200}
+{"id": "math_shepherd_test-260023", "step_scores": [0.98738, 0.99635, 0.99867, 0.99539, 0.99917, 0.99926, 0.99879, 0.99341], "n_tokens": 298}
+{"id": "math_shepherd_test-260074", "step_scores": [0.65445, 0.8977, 0.23336, 0.27747], "n_tokens": 214}
+{"id": "math_shepherd_test-261200", "step_scores": [0.41727, 0.09739, 0.72798, 0.6691, 0.59161], "n_tokens": 297}
+{"id": "math_shepherd_test-274021", "step_scores": [0.96838, 0.5732], "n_tokens": 200}
+{"id": "math_shepherd_test-275521", "step_scores": [0.99953, 0.99827, 0.99955, 0.98493], "n_tokens": 162}
+{"id": "math_shepherd_test-276410", "step_scores": [0.99381, 0.9996, 0.99574, 0.99825, 0.99683, 0.99991, 0.98372, 0.99599, 0.99453, 0.99956, 0.99804, 0.99909, 0.99861, 0.99936], "n_tokens": 298}
+{"id": "math_shepherd_test-280999", "step_scores": [0.97262], "n_tokens": 131}
+{"id": "math_shepherd_test-283676", "step_scores": [0.99599, 0.99593, 0.99967, 0.99733, 0.99861], "n_tokens": 235}
+{"id": "math_shepherd_test-284139", "step_scores": [0.99517, 0.99857], "n_tokens": 134}
+{"id": "math_shepherd_test-284662", "step_scores": [0.99978, 0.9998, 0.99956, 0.99418, 0.98718, 0.91671, 0.99341, 0.99863, 0.99729, 0.99764, 0.9989], "n_tokens": 371}
+{"id": "math_shepherd_test-292373", "step_scores": [0.99854, 0.99181, 0.98269, 0.28022, 0.93245, 0.9458, 0.01987, 0.74651, 0.55712, 0.16996, 0.02113, 0.17838, 0.39304, 0.03068], "n_tokens": 522}
+{"id": "math_shepherd_test-297952", "step_scores": [0.99795, 0.999, 0.99553, 0.14953, 0.01566, 0.35667, 0.07978, 0.04569], "n_tokens": 299}
+{"id": "math_shepherd_test-338288", "step_scores": [0.98967, 0.99914, 0.99494, 0.99683, 0.04638, 0.89405, 0.61208, 0.08211, 0.1221, 0.27396, 0.1294], "n_tokens": 793}
+{"id": "math_shepherd_test-346879", "step_scores": [0.99848, 0.99168, 0.99502, 0.37639, 0.37869, 0.90599, 0.06188, 0.76278, 0.8977, 0.96691, 0.1761, 0.22068, 0.02738], "n_tokens": 707}
+{"id": "math_shepherd_test-347901", "step_scores": [0.88953, 0.98967, 0.99044, 0.99753, 0.9792, 0.51855], "n_tokens": 220}
+{"id": "math_shepherd_test-359751", "step_scores": [0.99729, 0.99813, 0.05541, 0.04468, 0.10017], "n_tokens": 223}
+{"id": "math_shepherd_test-368179", "step_scores": [0.99567, 0.18011, 0.11124, 0.12421, 0.9855, 0.98698, 0.93391, 0.9173, 0.95328, 0.15457, 0.35309, 0.94335, 0.03334], "n_tokens": 761}
+{"id": "math_shepherd_test-391025", "step_scores": [0.99978, 0.99956, 0.99992, 0.99553, 0.99931, 0.99921, 0.99813, 0.99988, 0.99795, 0.95362, 0.99733], "n_tokens": 294}
+{"id": "math_shepherd_test-395811", "step_scores": [0.99984, 0.99635, 0.99822, 0.99918, 0.98615, 0.99903, 0.99918, 0.9932, 0.99567], "n_tokens": 242}
+{"id": "math_shepherd_test-396433", "step_scores": [0.99819, 0.99918, 0.99978, 0.99974], "n_tokens": 203}
+{"id": "math_shepherd_test-408124", "step_scores": [0.99792, 0.99966, 0.99973, 0.99931, 0.9994, 0.9991, 0.63974, 0.99612], "n_tokens": 236}
+{"id": "math_shepherd_test-422483", "step_scores": [0.99418, 0.9923, 0.99486, 0.9972, 0.63273, 0.97324], "n_tokens": 268}
+{"id": "math_shepherd_test-439081", "step_scores": [0.99692, 0.99865, 0.99478, 0.99989], "n_tokens": 206}

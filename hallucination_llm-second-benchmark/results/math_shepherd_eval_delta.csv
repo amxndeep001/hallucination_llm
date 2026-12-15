@@ -1,0 +1,69 @@
+split,section,method,vs,group,metric,delta,ci_low,ci_high,n
+math_shepherd_train_cv5,detection,ALL + PRM,ALL,all,auroc,0.015,-0.001,0.04,200
+math_shepherd_train_cv5,localisation,(f') + probe,(f'),erroneous,exact,-4.0,-10.0,1.0,100
+math_shepherd_train_cv5,localisation,(f') + probe,(f'),invisible,exact,0.0,0.0,0.0,22
+math_shepherd_train_cv5,localisation,(f') + probe,(f'),visible,exact,-5.1,-12.8,1.3,78
+math_shepherd_train_cv5,localisation,(f') + probe,always-middle,erroneous,exact,31.0,19.0,42.0,100
+math_shepherd_train_cv5,localisation,(f') + probe,always-middle,invisible,exact,40.9,22.7,63.6,22
+math_shepherd_train_cv5,localisation,(f') + probe,always-middle,visible,exact,28.2,14.1,42.3,78
+math_shepherd_train_cv5,localisation,(f'),always-middle,erroneous,exact,35.0,23.0,46.0,100
+math_shepherd_train_cv5,localisation,(f'),always-middle,invisible,exact,40.9,22.7,63.6,22
+math_shepherd_train_cv5,localisation,(f'),always-middle,visible,exact,33.3,19.2,47.4,78
+math_shepherd_train_cv5,localisation,(b),always-middle,erroneous,exact,26.0,14.0,37.0,100
+math_shepherd_train_cv5,localisation,(b),always-middle,invisible,exact,31.8,13.6,50.1,22
+math_shepherd_train_cv5,localisation,(b),always-middle,visible,exact,24.4,10.3,37.2,78
+math_shepherd_train_cv5,localisation,(f'),(b),erroneous,exact,9.0,-1.0,18.0,100
+math_shepherd_train_cv5,localisation,(f'),(b),invisible,exact,9.1,-9.1,27.3,22
+math_shepherd_train_cv5,localisation,(f'),(b),visible,exact,9.0,-2.6,19.2,78
+math_shepherd_train_cv5,protocol,ALL + PRM + (f') + probe,ALL + PRM + (f'),all,f1,-3.3,-8.0,0.9,200
+math_shepherd_test,detection,ALL + PRM,ALL,all,auroc,0.016,0.0,0.043,100
+math_shepherd_test,localisation,(f') + probe,(f'),erroneous,exact,2.0,0.0,6.0,50
+math_shepherd_test,localisation,(f') + probe,(f'),invisible,exact,0.0,0.0,0.0,14
+math_shepherd_test,localisation,(f') + probe,(f'),visible,exact,2.8,0.0,8.3,36
+math_shepherd_test,localisation,(f') + probe,always-middle,erroneous,exact,18.0,0.0,36.0,50
+math_shepherd_test,localisation,(f') + probe,always-middle,invisible,exact,28.6,0.0,57.1,14
+math_shepherd_test,localisation,(f') + probe,always-middle,visible,exact,13.9,-8.3,36.1,36
+math_shepherd_test,localisation,(f'),always-middle,erroneous,exact,16.0,-4.0,34.0,50
+math_shepherd_test,localisation,(f'),always-middle,invisible,exact,28.6,0.0,57.1,14
+math_shepherd_test,localisation,(f'),always-middle,visible,exact,11.1,-11.1,33.3,36
+math_shepherd_test,localisation,(b),always-middle,erroneous,exact,2.0,-14.0,20.0,50
+math_shepherd_test,localisation,(b),always-middle,invisible,exact,0.0,-21.4,21.4,14
+math_shepherd_test,localisation,(b),always-middle,visible,exact,2.8,-19.4,25.0,36
+math_shepherd_test,localisation,(f'),(b),erroneous,exact,14.0,0.0,28.0,50
+math_shepherd_test,localisation,(f'),(b),invisible,exact,28.6,0.0,57.1,14
+math_shepherd_test,localisation,(f'),(b),visible,exact,8.3,-5.6,22.2,36
+math_shepherd_test,protocol,ALL + PRM + (f') + probe,ALL + PRM + (f'),all,f1,1.9,0.0,6.6,100
+transfer_ms_to_prm800k_test,detection,ALL + PRM,ALL,all,auroc,0.019,-0.024,0.069,100
+transfer_ms_to_prm800k_test,localisation,(f') + probe,(f'),erroneous,exact,0.0,-8.0,8.0,50
+transfer_ms_to_prm800k_test,localisation,(f') + probe,(f'),invisible,exact,0.0,-13.3,13.3,30
+transfer_ms_to_prm800k_test,localisation,(f') + probe,(f'),visible,exact,0.0,0.0,0.0,20
+transfer_ms_to_prm800k_test,localisation,(f') + probe,always-middle,erroneous,exact,12.0,-2.0,26.0,50
+transfer_ms_to_prm800k_test,localisation,(f') + probe,always-middle,invisible,exact,13.3,-6.7,33.3,30
+transfer_ms_to_prm800k_test,localisation,(f') + probe,always-middle,visible,exact,10.0,-10.0,30.0,20
+transfer_ms_to_prm800k_test,localisation,(f'),always-middle,erroneous,exact,12.0,-2.0,26.0,50
+transfer_ms_to_prm800k_test,localisation,(f'),always-middle,invisible,exact,13.3,-6.7,33.3,30
+transfer_ms_to_prm800k_test,localisation,(f'),always-middle,visible,exact,10.0,-10.0,30.0,20
+transfer_ms_to_prm800k_test,localisation,(b),always-middle,erroneous,exact,14.0,0.0,28.0,50
+transfer_ms_to_prm800k_test,localisation,(b),always-middle,invisible,exact,13.3,-6.7,33.3,30
+transfer_ms_to_prm800k_test,localisation,(b),always-middle,visible,exact,15.0,-5.0,35.0,20
+transfer_ms_to_prm800k_test,localisation,(f'),(b),erroneous,exact,-2.0,-14.0,10.0,50
+transfer_ms_to_prm800k_test,localisation,(f'),(b),invisible,exact,0.0,-16.7,16.7,30
+transfer_ms_to_prm800k_test,localisation,(f'),(b),visible,exact,-5.0,-20.0,10.0,20
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f') + probe,ALL + PRM + (f'),all,f1,2.5,-5.6,11.3,100
+transfer_prm800k_to_math_shepherd_test,detection,ALL + PRM,ALL,all,auroc,0.011,-0.002,0.032,100
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,(f'),erroneous,exact,4.0,0.0,10.0,50
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,(f'),invisible,exact,7.1,0.0,21.4,14
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,(f'),visible,exact,2.8,0.0,8.3,36
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,always-middle,erroneous,exact,24.0,6.0,42.0,50
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,always-middle,invisible,exact,21.4,-7.1,50.0,14
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,always-middle,visible,exact,25.0,2.8,47.2,36
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),always-middle,erroneous,exact,20.0,2.0,38.0,50
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),always-middle,invisible,exact,14.3,-14.3,42.9,14
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),always-middle,visible,exact,22.2,0.0,41.7,36
+transfer_prm800k_to_math_shepherd_test,localisation,(b),always-middle,erroneous,exact,-2.0,-20.0,14.0,50
+transfer_prm800k_to_math_shepherd_test,localisation,(b),always-middle,invisible,exact,-14.3,-35.7,0.0,14
+transfer_prm800k_to_math_shepherd_test,localisation,(b),always-middle,visible,exact,2.8,-19.4,25.0,36
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),(b),erroneous,exact,22.0,6.0,40.0,50
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),(b),invisible,exact,28.6,7.1,50.0,14
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),(b),visible,exact,19.4,-2.8,41.7,36
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f') + probe,ALL + PRM + (f'),all,f1,3.2,0.0,8.3,100

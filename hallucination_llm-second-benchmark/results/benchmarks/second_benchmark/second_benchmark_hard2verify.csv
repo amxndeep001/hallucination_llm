@@ -1,0 +1,63 @@
+benchmark,section,method,group,metric,value,ci_low,ci_high,interval_type,n
+hard2verify,sample,,all,n_solutions,200,,,,200
+hard2verify,sample,,all,n_erroneous,158,,,,200
+hard2verify,sample,,all,n_correct,42,,,,200
+hard2verify,detection,ALL,all,auroc,0.51,0.419,0.608,95% CI,200
+hard2verify,detection,ALL + PRM,all,auroc,0.515,0.419,0.615,95% CI,200
+hard2verify,detection,PRM alone,all,auroc,0.504,0.404,0.604,95% CI,200
+hard2verify,localisation,,erroneous,invisible_share,50.0,,,,158
+hard2verify,localisation,always-middle,erroneous,exact,14.6,9.5,20.9,95% CI,158
+hard2verify,localisation,always-middle,erroneous,within_one,43.7,35.4,51.3,95% CI,158
+hard2verify,localisation,always-middle,invisible,exact,8.9,,,,79
+hard2verify,localisation,always-middle,visible,exact,20.3,,,,79
+hard2verify,localisation,(b),erroneous,exact,28.5,21.5,36.1,95% CI,158
+hard2verify,localisation,(b),erroneous,within_one,50.6,42.4,58.2,95% CI,158
+hard2verify,localisation,(b),invisible,exact,25.3,,,,79
+hard2verify,localisation,(b),visible,exact,31.6,,,,79
+hard2verify,localisation,(b) + PRM,erroneous,exact,27.2,20.3,33.5,95% CI,158
+hard2verify,localisation,(b) + PRM,erroneous,within_one,48.1,40.5,55.7,95% CI,158
+hard2verify,localisation,(b) + PRM,invisible,exact,20.3,,,,79
+hard2verify,localisation,(b) + PRM,visible,exact,34.2,,,,79
+hard2verify,localisation,(f'),erroneous,exact,25.9,19.0,32.9,95% CI,158
+hard2verify,localisation,(f'),erroneous,within_one,47.5,39.2,55.1,95% CI,158
+hard2verify,localisation,(f'),invisible,exact,21.5,,,,79
+hard2verify,localisation,(f'),visible,exact,30.4,,,,79
+hard2verify,localisation,(f') + probe,erroneous,exact,25.9,19.0,33.5,95% CI,158
+hard2verify,localisation,(f') + probe,erroneous,within_one,45.6,38.0,53.2,95% CI,158
+hard2verify,localisation,(f') + probe,invisible,exact,26.6,,,,79
+hard2verify,localisation,(f') + probe,visible,exact,25.3,,,,79
+hard2verify,localisation,always-middle,generator=GPT-5,exact,22.2,,,,45
+hard2verify,localisation,(b),generator=GPT-5,exact,24.4,,,,45
+hard2verify,localisation,(b) + PRM,generator=GPT-5,exact,28.9,,,,45
+hard2verify,localisation,(f'),generator=GPT-5,exact,26.7,,,,45
+hard2verify,localisation,(f') + probe,generator=GPT-5,exact,20.0,,,,45
+hard2verify,localisation,always-middle,generator=claude-sonnet-4,exact,11.8,,,,68
+hard2verify,localisation,(b),generator=claude-sonnet-4,exact,25.0,,,,68
+hard2verify,localisation,(b) + PRM,generator=claude-sonnet-4,exact,20.6,,,,68
+hard2verify,localisation,(f'),generator=claude-sonnet-4,exact,20.6,,,,68
+hard2verify,localisation,(f') + probe,generator=claude-sonnet-4,exact,25.0,,,,68
+hard2verify,localisation,always-middle,generator=gemini-2.5-pro,exact,11.1,,,,45
+hard2verify,localisation,(b),generator=gemini-2.5-pro,exact,37.8,,,,45
+hard2verify,localisation,(b) + PRM,generator=gemini-2.5-pro,exact,35.6,,,,45
+hard2verify,localisation,(f'),generator=gemini-2.5-pro,exact,33.3,,,,45
+hard2verify,localisation,(f') + probe,generator=gemini-2.5-pro,exact,33.3,,,,45
+hard2verify,protocol,PRM alone,all,f1,0.0,0.0,0.0,95% CI,200
+hard2verify,protocol,PRM alone,all,acc_erroneous,14.6,,,,158
+hard2verify,protocol,PRM alone,all,acc_correct,0.0,,,,42
+hard2verify,protocol,PRM alone,all,flagged_pct,100.0,,,,200
+hard2verify,protocol,PRM alone,all,threshold,0.3421,,,,
+hard2verify,protocol,ALL + PRM + (f'),all,f1,14.8,5.0,21.6,95% CI,200
+hard2verify,protocol,ALL + PRM + (f'),all,acc_erroneous,19.6,,,,158
+hard2verify,protocol,ALL + PRM + (f'),all,acc_correct,11.9,,,,42
+hard2verify,protocol,ALL + PRM + (f'),all,flagged_pct,88.0,,,,200
+hard2verify,protocol,ALL + PRM + (f'),all,threshold,0.4582,,,,
+hard2verify,protocol,ALL + PRM + (f') + probe,all,f1,15.2,5.0,22.0,95% CI,200
+hard2verify,protocol,ALL + PRM + (f') + probe,all,acc_erroneous,20.9,,,,158
+hard2verify,protocol,ALL + PRM + (f') + probe,all,acc_correct,11.9,,,,42
+hard2verify,protocol,ALL + PRM + (f') + probe,all,flagged_pct,88.0,,,,200
+hard2verify,protocol,ALL + PRM + (f') + probe,all,threshold,0.4582,,,,
+hard2verify,reading,(f') + probe minus (f'),erroneous,interval_width,10.8,,,,158
+hard2verify,reading,(f') + probe,erroneous,inconclusive,0.0,,,,158
+hard2verify,reading,(f') + probe,erroneous,transfers,0.0,,,,158
+hard2verify,reading,(f'),erroneous,near_always_middle,0.0,,,,158
+hard2verify,reading,(f') + probe,invisible,secondary_met,0.0,,,,79

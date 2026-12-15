@@ -1,0 +1,48 @@
+===== Random-network control: the same probe on a randomly initialised model of the same architecture
+PRE-REGISTERED READING: the gain is "not a shortcut" if (f') + probe still improves exact match by at least +4 points pooled over (f'), with the paired interval above zero on at least 8 of 10 seeds, under leave-one-generator-out AND the lexical control reaches less than half of the hidden-state gain.
+  trained layer 19, last token: done
+  trained layer 19, mean: done
+  trained layer 28, last token: done
+  trained layer 28, mean: done
+  random layer 19, last token: done
+  random layer 19, mean: done
+  random layer 28, last token: done
+  random layer 28, mean: done
+trained-model rows reproduce results/probe.csv
+
+## Exact / within one %, mean over fold seeds 0-9
+
+| system | gsm8k | math | olympiadbench | omnimath | pooled | invisible | visible |
+|---|---|---|---|---|---|---|---|
+| (f') | 61.4 / 83.0 | 42.8 / 72.0 | 32.4 / 58.3 | 35.3 / 64.4 | 43.2 / 69.5 | 18.4 / 58.1 | 53.2 / 74.1 |
+| probe alone, trained [layer 19, last token] | 48.0 / 73.5 | 39.0 / 71.0 | 33.9 / 58.6 | 40.4 / 68.6 | 40.5 / 68.0 | 35.9 / 63.2 | 42.4 / 69.9 |
+| (f') + probe, trained [layer 19, last token] | 61.6 / 82.1 | 49.9 / 76.3 | 36.4 / 60.4 | 42.6 / 70.8 | 47.7 / 72.5 | 30.9 / 59.8 | 54.5 / 77.6 |
+| probe alone, trained [layer 19, mean] | 52.7 / 81.6 | 44.2 / 72.6 | 37.7 / 63.7 | 42.6 / 69.5 | 44.4 / 72.0 | 39.0 / 66.7 | 46.6 / 74.1 |
+| (f') + probe, trained [layer 19, mean] | 66.5 / 83.5 | 53.8 / 76.9 | 41.3 / 63.1 | 45.9 / 71.9 | 52.0 / 73.9 | 34.1 / 63.0 | 59.1 / 78.3 |
+| probe alone, trained [layer 28, last token] | 46.5 / 70.4 | 39.1 / 67.8 | 31.4 / 55.7 | 38.8 / 64.9 | 39.1 / 64.7 | 34.3 / 61.9 | 41.1 / 65.9 |
+| (f') + probe, trained [layer 28, last token] | 61.4 / 79.3 | 50.4 / 74.6 | 34.9 / 58.3 | 42.9 / 70.0 | 47.5 / 70.6 | 27.7 / 56.2 | 55.5 / 76.4 |
+| probe alone, trained [layer 28, mean] | 42.4 / 73.0 | 46.6 / 70.0 | 37.7 / 59.7 | 40.3 / 68.3 | 41.6 / 67.8 | 39.1 / 64.8 | 42.6 / 69.1 |
+| (f') + probe, trained [layer 28, mean] | 64.9 / 81.5 | 51.7 / 75.1 | 38.8 / 58.5 | 42.1 / 69.4 | 49.4 / 71.2 | 29.7 / 58.6 | 57.4 / 76.3 |
+| probe alone, random [layer 19, last token] | 25.5 / 59.4 | 25.7 / 61.9 | 15.7 / 43.4 | 23.5 / 57.6 | 22.6 / 55.5 | 18.2 / 61.8 | 24.4 / 53.0 |
+| (f') + probe, random [layer 19, last token] | 61.3 / 82.6 | 42.8 / 71.3 | 33.3 / 58.6 | 36.2 / 65.1 | 43.6 / 69.5 | 18.8 / 57.9 | 53.6 / 74.2 |
+| probe alone, random [layer 19, mean] | 29.0 / 64.9 | 29.0 / 65.5 | 18.5 / 47.8 | 24.6 / 61.4 | 25.2 / 59.9 | 25.4 / 62.7 | 25.1 / 58.8 |
+| (f') + probe, random [layer 19, mean] | 61.7 / 83.0 | 42.0 / 71.7 | 32.7 / 57.6 | 35.7 / 65.0 | 43.3 / 69.4 | 18.6 / 58.1 | 53.2 / 74.0 |
+| probe alone, random [layer 28, last token] | 26.6 / 59.7 | 28.4 / 61.6 | 16.5 / 43.0 | 24.4 / 57.7 | 24.0 / 55.5 | 19.1 / 59.3 | 25.9 / 54.0 |
+| (f') + probe, random [layer 28, last token] | 61.4 / 82.5 | 42.6 / 71.3 | 33.4 / 58.7 | 35.5 / 64.7 | 43.4 / 69.4 | 18.8 / 58.2 | 53.3 / 73.9 |
+| probe alone, random [layer 28, mean] | 25.8 / 65.5 | 28.2 / 64.4 | 18.3 / 46.2 | 23.0 / 60.7 | 23.7 / 59.2 | 23.9 / 61.5 | 23.7 / 58.3 |
+| (f') + probe, random [layer 28, mean] | 61.5 / 83.3 | 42.0 / 71.5 | 32.8 / 57.8 | 35.3 / 64.6 | 43.1 / 69.4 | 18.4 / 58.0 | 53.1 / 74.0 |
+
+## Paired difference in exact match, points (seeds with CI > 0, CI < 0)
+
+| comparison | gsm8k | math | olympiadbench | omnimath | pooled | invisible | visible |
+|---|---|---|---|---|---|---|---|
+| (f') + random probe minus (f') [layer 19, last token] | -0.1 (0) | -0.1 (0) | +0.9 (0) | +0.9 (1) | +0.4 (0) | +0.4 (0) | +0.4 (1) |
+| trained minus random [layer 19, last token] | +0.3 (0) | +7.1 (5) | +3.1 (0) | +6.4 (4) | +4.1 (8) | +12.1 (10) | +0.9 (0) |
+| (f') + random probe minus (f') [layer 19, mean] | +0.3 (0) | -0.8 (0) | +0.3 (0) | +0.4 (0) | +0.1 (0) | +0.1 (0) | +0.1 (0, -1) |
+| trained minus random [layer 19, mean] | +4.7 (3) | +11.7 (10) | +8.6 (9) | +10.1 (10) | +8.7 (10) | +15.6 (10) | +5.9 (10) |
+| (f') + random probe minus (f') [layer 28, last token] | -0.0 (0) | -0.2 (0) | +1.0 (0) | +0.2 (0) | +0.2 (0) | +0.4 (0) | +0.2 (0) |
+| trained minus random [layer 28, last token] | -0.1 (0) | +7.8 (6) | +1.5 (0) | +7.4 (8) | +4.1 (9) | +8.9 (10) | +2.1 (1) |
+| (f') + random probe minus (f') [layer 28, mean] | +0.0 (0) | -0.8 (0) | +0.4 (0) | +0.0 (0) | -0.1 (0) | -0.0 (0) | -0.1 (0) |
+| trained minus random [layer 28, mean] | +3.4 (1) | +9.7 (9) | +6.0 (6) | +6.7 (6) | +6.3 (10) | +11.3 (10) | +4.3 (5) |
+-> results/probe_random.csv
+-> results/probe_random_delta.csv

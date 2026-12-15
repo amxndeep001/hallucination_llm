@@ -1,0 +1,204 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+--- restart Thu Dec  3 22:22:43 IST 2026 after a stalled batch (swap thrash); resumes from 250 done
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: no GPU found. Sampling on CPU will be very slow; use a GPU (e.g. Colab).
+500 problems, 250 already done, 250 to do
+  2/250 problems | 8.2 min elapsed | ETA 1022.1 min
+  4/250 problems | 13.9 min elapsed | ETA 854.9 min
+  6/250 problems | 16.1 min elapsed | ETA 653.8 min
+  8/250 problems | 18.9 min elapsed | ETA 570.4 min
+  10/250 problems | 22.8 min elapsed | ETA 546.1 min
+  12/250 problems | 25.1 min elapsed | ETA 498.6 min
+  14/250 problems | 27.6 min elapsed | ETA 465.9 min
+  16/250 problems | 31.1 min elapsed | ETA 455.2 min
+  18/250 problems | 32.6 min elapsed | ETA 420.3 min
+  20/250 problems | 34.1 min elapsed | ETA 392.5 min
+  22/250 problems | 38.0 min elapsed | ETA 393.7 min
+  24/250 problems | 40.8 min elapsed | ETA 383.8 min
+  26/250 problems | 45.1 min elapsed | ETA 388.2 min
+  28/250 problems | 47.5 min elapsed | ETA 376.4 min
+  30/250 problems | 50.3 min elapsed | ETA 369.2 min
+  32/250 problems | 51.2 min elapsed | ETA 348.8 min
+  34/250 problems | 52.8 min elapsed | ETA 335.2 min
+  36/250 problems | 58.4 min elapsed | ETA 347.3 min
+  38/250 problems | 60.9 min elapsed | ETA 339.6 min
+  40/250 problems | 63.3 min elapsed | ETA 332.2 min
+  42/250 problems | 66.2 min elapsed | ETA 327.7 min
+  44/250 problems | 68.0 min elapsed | ETA 318.4 min
+  46/250 problems | 69.8 min elapsed | ETA 309.7 min
+  48/250 problems | 71.3 min elapsed | ETA 299.9 min
+  50/250 problems | 73.6 min elapsed | ETA 294.3 min
+  52/250 problems | 77.1 min elapsed | ETA 293.5 min
+  54/250 problems | 82.7 min elapsed | ETA 300.3 min
+  56/250 problems | 86.1 min elapsed | ETA 298.2 min
+  58/250 problems | 89.9 min elapsed | ETA 297.5 min
+  60/250 problems | 91.0 min elapsed | ETA 288.2 min
+  62/250 problems | 92.8 min elapsed | ETA 281.5 min
+  64/250 problems | 94.4 min elapsed | ETA 274.3 min
+  66/250 problems | 97.9 min elapsed | ETA 273.0 min
+  68/250 problems | 100.5 min elapsed | ETA 269.0 min
+  70/250 problems | 102.7 min elapsed | ETA 264.2 min
+  72/250 problems | 106.0 min elapsed | ETA 262.0 min
+  74/250 problems | 109.0 min elapsed | ETA 259.3 min
+  76/250 problems | 113.8 min elapsed | ETA 260.6 min
+  78/250 problems | 115.5 min elapsed | ETA 254.6 min
+  80/250 problems | 121.0 min elapsed | ETA 257.2 min
+  82/250 problems | 122.5 min elapsed | ETA 250.9 min
+  84/250 problems | 127.0 min elapsed | ETA 251.0 min
+  86/250 problems | 128.9 min elapsed | ETA 245.8 min
+  88/250 problems | 130.6 min elapsed | ETA 240.5 min
+  90/250 problems | 131.9 min elapsed | ETA 234.5 min
+  92/250 problems | 136.9 min elapsed | ETA 235.1 min
+  94/250 problems | 138.5 min elapsed | ETA 229.9 min
+  96/250 problems | 139.9 min elapsed | ETA 224.4 min
+  98/250 problems | 142.5 min elapsed | ETA 221.0 min
+  100/250 problems | 146.3 min elapsed | ETA 219.4 min
+  102/250 problems | 147.9 min elapsed | ETA 214.6 min
+  104/250 problems | 151.5 min elapsed | ETA 212.7 min
+  106/250 problems | 154.0 min elapsed | ETA 209.2 min
+  108/250 problems | 157.3 min elapsed | ETA 206.8 min
+  110/250 problems | 159.2 min elapsed | ETA 202.6 min
+  112/250 problems | 161.1 min elapsed | ETA 198.5 min
+  114/250 problems | 162.7 min elapsed | ETA 194.1 min
+  116/250 problems | 163.9 min elapsed | ETA 189.3 min
+  118/250 problems | 165.9 min elapsed | ETA 185.6 min
+  120/250 problems | 167.2 min elapsed | ETA 181.1 min
+  122/250 problems | 168.4 min elapsed | ETA 176.7 min
+  124/250 problems | 169.7 min elapsed | ETA 172.4 min
+  126/250 problems | 171.0 min elapsed | ETA 168.3 min
+  128/250 problems | 175.2 min elapsed | ETA 166.9 min
+  130/250 problems | 177.3 min elapsed | ETA 163.7 min
+  132/250 problems | 182.0 min elapsed | ETA 162.7 min
+  134/250 problems | 182.9 min elapsed | ETA 158.4 min
+  136/250 problems | 185.8 min elapsed | ETA 155.7 min
+  138/250 problems | 188.6 min elapsed | ETA 153.1 min
+  140/250 problems | 189.9 min elapsed | ETA 149.2 min
+  142/250 problems | 192.2 min elapsed | ETA 146.2 min
+  144/250 problems | 194.6 min elapsed | ETA 143.2 min
+  146/250 problems | 197.1 min elapsed | ETA 140.4 min
+  148/250 problems | 201.0 min elapsed | ETA 138.5 min
+  150/250 problems | 203.2 min elapsed | ETA 135.5 min
+  152/250 problems | 205.0 min elapsed | ETA 132.1 min
+  154/250 problems | 207.3 min elapsed | ETA 129.2 min
+  156/250 problems | 208.3 min elapsed | ETA 125.5 min
+  158/250 problems | 210.3 min elapsed | ETA 122.4 min
+  160/250 problems | 212.0 min elapsed | ETA 119.2 min
+  162/250 problems | 213.6 min elapsed | ETA 116.0 min
+  164/250 problems | 214.7 min elapsed | ETA 112.6 min
+  166/250 problems | 217.2 min elapsed | ETA 109.9 min
+  168/250 problems | 220.4 min elapsed | ETA 107.6 min
+  170/250 problems | 221.5 min elapsed | ETA 104.3 min
+  172/250 problems | 222.6 min elapsed | ETA 100.9 min
+  174/250 problems | 224.8 min elapsed | ETA 98.2 min
+  176/250 problems | 226.9 min elapsed | ETA 95.4 min
+  178/250 problems | 228.7 min elapsed | ETA 92.5 min
+  180/250 problems | 230.5 min elapsed | ETA 89.7 min
+  182/250 problems | 232.9 min elapsed | ETA 87.0 min
+  184/250 problems | 234.8 min elapsed | ETA 84.2 min
+  186/250 problems | 236.9 min elapsed | ETA 81.5 min
+  188/250 problems | 238.1 min elapsed | ETA 78.5 min
+  190/250 problems | 239.4 min elapsed | ETA 75.6 min
+  192/250 problems | 244.3 min elapsed | ETA 73.8 min
+  194/250 problems | 249.3 min elapsed | ETA 72.0 min
+  196/250 problems | 250.4 min elapsed | ETA 69.0 min
+  198/250 problems | 255.4 min elapsed | ETA 67.1 min
+  200/250 problems | 256.8 min elapsed | ETA 64.2 min
+  202/250 problems | 260.4 min elapsed | ETA 61.9 min
+  204/250 problems | 263.6 min elapsed | ETA 59.4 min
+  206/250 problems | 265.5 min elapsed | ETA 56.7 min
+  208/250 problems | 268.0 min elapsed | ETA 54.1 min
+  210/250 problems | 271.5 min elapsed | ETA 51.7 min
+  212/250 problems | 274.1 min elapsed | ETA 49.1 min
+  214/250 problems | 275.4 min elapsed | ETA 46.3 min
+  216/250 problems | 276.9 min elapsed | ETA 43.6 min
+  218/250 problems | 278.0 min elapsed | ETA 40.8 min
+  220/250 problems | 280.0 min elapsed | ETA 38.2 min
+  222/250 problems | 281.6 min elapsed | ETA 35.5 min
+  224/250 problems | 282.8 min elapsed | ETA 32.8 min
+  226/250 problems | 285.2 min elapsed | ETA 30.3 min
+  228/250 problems | 287.4 min elapsed | ETA 27.7 min
+  230/250 problems | 289.0 min elapsed | ETA 25.1 min
+  232/250 problems | 292.3 min elapsed | ETA 22.7 min
+  234/250 problems | 294.0 min elapsed | ETA 20.1 min
+  236/250 problems | 295.8 min elapsed | ETA 17.5 min
+  238/250 problems | 297.0 min elapsed | ETA 15.0 min
+  240/250 problems | 298.2 min elapsed | ETA 12.4 min
+  242/250 problems | 299.8 min elapsed | ETA 9.9 min
+  244/250 problems | 301.0 min elapsed | ETA 7.4 min
+  246/250 problems | 305.7 min elapsed | ETA 5.0 min
+  248/250 problems | 307.2 min elapsed | ETA 2.5 min
+  250/250 problems | 308.3 min elapsed | ETA 0.0 min
+done -> data/processed/sb_mr_gsm8k_500_samples.jsonl
+stage 2 wall time 18509 s
+mr_gsm8k_500: 500 solutions, 344 to do; device cpu, fp32
+  PRM 10/344: 10 s (1.03 s per solution)
+  PRM 20/344: 17 s (0.86 s per solution)
+  PRM 30/344: 23 s (0.76 s per solution)
+  PRM 40/344: 30 s (0.74 s per solution)
+  PRM 50/344: 36 s (0.73 s per solution)
+  PRM 60/344: 42 s (0.70 s per solution)
+  PRM 70/344: 48 s (0.69 s per solution)
+  PRM 80/344: 54 s (0.68 s per solution)
+  PRM 90/344: 61 s (0.68 s per solution)
+  PRM 100/344: 67 s (0.67 s per solution)
+  PRM 110/344: 73 s (0.67 s per solution)
+  PRM 120/344: 78 s (0.65 s per solution)
+  PRM 130/344: 83 s (0.64 s per solution)
+  PRM 140/344: 89 s (0.63 s per solution)
+  PRM 150/344: 94 s (0.63 s per solution)
+  PRM 160/344: 100 s (0.62 s per solution)
+  PRM 170/344: 106 s (0.63 s per solution)
+  PRM 180/344: 112 s (0.62 s per solution)
+  PRM 190/344: 117 s (0.62 s per solution)
+  PRM 200/344: 124 s (0.62 s per solution)
+  PRM 210/344: 130 s (0.62 s per solution)
+  PRM 220/344: 135 s (0.61 s per solution)
+  PRM 230/344: 141 s (0.61 s per solution)
+  PRM 240/344: 147 s (0.61 s per solution)
+  PRM 250/344: 152 s (0.61 s per solution)
+  PRM 260/344: 158 s (0.61 s per solution)
+  PRM 270/344: 162 s (0.60 s per solution)
+  PRM 280/344: 168 s (0.60 s per solution)
+  PRM 290/344: 174 s (0.60 s per solution)
+  PRM 300/344: 179 s (0.60 s per solution)
+  PRM 310/344: 185 s (0.60 s per solution)
+  PRM 320/344: 190 s (0.59 s per solution)
+  PRM 330/344: 196 s (0.59 s per solution)
+  PRM 340/344: 199 s (0.58 s per solution)
+  PRM 344/344: 200 s (0.58 s per solution)
+  Qwen 10/344: 7 s (0.74 s per solution, 210 tokens per solution)
+  Qwen 20/344: 17 s (0.83 s per solution, 272 tokens per solution)
+  Qwen 30/344: 23 s (0.78 s per solution, 270 tokens per solution)
+  Qwen 40/344: 32 s (0.79 s per solution, 286 tokens per solution)
+  Qwen 50/344: 40 s (0.80 s per solution, 296 tokens per solution)
+  Qwen 60/344: 47 s (0.78 s per solution, 292 tokens per solution)
+  Qwen 70/344: 54 s (0.77 s per solution, 294 tokens per solution)
+  Qwen 80/344: 62 s (0.77 s per solution, 294 tokens per solution)
+  Qwen 90/344: 70 s (0.78 s per solution, 299 tokens per solution)
+  Qwen 100/344: 77 s (0.77 s per solution, 299 tokens per solution)
+  Qwen 110/344: 85 s (0.77 s per solution, 300 tokens per solution)
+  Qwen 120/344: 91 s (0.76 s per solution, 296 tokens per solution)
+  Qwen 130/344: 98 s (0.75 s per solution, 292 tokens per solution)
+  Qwen 140/344: 105 s (0.75 s per solution, 291 tokens per solution)
+  Qwen 150/344: 112 s (0.75 s per solution, 290 tokens per solution)
+  Qwen 160/344: 119 s (0.74 s per solution, 288 tokens per solution)
+  Qwen 170/344: 127 s (0.75 s per solution, 291 tokens per solution)
+  Qwen 180/344: 134 s (0.74 s per solution, 291 tokens per solution)
+  Qwen 190/344: 141 s (0.74 s per solution, 290 tokens per solution)
+  Qwen 200/344: 149 s (0.74 s per solution, 292 tokens per solution)
+  Qwen 210/344: 156 s (0.74 s per solution, 293 tokens per solution)
+  Qwen 220/344: 162 s (0.74 s per solution, 291 tokens per solution)
+  Qwen 230/344: 170 s (0.74 s per solution, 291 tokens per solution)
+  Qwen 240/344: 177 s (0.74 s per solution, 292 tokens per solution)
+  Qwen 250/344: 184 s (0.74 s per solution, 292 tokens per solution)
+  Qwen 260/344: 191 s (0.73 s per solution, 291 tokens per solution)
+  Qwen 270/344: 197 s (0.73 s per solution, 289 tokens per solution)
+  Qwen 280/344: 205 s (0.73 s per solution, 290 tokens per solution)
+  Qwen 290/344: 212 s (0.73 s per solution, 290 tokens per solution)
+  Qwen 300/344: 218 s (0.73 s per solution, 289 tokens per solution)
+  Qwen 310/344: 226 s (0.73 s per solution, 289 tokens per solution)
+  Qwen 320/344: 232 s (0.72 s per solution, 288 tokens per solution)
+  Qwen 330/344: 239 s (0.73 s per solution, 288 tokens per solution)
+  Qwen 340/344: 243 s (0.72 s per solution, 284 tokens per solution)
+  Qwen 344/344: 245 s (0.71 s per solution, 282 tokens per solution)
+mr_gsm8k_500: s4 500, s3 500, s7 500, claims 4672

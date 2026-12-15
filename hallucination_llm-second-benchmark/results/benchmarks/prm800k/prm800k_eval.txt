@@ -1,0 +1,98 @@
+===== Training frozen system architecture on PRM800K (phase2_train) and evaluating on phase2_test
+Trained thresholds on prm800k_train: {'prm_step': 0.43338, 'prm_alone_flag': 0.25009263157894746, 'all_prm_fp_flag': 0.20150099495353163, 'all_prm_probe_flag': 0.20150099495353163}
+
+# prm800k_train_cv5: 200 solutions (100 erroneous, 100 correct)
+
+## Solution-level AUROC [bootstrap 95% CI] (error = label != -1)
+
+| error score | AUROC |
+|---|---|
+| ALL | 0.862 [0.800, 0.917] |
+| ALL + PRM | 0.887 [0.833, 0.933] |
+| PRM alone | 0.819 [0.753, 0.874] |
+
+ALL + PRM minus ALL: +0.025 [+0.000, +0.050]
+
+## First wrong step on 100 erroneous solutions: exact / within one, % [bootstrap 95% CI]
+
+invisible first wrong steps: 40 of 100 (40.0%)
+
+| method | exact | within one | exact, invisible | exact, visible |
+|---|---|---|---|---|
+| always-middle | 10.0 [5.0, 16.0] | 31.0 [22.0, 40.0] | 5.0 (n=40) | 13.3 (n=60) |
+| PRM first below t | 31.0 [23.0, 40.0] | 44.0 [34.0, 54.0] | 22.5 (n=40) | 36.7 (n=60) |
+| (b) | 27.0 [19.0, 36.0] | 44.0 [34.0, 54.0] | 12.5 (n=40) | 36.7 (n=60) |
+| (b) + PRM | 31.0 [22.0, 40.0] | 49.0 [39.0, 59.0] | 22.5 (n=40) | 36.7 (n=60) |
+| (f') | 33.0 [25.0, 42.0] | 50.0 [41.0, 60.0] | 17.5 (n=40) | 43.3 (n=60) |
+| probe alone | 32.0 [23.0, 41.0] | 45.0 [35.0, 55.0] | 32.5 (n=40) | 31.7 (n=60) |
+| (f') + probe | 35.0 [26.0, 44.0] | 51.0 [41.0, 61.0] | 22.5 (n=40) | 43.3 (n=60) |
+
+## Paired differences, exact match, points [bootstrap 95% CI]
+
+| comparison | all erroneous | invisible | visible |
+|---|---|---|---|
+| (f') + probe minus (f') | +2.0 [-3.0, +7.0] | +5.0 [+0.0, +12.5] | +0.0 [-6.7, +6.7] |
+| (f') + probe minus always-middle | +25.0 [+14.0, +36.0] | +17.5 [+2.5, +32.5] | +30.0 [+13.3, +45.0] |
+| (f') minus always-middle | +23.0 [+13.0, +34.0] | +12.5 [-2.5, +27.5] | +30.0 [+15.0, +45.0] |
+| (b) minus always-middle | +17.0 [+6.0, +28.0] | +7.5 [-5.0, +20.0] | +23.3 [+8.3, +38.4] |
+| (f') minus (b) | +6.0 [-4.0, +16.0] | +5.0 [-10.0, +22.5] | +6.7 [-6.7, +18.4] |
+
+## ProcessBench protocol (thresholds chosen on prm800k_train only): F1 [95% CI] (acc_err / acc_corr), % flagged
+
+| error score | step rule | threshold | F1 | acc erroneous | acc correct | flagged |
+|---|---|---|---|---|---|---|
+| PRM alone | PRM first below t | 0.2501 | 40.4 [31.4, 47.8] | 31.0 | 58.0 | 68.5 |
+| ALL + PRM | (f') | 0.2015 | 45.0 [35.1, 53.3] | 32.0 | 76.0 | 61.0 |
+| ALL + PRM | (f') + probe | 0.2015 | 47.0 [37.4, 55.1] | 34.0 | 76.0 | 61.0 |
+
+ALL + PRM + (f') + probe minus ALL + PRM + (f'), F1: +1.9 [-2.6, +7.1]
+
+# prm800k_test: 100 solutions (50 erroneous, 50 correct)
+
+## Solution-level AUROC [bootstrap 95% CI] (error = label != -1)
+
+| error score | AUROC |
+|---|---|
+| ALL | 0.885 [0.803, 0.954] |
+| ALL + PRM | 0.898 [0.821, 0.962] |
+| PRM alone | 0.877 [0.799, 0.946] |
+
+ALL + PRM minus ALL: +0.013 [-0.008, +0.039]
+
+## First wrong step on 50 erroneous solutions: exact / within one, % [bootstrap 95% CI]
+
+invisible first wrong steps: 30 of 50 (60.0%)
+
+| method | exact | within one | exact, invisible | exact, visible |
+|---|---|---|---|---|
+| always-middle | 12.0 [4.0, 22.0] | 26.0 [14.0, 38.0] | 10.0 (n=30) | 15.0 (n=20) |
+| PRM first below t | 34.0 [22.0, 48.0] | 42.0 [28.0, 56.0] | 26.7 (n=30) | 45.0 (n=20) |
+| (b) | 22.0 [12.0, 34.0] | 42.0 [28.0, 56.0] | 0.0 (n=30) | 55.0 (n=20) |
+| (b) + PRM | 32.0 [20.0, 46.0] | 38.0 [26.0, 52.0] | 20.0 (n=30) | 50.0 (n=20) |
+| (f') | 30.0 [18.0, 42.0] | 36.0 [22.0, 50.0] | 16.7 (n=30) | 50.0 (n=20) |
+| probe alone | 16.0 [6.0, 26.0] | 28.0 [16.0, 40.0] | 10.0 (n=30) | 25.0 (n=20) |
+| (f') + probe | 32.0 [20.0, 44.0] | 38.0 [24.0, 52.0] | 20.0 (n=30) | 50.0 (n=20) |
+
+## Paired differences, exact match, points [bootstrap 95% CI]
+
+| comparison | all erroneous | invisible | visible |
+|---|---|---|---|
+| (f') + probe minus (f') | +2.0 [+0.0, +6.0] | +3.3 [+0.0, +10.0] | +0.0 [+0.0, +0.0] |
+| (f') + probe minus always-middle | +20.0 [+6.0, +36.0] | +10.0 [-6.7, +30.0] | +35.0 [+15.0, +55.0] |
+| (f') minus always-middle | +18.0 [+4.0, +34.0] | +6.7 [-10.0, +23.3] | +35.0 [+15.0, +55.0] |
+| (b) minus always-middle | +10.0 [-4.0, +24.0] | -10.0 [-23.3, +0.0] | +40.0 [+15.0, +65.0] |
+| (f') minus (b) | +8.0 [-4.0, +20.0] | +16.7 [+6.7, +30.0] | -5.0 [-30.0, +15.0] |
+
+## ProcessBench protocol (thresholds chosen on prm800k_train only): F1 [95% CI] (acc_err / acc_corr), % flagged
+
+| error score | step rule | threshold | F1 | acc erroneous | acc correct | flagged |
+|---|---|---|---|---|---|---|
+| PRM alone | PRM first below t | 0.2501 | 42.9 [30.4, 53.2] | 34.0 | 58.0 | 69.0 |
+| ALL + PRM | (f') | 0.2015 | 43.6 [28.6, 56.1] | 30.0 | 80.0 | 56.0 |
+| ALL + PRM | (f') + probe | 0.2015 | 45.7 [30.8, 57.8] | 32.0 | 80.0 | 56.0 |
+
+ALL + PRM + (f') + probe minus ALL + PRM + (f'), F1: +2.1 [+0.0, +7.0]
+-> results/prm800k_eval.csv
+-> results/prm800k_eval_delta.csv
+-> data/processed/prm800k_trained_model.joblib
+-> results/prm800k_model_summary.json

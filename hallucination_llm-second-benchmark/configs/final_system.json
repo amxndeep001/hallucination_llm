@@ -1,0 +1,237 @@
+{
+  "name": "final-system-v1",
+  "created": "2026-11-30",
+  "built_from_commit": "b3c0dc9de5fcb4f474ef6f2e7fd63ae832fa575c",
+  "sample": {
+    "file": "results/rag_full_sample.csv",
+    "n_problems": 1300,
+    "per_split": {
+      "gsm8k": 400,
+      "math": 300,
+      "olympiadbench": 300,
+      "omnimath": 300
+    },
+    "erroneous_solutions": 777,
+    "problem_ids_from": "data/processed/s7_<split>.jsonl (Stage 2 sampled problems, seed 0)"
+  },
+  "error_score": {
+    "name": "ALL + PRM mean",
+    "features": [
+      "majority_share",
+      "agree_with_original",
+      "n_clusters",
+      "semantic_entropy",
+      "no_answer_rate",
+      "mean_logprob_mean",
+      "mean_logprob_min",
+      "mean_entropy_mean",
+      "mean_entropy_max",
+      "n_tokens_mean",
+      "truncated_rate",
+      "n_fail",
+      "n_checked",
+      "first_fail_step",
+      "sympy_flag",
+      "n_equations",
+      "prm_mean"
+    ],
+    "prm_mean": "mean of the per-step Skywork PRM scores (data/processed/prm_skywork_steps.jsonl)",
+    "model": {
+      "pipeline": [
+        "StandardScaler",
+        "LogisticRegression"
+      ],
+      "logistic_regression": {
+        "C": 1.0,
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      }
+    },
+    "cv": {
+      "type": "RepeatedStratifiedKFold over all problems, pooled",
+      "n_splits": 5,
+      "n_repeats": 10,
+      "random_state": 0
+    },
+    "prediction": "out-of-fold probability averaged over the repeats",
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 0
+    },
+    "code": "src/final_protocol.py, src/stage7_evaluate.py"
+  },
+  "step_model": {
+    "name": "(f') (b) + PRM + LP",
+    "features": [
+      "rel_pos",
+      "n_steps",
+      "s3_support_min",
+      "s3_has_signal",
+      "s3_delta_prev",
+      "sympy_fail",
+      "sympy_pass",
+      "type_computational",
+      "type_knowledge",
+      "n_claims",
+      "prm_score",
+      "prm_drop",
+      "lp_mean",
+      "lp_min",
+      "lp_num_mean",
+      "lp_delta"
+    ],
+    "model": {
+      "pipeline": [
+        "StandardScaler",
+        "LogisticRegression"
+      ],
+      "logistic_regression": {
+        "C": 1.0,
+        "max_iter": 5000,
+        "penalty": "l2",
+        "solver": "lbfgs"
+      }
+    },
+    "training_rows": "steps 0 .. the true first wrong step of each training solution",
+    "decision_rule": "first-error rule: argmax_k h_k * prod_{j<k} (1 - h_j), ties -> earliest step",
+    "cv": {
+      "type": "StratifiedKFold over the erroneous solutions, stratified by split, shuffle",
+      "n_splits": 5,
+      "fold_seeds_reported": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "fold_seed_for_protocol": 0
+    },
+    "code": "src/step_localisation_learned.py, src/step_localisation_seeds.py, src/step_features_eval.py"
+  },
+  "protocol": {
+    "flag": "solution flagged if error score > threshold",
+    "threshold": "maximises F1 (acc erroneous, acc correct) on the GSM8K rows only, ties -> lowest; applied to every split",
+    "upper_bound": "threshold chosen per split (reported separately)",
+    "metrics": "acc on erroneous = flagged and exact first wrong step; acc on correct = not flagged; F1 = harmonic mean; mean F1 over 4 splits",
+    "code": "src/processbench_protocol.py, src/final_protocol.py"
+  },
+  "seeds": {
+    "cv_and_bootstrap": 0,
+    "step_fold_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "protocol_step_fold_seed": 0
+  },
+  "models": [
+    {
+      "role": "Stage 2 sampler (5 samples per problem)",
+      "repo": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+      "status": "inferred",
+      "pinned_in": "src/stage2_generate.py MODEL_REVISION (--revision default)",
+      "how_determined": "Stage 2 did not pin a revision; the samples were committed 25de048 2026-10-19 (git log). huggingface_hub.list_repo_commits shows this commit has been the Hub main since 2024-09-23, so it is the revision that was loaded.",
+      "licence": "apache-2.0",
+      "revision_commit_date": "2024-09-23"
+    },
+    {
+      "role": "token log-prob pass (step_token_logprob.py)",
+      "repo": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+      "revision": "aafeb0fc6f22cbf0eaeed126eff8be45b0360a35",
+      "status": "pinned",
+      "pinned_in": "src/step_token_logprob.py REV",
+      "licence": "apache-2.0",
+      "revision_commit_date": "2024-09-23"
+    },
+    {
+      "role": "NLI for sources A / A2 / B / D (stage6_evidence.py)",
+      "repo": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+      "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+      "status": "recorded",
+      "pinned_in": "src/stage6_evidence.py NLI_REVISION (--revision default); requirements-rag.txt",
+      "licence": "mit",
+      "revision_commit_date": "2024-04-11"
+    },
+    {
+      "role": "embedding step support and Stage 6 retrieval",
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "status": "recorded",
+      "pinned_in": "src/step_embed_support.py REV; src/stage6_evidence.py EMBED_REVISION; requirements-rag.txt",
+      "licence": "mit",
+      "revision_commit_date": "2024-02-22"
+    },
+    {
+      "role": "process reward model (step scores)",
+      "repo": "Skywork/Skywork-o1-Open-PRM-Qwen-2.5-1.5B",
+      "revision": "98d69606595eedbdbbbf0a7d28efdcd462ba6a67",
+      "status": "pinned",
+      "pinned_in": "src/prm_step_scores.py REV",
+      "licence": "Skywork Community License",
+      "revision_commit_date": "2025-08-29"
+    }
+  ],
+  "headline": {
+    "error_score_auroc_pooled": {
+      "key": "det.auroc.all_prm.pooled",
+      "value": "0.916",
+      "ci_low": "0.899",
+      "ci_high": "0.931",
+      "interval_type": "95% CI",
+      "source_file": "results/prm_feature_auroc.csv"
+    },
+    "step_exact_pooled": {
+      "key": "loc.exact.f_prime.pooled",
+      "value": "43.2",
+      "ci_low": "42.2",
+      "ci_high": "44.3",
+      "interval_type": "seed range",
+      "source_file": "results/step_features_localisation.csv"
+    },
+    "step_within_one_pooled": {
+      "key": "loc.within_one.f_prime.pooled",
+      "value": "69.5",
+      "ci_low": "",
+      "ci_high": "",
+      "interval_type": "",
+      "source_file": "results/step_features_localisation.csv"
+    },
+    "protocol_mean_f1": {
+      "key": "protocol.f1.all_prm.f_prime.gsm8k_thr.mean",
+      "value": "51.4",
+      "ci_low": "",
+      "ci_high": "",
+      "interval_type": "",
+      "source_file": "results/final_protocol.csv"
+    }
+  },
+  "environment": {
+    "python": "3.11.18",
+    "torch": "2.8.0",
+    "transformers": "4.57.6",
+    "scikit_learn": "1.6.1",
+    "numpy": "2.0.2",
+    "sentence_transformers": "5.1.2",
+    "hardware": {
+      "chip": "Apple M5",
+      "device": "cpu",
+      "cores": 10,
+      "memory_gb": 16,
+      "os": "macOS-27.2.1-arm64-arm-64bit"
+    }
+  }
+}

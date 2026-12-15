@@ -1,0 +1,223 @@
+control,method,setting,group,metric,value,low,high,interval_type,n
+generator,mix,Llama-3.1-8B-Instruct,gsm8k,count,61,,,,
+generator,mix,Llama-3.1-8B-Instruct,math,count,43,,,,
+generator,mix,Llama-3.1-8B-Instruct,olympiadbench,count,38,,,,
+generator,mix,Llama-3.1-8B-Instruct,omnimath,count,50,,,,
+generator,error rate,Llama-3.1-8B-Instruct,all,error_rate,0.661,,,,192
+generator,mix,Llama-3.1-70B-Instruct,gsm8k,count,35,,,,
+generator,mix,Llama-3.1-70B-Instruct,math,count,0,,,,
+generator,mix,Llama-3.1-70B-Instruct,olympiadbench,count,39,,,,
+generator,mix,Llama-3.1-70B-Instruct,omnimath,count,39,,,,
+generator,error rate,Llama-3.1-70B-Instruct,all,error_rate,0.575,,,,113
+generator,mix,Meta-Llama-3-8B-Instruct,gsm8k,count,24,,,,
+generator,mix,Meta-Llama-3-8B-Instruct,math,count,14,,,,
+generator,mix,Meta-Llama-3-8B-Instruct,olympiadbench,count,0,,,,
+generator,mix,Meta-Llama-3-8B-Instruct,omnimath,count,0,,,,
+generator,error rate,Meta-Llama-3-8B-Instruct,all,error_rate,0.579,,,,38
+generator,mix,Meta-Llama-3-70B-Instruct,gsm8k,count,31,,,,
+generator,mix,Meta-Llama-3-70B-Instruct,math,count,52,,,,
+generator,mix,Meta-Llama-3-70B-Instruct,olympiadbench,count,0,,,,
+generator,mix,Meta-Llama-3-70B-Instruct,omnimath,count,0,,,,
+generator,error rate,Meta-Llama-3-70B-Instruct,all,error_rate,0.566,,,,83
+generator,mix,Qwen2-1.5B-Instruct,gsm8k,count,41,,,,
+generator,mix,Qwen2-1.5B-Instruct,math,count,13,,,,
+generator,mix,Qwen2-1.5B-Instruct,olympiadbench,count,0,,,,
+generator,mix,Qwen2-1.5B-Instruct,omnimath,count,0,,,,
+generator,error rate,Qwen2-1.5B-Instruct,all,error_rate,0.852,,,,54
+generator,mix,Qwen2-7B-Instruct,gsm8k,count,52,,,,
+generator,mix,Qwen2-7B-Instruct,math,count,37,,,,
+generator,mix,Qwen2-7B-Instruct,olympiadbench,count,34,,,,
+generator,mix,Qwen2-7B-Instruct,omnimath,count,39,,,,
+generator,error rate,Qwen2-7B-Instruct,all,error_rate,0.654,,,,162
+generator,mix,Qwen2-72B-Instruct,gsm8k,count,20,,,,
+generator,mix,Qwen2-72B-Instruct,math,count,31,,,,
+generator,mix,Qwen2-72B-Instruct,olympiadbench,count,38,,,,
+generator,mix,Qwen2-72B-Instruct,omnimath,count,26,,,,
+generator,error rate,Qwen2-72B-Instruct,all,error_rate,0.557,,,,115
+generator,mix,Qwen2.5-1.5B-Instruct,gsm8k,count,42,,,,
+generator,mix,Qwen2.5-1.5B-Instruct,math,count,17,,,,
+generator,mix,Qwen2.5-1.5B-Instruct,olympiadbench,count,0,,,,
+generator,mix,Qwen2.5-1.5B-Instruct,omnimath,count,0,,,,
+generator,error rate,Qwen2.5-1.5B-Instruct,all,error_rate,0.678,,,,59
+generator,mix,Qwen2.5-7B-Instruct,gsm8k,count,27,,,,
+generator,mix,Qwen2.5-7B-Instruct,math,count,32,,,,
+generator,mix,Qwen2.5-7B-Instruct,olympiadbench,count,37,,,,
+generator,mix,Qwen2.5-7B-Instruct,omnimath,count,30,,,,
+generator,error rate,Qwen2.5-7B-Instruct,all,error_rate,0.587,,,,126
+generator,mix,Qwen2.5-72B-Instruct,gsm8k,count,23,,,,
+generator,mix,Qwen2.5-72B-Instruct,math,count,0,,,,
+generator,mix,Qwen2.5-72B-Instruct,olympiadbench,count,33,,,,
+generator,mix,Qwen2.5-72B-Instruct,omnimath,count,34,,,,
+generator,error rate,Qwen2.5-72B-Instruct,all,error_rate,0.467,,,,90
+generator,mix,Qwen2.5-Math-7B-Instruct,gsm8k,count,22,,,,
+generator,mix,Qwen2.5-Math-7B-Instruct,math,count,31,,,,
+generator,mix,Qwen2.5-Math-7B-Instruct,olympiadbench,count,44,,,,
+generator,mix,Qwen2.5-Math-7B-Instruct,omnimath,count,43,,,,
+generator,error rate,Qwen2.5-Math-7B-Instruct,all,error_rate,0.564,,,,140
+generator,mix,Qwen2.5-Math-72B-Instruct,gsm8k,count,22,,,,
+generator,mix,Qwen2.5-Math-72B-Instruct,math,count,30,,,,
+generator,mix,Qwen2.5-Math-72B-Instruct,olympiadbench,count,37,,,,
+generator,mix,Qwen2.5-Math-72B-Instruct,omnimath,count,39,,,,
+generator,error rate,Qwen2.5-Math-72B-Instruct,all,error_rate,0.508,,,,128
+generator LOGO,(f'),,gsm8k,exact,59.9,59.9,59.9,seed range,207
+generator LOGO,(f'),,gsm8k,within_one,82.1,82.1,82.1,seed range,207
+generator LOGO,(f'),,math,exact,44.9,44.9,44.9,seed range,167
+generator LOGO,(f'),,math,within_one,74.3,74.3,74.3,seed range,167
+generator LOGO,(f'),,olympiadbench,exact,28.6,28.6,28.6,seed range,189
+generator LOGO,(f'),,olympiadbench,within_one,55.0,55.0,55.0,seed range,189
+generator LOGO,(f'),,omnimath,exact,36.0,36.0,36.0,seed range,214
+generator LOGO,(f'),,omnimath,within_one,63.6,63.6,63.6,seed range,214
+generator LOGO,(f'),,pooled,exact,42.5,42.5,42.5,seed range,777
+generator LOGO,(f'),,pooled,within_one,68.7,68.7,68.7,seed range,777
+generator LOGO,(f'),,invisible,exact,18.4,18.4,18.4,seed range,223
+generator LOGO,(f'),,invisible,within_one,56.1,56.1,56.1,seed range,223
+generator LOGO,(f'),,visible,exact,52.2,52.2,52.2,seed range,554
+generator LOGO,(f'),,visible,within_one,73.8,73.8,73.8,seed range,554
+generator LOGO,(f'),,held-out Llama-3.1,exact,44.8,44.8,44.8,seed range,192
+generator LOGO,(f'),,held-out Llama-3.1,within_one,71.4,71.4,71.4,seed range,192
+generator LOGO,(f'),,held-out Meta-Llama-3,exact,53.6,53.6,53.6,seed range,69
+generator LOGO,(f'),,held-out Meta-Llama-3,within_one,78.3,78.3,78.3,seed range,69
+generator LOGO,(f'),,held-out Qwen2,exact,42.1,42.1,42.1,seed range,216
+generator LOGO,(f'),,held-out Qwen2,within_one,70.8,70.8,70.8,seed range,216
+generator LOGO,(f'),,held-out Qwen2.5,exact,38.5,38.5,38.5,seed range,156
+generator LOGO,(f'),,held-out Qwen2.5,within_one,64.7,64.7,64.7,seed range,156
+generator LOGO,(f'),,held-out Qwen2.5-Math,exact,38.9,38.9,38.9,seed range,144
+generator LOGO,(f'),,held-out Qwen2.5-Math,within_one,61.8,61.8,61.8,seed range,144
+generator LOGO,(f') + probe,mid_last,gsm8k,exact,64.2,63.3,65.2,seed range,207
+generator LOGO,(f') + probe,mid_last,gsm8k,within_one,83.9,83.6,84.5,seed range,207
+generator LOGO,(f') + probe,mid_last,math,exact,49.5,49.1,50.3,seed range,167
+generator LOGO,(f') + probe,mid_last,math,within_one,75.4,74.9,75.4,seed range,167
+generator LOGO,(f') + probe,mid_last,olympiadbench,exact,35.5,34.4,36.5,seed range,189
+generator LOGO,(f') + probe,mid_last,olympiadbench,within_one,58.8,57.7,59.3,seed range,189
+generator LOGO,(f') + probe,mid_last,omnimath,exact,43.3,42.5,43.9,seed range,214
+generator LOGO,(f') + probe,mid_last,omnimath,within_one,70.9,70.6,71.5,seed range,214
+generator LOGO,(f') + probe,mid_last,pooled,exact,48.3,48.0,48.5,seed range,777
+generator LOGO,(f') + probe,mid_last,pooled,within_one,72.4,72.2,72.6,seed range,777
+generator LOGO,(f') + probe,mid_last,invisible,exact,30.2,28.7,30.9,seed range,223
+generator LOGO,(f') + probe,mid_last,invisible,within_one,59.0,58.3,59.6,seed range,223
+generator LOGO,(f') + probe,mid_last,visible,exact,55.6,55.1,56.1,seed range,554
+generator LOGO,(f') + probe,mid_last,visible,within_one,77.8,77.3,78.2,seed range,554
+generator LOGO,(f') + probe,mid_last,held-out Llama-3.1,exact,47.2,46.4,47.9,seed range,192
+generator LOGO,(f') + probe,mid_last,held-out Llama-3.1,within_one,73.5,72.9,74.5,seed range,192
+generator LOGO,(f') + probe,mid_last,held-out Meta-Llama-3,exact,61.0,59.4,62.3,seed range,69
+generator LOGO,(f') + probe,mid_last,held-out Meta-Llama-3,within_one,87.0,87.0,87.0,seed range,69
+generator LOGO,(f') + probe,mid_last,held-out Qwen2,exact,52.0,51.4,52.3,seed range,216
+generator LOGO,(f') + probe,mid_last,held-out Qwen2,within_one,73.8,73.1,74.5,seed range,216
+generator LOGO,(f') + probe,mid_last,held-out Qwen2.5,exact,45.3,44.9,46.2,seed range,156
+generator LOGO,(f') + probe,mid_last,held-out Qwen2.5,within_one,67.4,66.7,67.9,seed range,156
+generator LOGO,(f') + probe,mid_last,held-out Qwen2.5-Math,exact,41.3,41.0,41.7,seed range,144
+generator LOGO,(f') + probe,mid_last,held-out Qwen2.5-Math,within_one,67.3,66.7,68.1,seed range,144
+generator LOGO,(f') + probe,mid_mean,gsm8k,exact,66.2,65.7,66.7,seed range,207
+generator LOGO,(f') + probe,mid_mean,gsm8k,within_one,82.8,82.1,83.1,seed range,207
+generator LOGO,(f') + probe,mid_mean,math,exact,55.0,53.9,55.7,seed range,167
+generator LOGO,(f') + probe,mid_mean,math,within_one,78.4,78.4,78.4,seed range,167
+generator LOGO,(f') + probe,mid_mean,olympiadbench,exact,39.6,39.2,40.2,seed range,189
+generator LOGO,(f') + probe,mid_mean,olympiadbench,within_one,61.8,61.4,62.4,seed range,189
+generator LOGO,(f') + probe,mid_mean,omnimath,exact,47.2,46.3,48.6,seed range,214
+generator LOGO,(f') + probe,mid_mean,omnimath,within_one,70.6,69.6,71.5,seed range,214
+generator LOGO,(f') + probe,mid_mean,pooled,exact,52.1,51.7,52.4,seed range,777
+generator LOGO,(f') + probe,mid_mean,pooled,within_one,73.4,73.2,73.6,seed range,777
+generator LOGO,(f') + probe,mid_mean,invisible,exact,34.0,33.6,35.0,seed range,223
+generator LOGO,(f') + probe,mid_mean,invisible,within_one,61.5,61.0,62.3,seed range,223
+generator LOGO,(f') + probe,mid_mean,visible,exact,59.3,59.0,59.7,seed range,554
+generator LOGO,(f') + probe,mid_mean,visible,within_one,78.1,78.0,78.3,seed range,554
+generator LOGO,(f') + probe,mid_mean,held-out Llama-3.1,exact,52.2,51.6,53.1,seed range,192
+generator LOGO,(f') + probe,mid_mean,held-out Llama-3.1,within_one,75.6,74.5,76.6,seed range,192
+generator LOGO,(f') + probe,mid_mean,held-out Meta-Llama-3,exact,66.5,65.2,68.1,seed range,69
+generator LOGO,(f') + probe,mid_mean,held-out Meta-Llama-3,within_one,86.5,85.5,87.0,seed range,69
+generator LOGO,(f') + probe,mid_mean,held-out Qwen2,exact,57.3,56.5,57.9,seed range,216
+generator LOGO,(f') + probe,mid_mean,held-out Qwen2,within_one,76.9,76.4,77.3,seed range,216
+generator LOGO,(f') + probe,mid_mean,held-out Qwen2.5,exact,50.1,49.4,51.3,seed range,156
+generator LOGO,(f') + probe,mid_mean,held-out Qwen2.5,within_one,71.4,70.5,72.4,seed range,156
+generator LOGO,(f') + probe,mid_mean,held-out Qwen2.5-Math,exact,39.2,38.9,40.3,seed range,144
+generator LOGO,(f') + probe,mid_mean,held-out Qwen2.5-Math,within_one,60.9,60.4,62.5,seed range,144
+generator LOGO,(f') + probe,fin_last,gsm8k,exact,60.4,59.4,61.4,seed range,207
+generator LOGO,(f') + probe,fin_last,gsm8k,within_one,79.6,78.3,80.7,seed range,207
+generator LOGO,(f') + probe,fin_last,math,exact,51.8,50.9,52.7,seed range,167
+generator LOGO,(f') + probe,fin_last,math,within_one,76.4,76.0,76.6,seed range,167
+generator LOGO,(f') + probe,fin_last,olympiadbench,exact,31.7,31.2,32.8,seed range,189
+generator LOGO,(f') + probe,fin_last,olympiadbench,within_one,55.8,55.6,56.6,seed range,189
+generator LOGO,(f') + probe,fin_last,omnimath,exact,43.4,42.1,43.9,seed range,214
+generator LOGO,(f') + probe,fin_last,omnimath,within_one,70.7,70.6,71.0,seed range,214
+generator LOGO,(f') + probe,fin_last,pooled,exact,46.9,46.3,47.4,seed range,777
+generator LOGO,(f') + probe,fin_last,pooled,within_one,70.7,70.3,71.0,seed range,777
+generator LOGO,(f') + probe,fin_last,invisible,exact,27.1,26.5,27.8,seed range,223
+generator LOGO,(f') + probe,fin_last,invisible,within_one,58.3,58.3,58.7,seed range,223
+generator LOGO,(f') + probe,fin_last,visible,exact,54.8,54.2,55.4,seed range,554
+generator LOGO,(f') + probe,fin_last,visible,within_one,75.6,75.1,76.2,seed range,554
+generator LOGO,(f') + probe,fin_last,held-out Llama-3.1,exact,46.9,45.8,48.4,seed range,192
+generator LOGO,(f') + probe,fin_last,held-out Llama-3.1,within_one,75.6,75.0,76.6,seed range,192
+generator LOGO,(f') + probe,fin_last,held-out Meta-Llama-3,exact,59.4,59.4,59.4,seed range,69
+generator LOGO,(f') + probe,fin_last,held-out Meta-Llama-3,within_one,81.2,81.2,81.2,seed range,69
+generator LOGO,(f') + probe,fin_last,held-out Qwen2,exact,50.2,49.5,50.9,seed range,216
+generator LOGO,(f') + probe,fin_last,held-out Qwen2,within_one,72.2,71.3,72.7,seed range,216
+generator LOGO,(f') + probe,fin_last,held-out Qwen2.5,exact,46.5,46.2,46.8,seed range,156
+generator LOGO,(f') + probe,fin_last,held-out Qwen2.5,within_one,64.9,64.7,65.4,seed range,156
+generator LOGO,(f') + probe,fin_last,held-out Qwen2.5-Math,exact,36.2,36.1,36.8,seed range,144
+generator LOGO,(f') + probe,fin_last,held-out Qwen2.5-Math,within_one,63.1,62.5,63.9,seed range,144
+generator LOGO,(f') + probe,fin_mean,gsm8k,exact,62.6,61.4,63.3,seed range,207
+generator LOGO,(f') + probe,fin_mean,gsm8k,within_one,81.2,80.7,82.1,seed range,207
+generator LOGO,(f') + probe,fin_mean,math,exact,49.8,49.1,50.3,seed range,167
+generator LOGO,(f') + probe,fin_mean,math,within_one,74.2,73.7,75.4,seed range,167
+generator LOGO,(f') + probe,fin_mean,olympiadbench,exact,36.5,35.4,37.0,seed range,189
+generator LOGO,(f') + probe,fin_mean,olympiadbench,within_one,56.6,56.1,57.1,seed range,189
+generator LOGO,(f') + probe,fin_mean,omnimath,exact,41.3,40.7,42.1,seed range,214
+generator LOGO,(f') + probe,fin_mean,omnimath,within_one,67.4,65.9,68.2,seed range,214
+generator LOGO,(f') + probe,fin_mean,pooled,exact,47.6,47.2,47.9,seed range,777
+generator LOGO,(f') + probe,fin_mean,pooled,within_one,69.9,69.6,70.3,seed range,777
+generator LOGO,(f') + probe,fin_mean,invisible,exact,29.9,29.1,30.5,seed range,223
+generator LOGO,(f') + probe,fin_mean,invisible,within_one,57.9,57.4,59.2,seed range,223
+generator LOGO,(f') + probe,fin_mean,visible,exact,54.8,54.3,55.2,seed range,554
+generator LOGO,(f') + probe,fin_mean,visible,within_one,74.7,74.4,75.5,seed range,554
+generator LOGO,(f') + probe,fin_mean,held-out Llama-3.1,exact,48.6,47.9,49.5,seed range,192
+generator LOGO,(f') + probe,fin_mean,held-out Llama-3.1,within_one,70.6,69.8,71.9,seed range,192
+generator LOGO,(f') + probe,fin_mean,held-out Meta-Llama-3,exact,60.7,59.4,62.3,seed range,69
+generator LOGO,(f') + probe,fin_mean,held-out Meta-Llama-3,within_one,87.0,87.0,87.0,seed range,69
+generator LOGO,(f') + probe,fin_mean,held-out Qwen2,exact,49.4,48.6,50.0,seed range,216
+generator LOGO,(f') + probe,fin_mean,held-out Qwen2,within_one,72.2,71.3,73.1,seed range,216
+generator LOGO,(f') + probe,fin_mean,held-out Qwen2.5,exact,46.3,44.9,47.4,seed range,156
+generator LOGO,(f') + probe,fin_mean,held-out Qwen2.5,within_one,65.0,64.1,66.0,seed range,156
+generator LOGO,(f') + probe,fin_mean,held-out Qwen2.5-Math,exact,38.8,38.2,39.6,seed range,144
+generator LOGO,(f') + probe,fin_mean,held-out Qwen2.5-Math,within_one,62.7,61.8,63.9,seed range,144
+generator identity,position only,,gsm8k,exact,30.9,30.0,31.9,seed range,207
+generator identity,position only,,gsm8k,within_one,75.9,73.9,76.8,seed range,207
+generator identity,position only,,math,exact,27.7,25.7,29.3,seed range,167
+generator identity,position only,,math,within_one,66.0,63.5,67.7,seed range,167
+generator identity,position only,,olympiadbench,exact,14.7,13.2,16.9,seed range,189
+generator identity,position only,,olympiadbench,within_one,47.7,46.0,49.7,seed range,189
+generator identity,position only,,omnimath,exact,20.3,18.2,22.0,seed range,214
+generator identity,position only,,omnimath,within_one,56.4,54.7,58.9,seed range,214
+generator identity,position only,,pooled,exact,23.3,22.4,24.3,seed range,777
+generator identity,position only,,pooled,within_one,61.6,60.6,62.4,seed range,777
+generator identity,position only,,invisible,exact,18.4,17.0,20.2,seed range,223
+generator identity,position only,,invisible,within_one,53.9,52.5,55.6,seed range,223
+generator identity,position only,,visible,exact,25.3,24.4,26.0,seed range,554
+generator identity,position only,,visible,within_one,64.7,63.7,65.9,seed range,554
+generator identity,generator + position,,gsm8k,exact,27.5,25.6,29.0,seed range,207
+generator identity,generator + position,,gsm8k,within_one,73.3,71.0,75.8,seed range,207
+generator identity,generator + position,,math,exact,27.2,24.6,28.7,seed range,167
+generator identity,generator + position,,math,within_one,65.7,64.1,68.3,seed range,167
+generator identity,generator + position,,olympiadbench,exact,16.5,14.8,17.5,seed range,189
+generator identity,generator + position,,olympiadbench,within_one,48.7,46.0,50.8,seed range,189
+generator identity,generator + position,,omnimath,exact,24.3,23.4,25.7,seed range,214
+generator identity,generator + position,,omnimath,within_one,55.9,54.2,57.9,seed range,214
+generator identity,generator + position,,pooled,exact,23.9,22.9,24.6,seed range,777
+generator identity,generator + position,,pooled,within_one,60.9,60.1,61.6,seed range,777
+generator identity,generator + position,,invisible,exact,18.9,16.6,21.1,seed range,223
+generator identity,generator + position,,invisible,within_one,52.6,49.8,54.3,seed range,223
+generator identity,generator + position,,visible,exact,25.9,24.9,27.1,seed range,554
+generator identity,generator + position,,visible,within_one,64.3,63.5,65.3,seed range,554
+generator identity,probe alone,mid_mean,gsm8k,exact,52.7,47.3,55.6,seed range,207
+generator identity,probe alone,mid_mean,gsm8k,within_one,81.6,79.2,84.1,seed range,207
+generator identity,probe alone,mid_mean,math,exact,44.2,40.1,47.3,seed range,167
+generator identity,probe alone,mid_mean,math,within_one,72.6,69.5,74.9,seed range,167
+generator identity,probe alone,mid_mean,olympiadbench,exact,37.7,35.4,39.2,seed range,189
+generator identity,probe alone,mid_mean,olympiadbench,within_one,63.7,62.4,65.1,seed range,189
+generator identity,probe alone,mid_mean,omnimath,exact,42.6,41.1,44.4,seed range,214
+generator identity,probe alone,mid_mean,omnimath,within_one,69.5,67.8,72.0,seed range,214
+generator identity,probe alone,mid_mean,pooled,exact,44.4,42.3,45.8,seed range,777
+generator identity,probe alone,mid_mean,pooled,within_one,72.0,70.9,72.8,seed range,777
+generator identity,probe alone,mid_mean,invisible,exact,39.0,37.2,42.2,seed range,223
+generator identity,probe alone,mid_mean,invisible,within_one,66.7,64.6,67.7,seed range,223
+generator identity,probe alone,mid_mean,visible,exact,46.6,44.0,48.4,seed range,554
+generator identity,probe alone,mid_mean,visible,within_one,74.1,73.1,75.1,seed range,554

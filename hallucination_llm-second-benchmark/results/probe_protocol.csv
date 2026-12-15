@@ -1,0 +1,161 @@
+control,method,setting,group,metric,value,low,high,interval_type,n
+protocol,(f'),GSM8K-chosen threshold,gsm8k,f1,72.5,,,,400
+protocol,(f'),GSM8K-chosen threshold,gsm8k,acc_erroneous,60.4,,,,400
+protocol,(f'),GSM8K-chosen threshold,gsm8k,acc_correct,90.7,,,,400
+protocol,(f'),GSM8K-chosen threshold,math,f1,54.7,,,,300
+protocol,(f'),GSM8K-chosen threshold,math,acc_erroneous,40.1,,,,300
+protocol,(f'),GSM8K-chosen threshold,math,acc_correct,85.7,,,,300
+protocol,(f'),GSM8K-chosen threshold,olympiadbench,f1,37.3,,,,300
+protocol,(f'),GSM8K-chosen threshold,olympiadbench,acc_erroneous,27.5,,,,300
+protocol,(f'),GSM8K-chosen threshold,olympiadbench,acc_correct,57.7,,,,300
+protocol,(f'),GSM8K-chosen threshold,omnimath,f1,41.2,,,,300
+protocol,(f'),GSM8K-chosen threshold,omnimath,acc_erroneous,32.2,,,,300
+protocol,(f'),GSM8K-chosen threshold,omnimath,acc_correct,57.0,,,,300
+protocol,(f'),GSM8K-chosen threshold,pooled,f1,52.9,,,,1300
+protocol,(f'),GSM8K-chosen threshold,pooled,acc_erroneous,40.3,,,,1300
+protocol,(f'),GSM8K-chosen threshold,pooled,acc_correct,76.9,,,,1300
+protocol,(f'),GSM8K-chosen threshold,mean of 4 splits,f1,51.4,,,,1300
+protocol,(f'),per-split threshold (upper bound),gsm8k,f1,72.5,,,,400
+protocol,(f'),per-split threshold (upper bound),gsm8k,acc_erroneous,60.4,,,,400
+protocol,(f'),per-split threshold (upper bound),gsm8k,acc_correct,90.7,,,,400
+protocol,(f'),per-split threshold (upper bound),math,f1,55.3,,,,300
+protocol,(f'),per-split threshold (upper bound),math,acc_erroneous,40.1,,,,300
+protocol,(f'),per-split threshold (upper bound),math,acc_correct,88.7,,,,300
+protocol,(f'),per-split threshold (upper bound),olympiadbench,f1,38.0,,,,300
+protocol,(f'),per-split threshold (upper bound),olympiadbench,acc_erroneous,27.0,,,,300
+protocol,(f'),per-split threshold (upper bound),olympiadbench,acc_correct,64.0,,,,300
+protocol,(f'),per-split threshold (upper bound),omnimath,f1,44.0,,,,300
+protocol,(f'),per-split threshold (upper bound),omnimath,acc_erroneous,30.8,,,,300
+protocol,(f'),per-split threshold (upper bound),omnimath,acc_correct,76.7,,,,300
+protocol,(f'),per-split threshold (upper bound),pooled,f1,53.6,,,,1300
+protocol,(f'),per-split threshold (upper bound),pooled,acc_erroneous,39.8,,,,1300
+protocol,(f'),per-split threshold (upper bound),pooled,acc_correct,82.2,,,,1300
+protocol,(f'),per-split threshold (upper bound),mean of 4 splits,f1,52.4,,,,1300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,gsm8k,f1,71.8,,,,400
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,gsm8k,acc_erroneous,59.4,,,,400
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,gsm8k,acc_correct,90.7,,,,400
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,math,f1,60.0,,,,300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,math,acc_erroneous,46.1,,,,300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,math,acc_correct,85.7,,,,300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,olympiadbench,f1,40.9,,,,300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,olympiadbench,acc_erroneous,31.7,,,,300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,olympiadbench,acc_correct,57.7,,,,300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,omnimath,f1,44.5,,,,300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,omnimath,acc_erroneous,36.4,,,,300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,omnimath,acc_correct,57.0,,,,300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,pooled,f1,55.6,,,,1300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,pooled,acc_erroneous,43.5,,,,1300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,pooled,acc_correct,76.9,,,,1300
+protocol,"(f') + probe [layer 19, last token]",GSM8K-chosen threshold,mean of 4 splits,f1,54.3,,,,1300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),gsm8k,f1,71.8,,,,400
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),gsm8k,acc_erroneous,59.4,,,,400
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),gsm8k,acc_correct,90.7,,,,400
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),math,f1,60.7,,,,300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),math,acc_erroneous,45.5,,,,300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),math,acc_correct,91.0,,,,300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),olympiadbench,f1,41.6,,,,300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),olympiadbench,acc_erroneous,32.8,,,,300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),olympiadbench,acc_correct,56.8,,,,300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),omnimath,f1,47.2,,,,300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),omnimath,acc_erroneous,33.6,,,,300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),omnimath,acc_correct,79.1,,,,300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),pooled,f1,56.2,,,,1300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),pooled,acc_erroneous,42.9,,,,1300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),pooled,acc_correct,81.6,,,,1300
+protocol,"(f') + probe [layer 19, last token]",per-split threshold (upper bound),mean of 4 splits,f1,55.3,,,,1300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,gsm8k,f1,72.8,,,,400
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,gsm8k,acc_erroneous,60.9,,,,400
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,gsm8k,acc_correct,90.7,,,,400
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,math,f1,64.3,,,,300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,math,acc_erroneous,51.5,,,,300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,math,acc_correct,85.7,,,,300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,olympiadbench,f1,45.1,,,,300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,olympiadbench,acc_erroneous,37.0,,,,300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,olympiadbench,acc_correct,57.7,,,,300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,omnimath,f1,47.8,,,,300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,omnimath,acc_erroneous,41.1,,,,300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,omnimath,acc_correct,57.0,,,,300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,pooled,f1,58.8,,,,1300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,pooled,acc_erroneous,47.6,,,,1300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,pooled,acc_correct,76.9,,,,1300
+protocol,"(f') + probe [layer 19, mean]",GSM8K-chosen threshold,mean of 4 splits,f1,57.5,,,,1300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),gsm8k,f1,72.8,,,,400
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),gsm8k,acc_erroneous,60.9,,,,400
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),gsm8k,acc_correct,90.7,,,,400
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),math,f1,65.1,,,,300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),math,acc_erroneous,50.9,,,,300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),math,acc_correct,90.2,,,,300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),olympiadbench,f1,45.6,,,,300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),olympiadbench,acc_erroneous,35.4,,,,300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),olympiadbench,acc_correct,64.0,,,,300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),omnimath,f1,50.5,,,,300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),omnimath,acc_erroneous,39.3,,,,300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),omnimath,acc_correct,70.9,,,,300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),pooled,f1,59.3,,,,1300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),pooled,acc_erroneous,46.6,,,,1300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),pooled,acc_correct,81.6,,,,1300
+protocol,"(f') + probe [layer 19, mean]",per-split threshold (upper bound),mean of 4 splits,f1,58.5,,,,1300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,gsm8k,f1,70.7,,,,400
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,gsm8k,acc_erroneous,58.0,,,,400
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,gsm8k,acc_correct,90.7,,,,400
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,math,f1,58.4,,,,300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,math,acc_erroneous,44.3,,,,300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,math,acc_correct,85.7,,,,300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,olympiadbench,f1,40.9,,,,300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,olympiadbench,acc_erroneous,31.7,,,,300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,olympiadbench,acc_correct,57.7,,,,300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,omnimath,f1,46.5,,,,300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,omnimath,acc_erroneous,39.3,,,,300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,omnimath,acc_correct,57.0,,,,300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,pooled,f1,55.6,,,,1300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,pooled,acc_erroneous,43.5,,,,1300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,pooled,acc_correct,76.9,,,,1300
+protocol,"(f') + probe [layer 28, last token]",GSM8K-chosen threshold,mean of 4 splits,f1,54.1,,,,1300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),gsm8k,f1,70.7,,,,400
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),gsm8k,acc_erroneous,58.0,,,,400
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),gsm8k,acc_correct,90.7,,,,400
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),math,f1,59.3,,,,300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),math,acc_erroneous,44.3,,,,300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),math,acc_correct,89.5,,,,300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),olympiadbench,f1,41.5,,,,300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),olympiadbench,acc_erroneous,30.7,,,,300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),olympiadbench,acc_correct,64.0,,,,300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),omnimath,f1,49.5,,,,300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),omnimath,acc_erroneous,36.0,,,,300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),omnimath,acc_correct,79.1,,,,300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),pooled,f1,56.0,,,,1300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),pooled,acc_erroneous,42.3,,,,1300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),pooled,acc_correct,82.8,,,,1300
+protocol,"(f') + probe [layer 28, last token]",per-split threshold (upper bound),mean of 4 splits,f1,55.2,,,,1300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,gsm8k,f1,74.7,,,,400
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,gsm8k,acc_erroneous,61.8,,,,400
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,gsm8k,acc_correct,94.3,,,,400
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,math,f1,59.3,,,,300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,math,acc_erroneous,44.3,,,,300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,math,acc_correct,89.5,,,,300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,olympiadbench,f1,43.4,,,,300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,olympiadbench,acc_erroneous,31.7,,,,300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,olympiadbench,acc_correct,68.5,,,,300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,omnimath,f1,47.2,,,,300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,omnimath,acc_erroneous,36.0,,,,300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,omnimath,acc_correct,68.6,,,,300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,pooled,f1,57.3,,,,1300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,pooled,acc_erroneous,43.6,,,,1300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,pooled,acc_correct,83.4,,,,1300
+protocol,"(f') + probe [layer 28, mean]",GSM8K-chosen threshold,mean of 4 splits,f1,56.1,,,,1300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),gsm8k,f1,74.7,,,,400
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),gsm8k,acc_erroneous,61.8,,,,400
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),gsm8k,acc_correct,94.3,,,,400
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),math,f1,59.3,,,,300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),math,acc_erroneous,44.3,,,,300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),math,acc_correct,89.5,,,,300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),olympiadbench,f1,44.7,,,,300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),olympiadbench,acc_erroneous,34.4,,,,300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),olympiadbench,acc_correct,64.0,,,,300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),omnimath,f1,47.7,,,,300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),omnimath,acc_erroneous,36.0,,,,300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),omnimath,acc_correct,70.9,,,,300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),pooled,f1,57.7,,,,1300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),pooled,acc_erroneous,44.3,,,,1300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),pooled,acc_correct,82.8,,,,1300
+protocol,"(f') + probe [layer 28, mean]",per-split threshold (upper bound),mean of 4 splits,f1,56.6,,,,1300

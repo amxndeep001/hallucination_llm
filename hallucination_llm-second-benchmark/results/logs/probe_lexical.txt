@@ -1,0 +1,24 @@
+===== Lexical control: the step's own words instead of hidden states (TF-IDF 1-2 grams, SVD 64, fitted on training steps only)
+PRE-REGISTERED READING: the gain is "not a shortcut" if (f') + probe still improves exact match by at least +4 points pooled over (f'), with the paired interval above zero on at least 8 of 10 seeds, under leave-one-generator-out AND the lexical control reaches less than half of the hidden-state gain.
+reproduced: (f') 43.2, (f') + probe [layer 19, mean] 52.0 (results/probe.csv)
+
+## Exact / within one %, mean over fold seeds 0-9
+
+| system | gsm8k | math | olympiadbench | omnimath | pooled | invisible | visible |
+|---|---|---|---|---|---|---|---|
+| (f') | 61.4 / 83.0 | 42.8 / 72.0 | 32.4 / 58.3 | 35.3 / 64.4 | 43.2 / 69.5 | 18.4 / 58.1 | 53.2 / 74.1 |
+| (f') + probe [layer 19, mean] | 66.5 / 83.5 | 53.8 / 76.9 | 41.3 / 63.1 | 45.9 / 71.9 | 52.0 / 73.9 | 34.1 / 63.0 | 59.1 / 78.3 |
+| lexical alone | 36.4 / 64.1 | 30.2 / 63.4 | 22.6 / 47.1 | 22.9 / 55.7 | 28.0 / 57.5 | 31.3 / 64.3 | 26.7 / 54.7 |
+| (f') + lexical | 62.9 / 81.1 | 45.8 / 75.0 | 35.9 / 56.8 | 35.2 / 64.7 | 45.0 / 69.3 | 24.2 / 60.7 | 53.4 / 72.8 |
+
+## Paired difference in exact match vs (f'), points: mean over seeds (seeds with CI > 0, CI < 0)
+
+| system | gsm8k | math | olympiadbench | omnimath | pooled | invisible | visible |
+|---|---|---|---|---|---|---|---|
+| (f') + probe [layer 19, mean] | +5.0 (3) | +11.0 (10) | +8.9 (9) | +10.6 (9) | +8.8 (10) | +15.7 (10) | +6.0 (10) |
+| (f') + lexical | +1.4 (1) | +3.0 (0) | +3.5 (0) | -0.1 (0) | +1.8 (1) | +5.8 (9) | +0.3 (0) |
+| (f') + lexical vs (f') + probe | -3.6 (0, -1) | -8.0 (0, -6) | -5.4 (0, -3) | -10.7 (0, -10) | -6.9 (0, -10) | -9.9 (0, -10) | -5.7 (0, -9) |
+
+lexical gain +1.8 vs hidden-state gain +8.8 pooled = 20% of it -> less than half (pre-registered condition 2)
+-> results/probe_lexical.csv
+-> results/probe_lexical_delta.csv

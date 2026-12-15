@@ -1,0 +1,1 @@
+Rule written now, before running: flag a length bin when its pooled exact-match for (f') + probe (layer 19, mean pooling, 10 seeds averaged) is more than 5 points below the overall pooled exact-match of the same method (52.0). Report the same for (f') alone (overall 43.2) and for always-middle.

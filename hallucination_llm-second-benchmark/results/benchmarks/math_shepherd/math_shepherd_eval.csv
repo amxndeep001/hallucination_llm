@@ -1,0 +1,201 @@
+split,section,method,group,metric,value,ci_low,ci_high,interval_type,n
+math_shepherd_train_cv5,sample,,all,n_solutions,200,,,,200
+math_shepherd_train_cv5,sample,,all,n_erroneous,100,,,,200
+math_shepherd_train_cv5,sample,,all,n_correct,100,,,,200
+math_shepherd_train_cv5,detection,ALL,all,auroc,0.955,0.913,0.988,95% CI,200
+math_shepherd_train_cv5,detection,ALL + PRM,all,auroc,0.97,0.938,0.993,95% CI,200
+math_shepherd_train_cv5,detection,PRM alone,all,auroc,0.869,0.818,0.915,95% CI,200
+math_shepherd_train_cv5,localisation,,erroneous,invisible_share,22.0,,,,100
+math_shepherd_train_cv5,localisation,always-middle,erroneous,exact,20.0,13.0,28.0,95% CI,100
+math_shepherd_train_cv5,localisation,always-middle,erroneous,within_one,63.0,54.0,72.0,95% CI,100
+math_shepherd_train_cv5,localisation,always-middle,invisible,exact,0.0,,,,22
+math_shepherd_train_cv5,localisation,always-middle,visible,exact,25.6,,,,78
+math_shepherd_train_cv5,localisation,PRM first below t,erroneous,exact,54.0,44.0,64.0,95% CI,100
+math_shepherd_train_cv5,localisation,PRM first below t,erroneous,within_one,77.0,69.0,85.0,95% CI,100
+math_shepherd_train_cv5,localisation,PRM first below t,invisible,exact,45.5,,,,22
+math_shepherd_train_cv5,localisation,PRM first below t,visible,exact,56.4,,,,78
+math_shepherd_train_cv5,localisation,(b),erroneous,exact,46.0,36.0,56.0,95% CI,100
+math_shepherd_train_cv5,localisation,(b),erroneous,within_one,65.0,55.0,74.0,95% CI,100
+math_shepherd_train_cv5,localisation,(b),invisible,exact,31.8,,,,22
+math_shepherd_train_cv5,localisation,(b),visible,exact,50.0,,,,78
+math_shepherd_train_cv5,localisation,(b) + PRM,erroneous,exact,54.0,44.0,63.0,95% CI,100
+math_shepherd_train_cv5,localisation,(b) + PRM,erroneous,within_one,72.0,63.0,80.0,95% CI,100
+math_shepherd_train_cv5,localisation,(b) + PRM,invisible,exact,50.0,,,,22
+math_shepherd_train_cv5,localisation,(b) + PRM,visible,exact,55.1,,,,78
+math_shepherd_train_cv5,localisation,(f'),erroneous,exact,55.0,45.0,64.0,95% CI,100
+math_shepherd_train_cv5,localisation,(f'),erroneous,within_one,72.0,63.0,80.0,95% CI,100
+math_shepherd_train_cv5,localisation,(f'),invisible,exact,40.9,,,,22
+math_shepherd_train_cv5,localisation,(f'),visible,exact,59.0,,,,78
+math_shepherd_train_cv5,localisation,probe alone,erroneous,exact,38.0,29.0,48.0,95% CI,100
+math_shepherd_train_cv5,localisation,probe alone,erroneous,within_one,69.0,60.0,78.0,95% CI,100
+math_shepherd_train_cv5,localisation,probe alone,invisible,exact,31.8,,,,22
+math_shepherd_train_cv5,localisation,probe alone,visible,exact,39.7,,,,78
+math_shepherd_train_cv5,localisation,(f') + probe,erroneous,exact,51.0,41.0,61.0,95% CI,100
+math_shepherd_train_cv5,localisation,(f') + probe,erroneous,within_one,71.0,62.0,80.0,95% CI,100
+math_shepherd_train_cv5,localisation,(f') + probe,invisible,exact,40.9,,,,22
+math_shepherd_train_cv5,localisation,(f') + probe,visible,exact,53.8,,,,78
+math_shepherd_train_cv5,protocol,PRM alone,all,f1,56.6,48.9,63.5,95% CI,200
+math_shepherd_train_cv5,protocol,PRM alone,all,acc_erroneous,52.0,,,,100
+math_shepherd_train_cv5,protocol,PRM alone,all,acc_correct,62.0,,,,100
+math_shepherd_train_cv5,protocol,PRM alone,all,flagged_pct,66.5,,,,200
+math_shepherd_train_cv5,protocol,PRM alone,all,threshold,0.2989,,,,
+math_shepherd_train_cv5,protocol,ALL + PRM + (f'),all,f1,69.4,60.9,76.5,95% CI,200
+math_shepherd_train_cv5,protocol,ALL + PRM + (f'),all,acc_erroneous,55.0,,,,100
+math_shepherd_train_cv5,protocol,ALL + PRM + (f'),all,acc_correct,94.0,,,,100
+math_shepherd_train_cv5,protocol,ALL + PRM + (f'),all,flagged_pct,52.5,,,,200
+math_shepherd_train_cv5,protocol,ALL + PRM + (f'),all,threshold,0.394,,,,
+math_shepherd_train_cv5,protocol,ALL + PRM + (f') + probe,all,f1,66.1,56.3,73.7,95% CI,200
+math_shepherd_train_cv5,protocol,ALL + PRM + (f') + probe,all,acc_erroneous,51.0,,,,100
+math_shepherd_train_cv5,protocol,ALL + PRM + (f') + probe,all,acc_correct,94.0,,,,100
+math_shepherd_train_cv5,protocol,ALL + PRM + (f') + probe,all,flagged_pct,52.5,,,,200
+math_shepherd_train_cv5,protocol,ALL + PRM + (f') + probe,all,threshold,0.394,,,,
+math_shepherd_test,sample,,all,n_solutions,100,,,,100
+math_shepherd_test,sample,,all,n_erroneous,50,,,,100
+math_shepherd_test,sample,,all,n_correct,50,,,,100
+math_shepherd_test,detection,ALL,all,auroc,0.976,0.937,1.0,95% CI,100
+math_shepherd_test,detection,ALL + PRM,all,auroc,0.993,0.978,1.0,95% CI,100
+math_shepherd_test,detection,PRM alone,all,auroc,0.907,0.842,0.962,95% CI,100
+math_shepherd_test,localisation,,erroneous,invisible_share,28.0,,,,50
+math_shepherd_test,localisation,always-middle,erroneous,exact,30.0,18.0,42.0,95% CI,50
+math_shepherd_test,localisation,always-middle,erroneous,within_one,56.0,42.0,70.0,95% CI,50
+math_shepherd_test,localisation,always-middle,invisible,exact,14.3,,,,14
+math_shepherd_test,localisation,always-middle,visible,exact,36.1,,,,36
+math_shepherd_test,localisation,PRM first below t,erroneous,exact,46.0,32.0,60.0,95% CI,50
+math_shepherd_test,localisation,PRM first below t,erroneous,within_one,74.0,62.0,86.0,95% CI,50
+math_shepherd_test,localisation,PRM first below t,invisible,exact,50.0,,,,14
+math_shepherd_test,localisation,PRM first below t,visible,exact,44.4,,,,36
+math_shepherd_test,localisation,(b),erroneous,exact,32.0,20.0,44.0,95% CI,50
+math_shepherd_test,localisation,(b),erroneous,within_one,56.0,42.0,70.0,95% CI,50
+math_shepherd_test,localisation,(b),invisible,exact,14.3,,,,14
+math_shepherd_test,localisation,(b),visible,exact,38.9,,,,36
+math_shepherd_test,localisation,(b) + PRM,erroneous,exact,50.0,36.0,64.0,95% CI,50
+math_shepherd_test,localisation,(b) + PRM,erroneous,within_one,74.0,62.0,86.0,95% CI,50
+math_shepherd_test,localisation,(b) + PRM,invisible,exact,50.0,,,,14
+math_shepherd_test,localisation,(b) + PRM,visible,exact,50.0,,,,36
+math_shepherd_test,localisation,(f'),erroneous,exact,46.0,32.0,58.0,95% CI,50
+math_shepherd_test,localisation,(f'),erroneous,within_one,74.0,62.0,86.0,95% CI,50
+math_shepherd_test,localisation,(f'),invisible,exact,42.9,,,,14
+math_shepherd_test,localisation,(f'),visible,exact,47.2,,,,36
+math_shepherd_test,localisation,probe alone,erroneous,exact,32.0,20.0,46.0,95% CI,50
+math_shepherd_test,localisation,probe alone,erroneous,within_one,62.0,48.0,76.0,95% CI,50
+math_shepherd_test,localisation,probe alone,invisible,exact,50.0,,,,14
+math_shepherd_test,localisation,probe alone,visible,exact,25.0,,,,36
+math_shepherd_test,localisation,(f') + probe,erroneous,exact,48.0,34.0,62.0,95% CI,50
+math_shepherd_test,localisation,(f') + probe,erroneous,within_one,76.0,64.0,88.0,95% CI,50
+math_shepherd_test,localisation,(f') + probe,invisible,exact,42.9,,,,14
+math_shepherd_test,localisation,(f') + probe,visible,exact,50.0,,,,36
+math_shepherd_test,protocol,PRM alone,all,f1,53.5,42.6,63.4,95% CI,100
+math_shepherd_test,protocol,PRM alone,all,acc_erroneous,46.0,,,,50
+math_shepherd_test,protocol,PRM alone,all,acc_correct,64.0,,,,50
+math_shepherd_test,protocol,PRM alone,all,flagged_pct,67.0,,,,100
+math_shepherd_test,protocol,PRM alone,all,threshold,0.2989,,,,
+math_shepherd_test,protocol,ALL + PRM + (f'),all,f1,58.4,44.1,70.7,95% CI,100
+math_shepherd_test,protocol,ALL + PRM + (f'),all,acc_erroneous,42.0,,,,50
+math_shepherd_test,protocol,ALL + PRM + (f'),all,acc_correct,96.0,,,,50
+math_shepherd_test,protocol,ALL + PRM + (f'),all,flagged_pct,50.0,,,,100
+math_shepherd_test,protocol,ALL + PRM + (f'),all,threshold,0.394,,,,
+math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,f1,60.3,45.9,72.5,95% CI,100
+math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,acc_erroneous,44.0,,,,50
+math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,acc_correct,96.0,,,,50
+math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,flagged_pct,50.0,,,,100
+math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,threshold,0.394,,,,
+transfer_ms_to_prm800k_test,sample,,all,n_solutions,100,,,,100
+transfer_ms_to_prm800k_test,sample,,all,n_erroneous,50,,,,100
+transfer_ms_to_prm800k_test,sample,,all,n_correct,50,,,,100
+transfer_ms_to_prm800k_test,detection,ALL,all,auroc,0.888,0.81,0.953,95% CI,100
+transfer_ms_to_prm800k_test,detection,ALL + PRM,all,auroc,0.907,0.839,0.963,95% CI,100
+transfer_ms_to_prm800k_test,detection,PRM alone,all,auroc,0.877,0.799,0.946,95% CI,100
+transfer_ms_to_prm800k_test,localisation,,erroneous,invisible_share,60.0,,,,50
+transfer_ms_to_prm800k_test,localisation,always-middle,erroneous,exact,12.0,4.0,22.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,always-middle,erroneous,within_one,26.0,14.0,38.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,always-middle,invisible,exact,10.0,,,,30
+transfer_ms_to_prm800k_test,localisation,always-middle,visible,exact,15.0,,,,20
+transfer_ms_to_prm800k_test,localisation,PRM first below t,erroneous,exact,32.0,20.0,46.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,PRM first below t,erroneous,within_one,42.0,28.0,56.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,PRM first below t,invisible,exact,26.7,,,,30
+transfer_ms_to_prm800k_test,localisation,PRM first below t,visible,exact,40.0,,,,20
+transfer_ms_to_prm800k_test,localisation,(b),erroneous,exact,26.0,14.0,38.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,(b),erroneous,within_one,44.0,30.0,58.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,(b),invisible,exact,23.3,,,,30
+transfer_ms_to_prm800k_test,localisation,(b),visible,exact,30.0,,,,20
+transfer_ms_to_prm800k_test,localisation,(b) + PRM,erroneous,exact,26.0,14.0,38.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,(b) + PRM,erroneous,within_one,38.0,24.0,52.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,(b) + PRM,invisible,exact,26.7,,,,30
+transfer_ms_to_prm800k_test,localisation,(b) + PRM,visible,exact,25.0,,,,20
+transfer_ms_to_prm800k_test,localisation,(f'),erroneous,exact,24.0,12.0,36.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,(f'),erroneous,within_one,34.0,22.0,48.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,(f'),invisible,exact,23.3,,,,30
+transfer_ms_to_prm800k_test,localisation,(f'),visible,exact,25.0,,,,20
+transfer_ms_to_prm800k_test,localisation,probe alone,erroneous,exact,10.0,2.0,20.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,probe alone,erroneous,within_one,26.0,16.0,38.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,probe alone,invisible,exact,16.7,,,,30
+transfer_ms_to_prm800k_test,localisation,probe alone,visible,exact,0.0,,,,20
+transfer_ms_to_prm800k_test,localisation,(f') + probe,erroneous,exact,24.0,12.0,36.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,(f') + probe,erroneous,within_one,32.0,20.0,46.0,95% CI,50
+transfer_ms_to_prm800k_test,localisation,(f') + probe,invisible,exact,23.3,,,,30
+transfer_ms_to_prm800k_test,localisation,(f') + probe,visible,exact,25.0,,,,20
+transfer_ms_to_prm800k_test,protocol,PRM alone,all,f1,41.6,27.9,52.8,95% CI,100
+transfer_ms_to_prm800k_test,protocol,PRM alone,all,acc_erroneous,30.0,,,,50
+transfer_ms_to_prm800k_test,protocol,PRM alone,all,acc_correct,68.0,,,,50
+transfer_ms_to_prm800k_test,protocol,PRM alone,all,flagged_pct,63.0,,,,100
+transfer_ms_to_prm800k_test,protocol,PRM alone,all,threshold,0.2989,,,,
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f'),all,f1,35.0,19.1,49.0,95% CI,100
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f'),all,acc_erroneous,22.0,,,,50
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f'),all,acc_correct,86.0,,,,50
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f'),all,flagged_pct,50.0,,,,100
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f'),all,threshold,0.394,,,,
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f') + probe,all,f1,37.5,21.8,51.1,95% CI,100
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f') + probe,all,acc_erroneous,24.0,,,,50
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f') + probe,all,acc_correct,86.0,,,,50
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f') + probe,all,flagged_pct,50.0,,,,100
+transfer_ms_to_prm800k_test,protocol,ALL + PRM + (f') + probe,all,threshold,0.394,,,,
+transfer_prm800k_to_math_shepherd_test,sample,,all,n_solutions,100,,,,100
+transfer_prm800k_to_math_shepherd_test,sample,,all,n_erroneous,50,,,,100
+transfer_prm800k_to_math_shepherd_test,sample,,all,n_correct,50,,,,100
+transfer_prm800k_to_math_shepherd_test,detection,ALL,all,auroc,0.981,0.949,1.0,95% CI,100
+transfer_prm800k_to_math_shepherd_test,detection,ALL + PRM,all,auroc,0.992,0.978,1.0,95% CI,100
+transfer_prm800k_to_math_shepherd_test,detection,PRM alone,all,auroc,0.907,0.842,0.962,95% CI,100
+transfer_prm800k_to_math_shepherd_test,localisation,,erroneous,invisible_share,28.0,,,,50
+transfer_prm800k_to_math_shepherd_test,localisation,always-middle,erroneous,exact,30.0,18.0,42.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,always-middle,erroneous,within_one,56.0,42.0,70.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,always-middle,invisible,exact,14.3,,,,14
+transfer_prm800k_to_math_shepherd_test,localisation,always-middle,visible,exact,36.1,,,,36
+transfer_prm800k_to_math_shepherd_test,localisation,PRM first below t,erroneous,exact,44.0,30.0,58.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,PRM first below t,erroneous,within_one,70.0,58.0,82.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,PRM first below t,invisible,exact,50.0,,,,14
+transfer_prm800k_to_math_shepherd_test,localisation,PRM first below t,visible,exact,41.7,,,,36
+transfer_prm800k_to_math_shepherd_test,localisation,(b),erroneous,exact,28.0,16.0,40.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,(b),erroneous,within_one,60.0,46.0,74.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,(b),invisible,exact,0.0,,,,14
+transfer_prm800k_to_math_shepherd_test,localisation,(b),visible,exact,38.9,,,,36
+transfer_prm800k_to_math_shepherd_test,localisation,(b) + PRM,erroneous,exact,50.0,36.0,64.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,(b) + PRM,erroneous,within_one,70.0,58.0,82.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,(b) + PRM,invisible,exact,21.4,,,,14
+transfer_prm800k_to_math_shepherd_test,localisation,(b) + PRM,visible,exact,61.1,,,,36
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),erroneous,exact,50.0,36.0,64.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),erroneous,within_one,70.0,58.0,82.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),invisible,exact,28.6,,,,14
+transfer_prm800k_to_math_shepherd_test,localisation,(f'),visible,exact,58.3,,,,36
+transfer_prm800k_to_math_shepherd_test,localisation,probe alone,erroneous,exact,36.0,24.0,50.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,probe alone,erroneous,within_one,66.0,52.0,78.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,probe alone,invisible,exact,21.4,,,,14
+transfer_prm800k_to_math_shepherd_test,localisation,probe alone,visible,exact,41.7,,,,36
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,erroneous,exact,54.0,40.0,66.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,erroneous,within_one,74.0,62.0,86.0,95% CI,50
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,invisible,exact,35.7,,,,14
+transfer_prm800k_to_math_shepherd_test,localisation,(f') + probe,visible,exact,61.1,,,,36
+transfer_prm800k_to_math_shepherd_test,protocol,PRM alone,all,f1,47.7,36.5,57.3,95% CI,100
+transfer_prm800k_to_math_shepherd_test,protocol,PRM alone,all,acc_erroneous,44.0,,,,50
+transfer_prm800k_to_math_shepherd_test,protocol,PRM alone,all,acc_correct,52.0,,,,50
+transfer_prm800k_to_math_shepherd_test,protocol,PRM alone,all,flagged_pct,73.0,,,,100
+transfer_prm800k_to_math_shepherd_test,protocol,PRM alone,all,threshold,0.2501,,,,
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f'),all,f1,63.8,51.1,74.5,95% CI,100
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f'),all,acc_erroneous,50.0,,,,50
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f'),all,acc_correct,88.0,,,,50
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f'),all,flagged_pct,56.0,,,,100
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f'),all,threshold,0.2015,,,,
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,f1,66.9,54.7,77.0,95% CI,100
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,acc_erroneous,54.0,,,,50
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,acc_correct,88.0,,,,50
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,flagged_pct,56.0,,,,100
+transfer_prm800k_to_math_shepherd_test,protocol,ALL + PRM + (f') + probe,all,threshold,0.2015,,,,

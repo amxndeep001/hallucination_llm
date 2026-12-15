@@ -1,0 +1,518 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\renewcommand{\ttdefault}{cmtt}
+\graphicspath{{figures/}}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Detecting and Localising Process Errors in Mathematical LLM Reasoning via Symbolic Verification, Sample Consistency, Process Rewards, and Hidden-State Probing}
+
+\author{
+\IEEEauthorblockN{Amandeep Singh Bhatti}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering} \\
+amandeepbhatti01@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Large language models solving multi-step mathematical problems frequently commit intermediate reasoning or arithmetic mistakes, even when the final numerical answer happens to match the ground truth. We investigate both solution-level process-error detection and step-level first-wrong-step localisation across ProcessBench (1,300 stratified problems across GSM8K, MATH, OlympiadBench, and Omni-MATH) and four external benchmarks: MR-GSM8K, Hard2Verify, OpenAI PRM800K, and Math-Shepherd. Our unified framework integrates symbolic equation checking via SymPy, mathematical-equivalence answer clustering and generation uncertainty across five sampled solutions from a 1.5B mathematical language model, exact-fraction cross-sample number alignment, step-level token log-probabilities, process reward models (open-weight 1.5B/7B and contamination-controlled PRM800K LoRA fine-tuning), and a PCA-compressed linear probe over intermediate decoder activations (1.5B and 7B). At the 1.5B scale on ProcessBench, combining symbolic checks, sample consistency, and process rewards reaches 0.916 pooled AUROC with Skywork-PRM-1.5B (0.924 with max probe log-odds; 0.911 under leave-one-split-out transfer) and 0.923 with our contamination-controlled PRM800K-LoRA-FT-1.5B (60.3 mean / 61.7 pooled F1), outperforming semantic entropy (0.646) and SelfCheck-NLI-style verification (0.733), while controlled experiments confirm that retrieval-augmented NLI across four evidence sources and dense step embeddings add negligible detection gain. For step-level localisation, a discrete-time hazard classifier with a layer-19 mean-pooled hidden-state probe lifts 1.5B pooled exact match from 43.2\% to 52.0\% (73.9\% within one step), raises accuracy on ``invisible'' steps lacking equations or key numbers from 18.4\% to 34.1\%, improves ProcessBench mean F1 from 51.4 to 57.5, and passes shuffled-label, random-weight, lexical, nested-selection, and leave-one-generator-family-out controls. Applied zero-shot to MR-GSM8K (500 problems), the frozen 1.5B ProcessBench system reaches 0.965 AUROC, 72.8\% within-one localisation (+18.2 points on invisible steps), and 64.5--65.1 F1, whereas Hard2Verify (200 frontier olympiad proofs) exposes a 1.5B verifier capability boundary (0.515 AUROC). Scaling the PRM, log-probability, and layer-19 probe backbone to 7B (\texttt{Qwen2.5-Math-PRM-7B} and \texttt{Qwen2.5-Math-7B-Instruct}) lifts ProcessBench to 0.952 AUROC (0.950 LOSO), 68.0\% / 82.5\% exact/within-one (57.8\% invisible), and 72.5 mean / 73.7 pooled F1, raises zero-shot MR-GSM8K to 0.982 AUROC and 79.0 F1, lifts ProcessBench-free PRM800K training from 0.898 to 0.944 AUROC (45.7 to 65.4 F1), and breaks above chance on Hard2Verify (0.637--0.648 AUROC, doubling invisible-step exact match to 30.4\%), while multi-regime overfitting diagnostics confirm zero leakage and 3.4--4.8$\times$ probe-weight damping via inner out-of-fold stacking.
+\end{abstract}
+
+\begin{IEEEkeywords}
+hallucination detection, mathematical reasoning, process reward models, symbolic verification, hidden-state probing, ProcessBench, PRM800K, Math-Shepherd
+\end{IEEEkeywords}
+
+%% ---------------------------------------------------------------------
+\section{Introduction}
+%% ---------------------------------------------------------------------
+
+Verifying multi-step mathematical reasoning produced by large language models (LLMs) requires more than checking whether the final boxed answer is correct. Across competition benchmarks, models often arrive at the right final answer despite flawed intermediate derivations---for instance, 77 of 214 erroneous solutions in our Omni-MATH sample and 166 of 689 correct-answer solutions overall contain an earlier process error. Conversely, downstream reinforcement learning, scalable oversight, and interactive debugging demand locating the \emph{earliest} erroneous step so that credit assignment and feedback target the root mistake rather than cascading consequences~\cite{lightman2024lets,zheng2024processbench,wang2024mathshepherd}.
+
+Existing verification paradigms each leave complementary blind spots. Symbolic computer algebra engines such as SymPy~\cite{meurer2017sympy} verify explicit arithmetic equalities with high precision (90--100\%), yet flag only 10.8\% of erroneous solutions because conceptual errors and algebraic conditions cannot be refuted by evaluating closed-form identities alone. Sampling-based methods such as self-consistency~\cite{wang2023selfconsistency} and semantic entropy~\cite{kuhn2023semantic,farquhar2024detecting} detect answer instability cheaply, but degrade when final answers are right despite broken reasoning and when compact models hit generation length caps on olympiad problems. Retrieval-augmented natural language inference (NLI) approaches such as SelfCheckGPT-NLI~\cite{manakul2023selfcheckgpt} check textual entailment, yet standard NLI encoders struggle to track quantitative conservation across steps. Meanwhile, learned step localisers relying on symbolic, numerical, and process-reward signals still fail disproportionately on the 28.7\% of erroneous solutions whose first wrong step is ``invisible''---containing neither a SymPy-checkable equation nor a derived key number.
+
+In this paper, we present a systematic empirical study and unified verification architecture addressing both solution-level error detection and first-wrong-step localisation across ProcessBench~\cite{zheng2024processbench} and four external mathematical verification benchmarks. Our main contributions are as follows:
+\begin{itemize}
+    \item \textbf{Multi-signal solution-level detection:} By combining SymPy symbolic checks, SymPy-canonicalized multi-sample answer agreement, token uncertainty, and Skywork-o1-Open-PRM-1.5B~\cite{he2024skywork} scores in a calibrated logistic classifier, we achieve 0.916 pooled AUROC (0.876 on correct-answer ``hard'' cases; 0.924 when augmented with max probe log-odds, both on \texttt{ALL+PRM} [0.909, 0.938] and on the 27-feature surface + PRM + log-prob detector [0.908, 0.938]) and 0.911 under leave-one-split-out (LOSO) transfer, substantially outperforming semantic entropy (0.646) and SelfCheck-NLI-style scoring (0.733).
+    \item \textbf{Hazard-based first-error localisation:} Formulating step localisation as discrete-time hazard estimation with a survival-consistent first-error decision rule over step position, exact-fraction number support, SymPy verdicts, step type, PRM drop, and token log-probabilities reaches 43.2\% pooled exact match (69.5\% within one step).
+    \item \textbf{Controlled negative results for RAG/NLI and dense step embeddings:} Through a 150-solution pilot and full 1,300-problem validation, we show that NLI against the problem, prior steps, 5 sampled solutions, or ProofWiki theorems, as well as symbolic substitution spot-checks and \texttt{bge-small} step similarity, yield no reliable detection improvement over sample-consistency statistics (paired $\Delta=-0.001$).
+    \item \textbf{Diagnosis of truncation and invisible-step bottlenecks:} We isolate token-cap truncation as the primary cause of sample-agreement degradation on OlympiadBench and Omni-MATH, and quantify the 28.7\% invisible-step failure mode where surface localisers drop to 13.5--18.4\% exact match.
+    \item \textbf{Pre-registered internal hidden-state probing:} A PCA-64 logistic probe over layer-19 mean-pooled activations of \texttt{Qwen2.5-Math-1.5B-Instruct}~\cite{yang2024qwen25math} raises pooled localisation to 52.0\% exact match (+8.8 percentage points), boosts invisible-step exact match to 34.1\% (+15.7 points across all 10 seeds), and lifts ProcessBench mean F1 to 57.5, while passing shuffled-label, random-weight, lexical TF-IDF, nested-selection, and leave-one-generator-family-out (LOGO) validation controls.
+    \item \textbf{External cross-benchmark, ProcessBench-free OOD training, 7B backbone scaling, and overfitting audits:} We evaluate the frozen ProcessBench system zero-shot on MR-GSM8K~\cite{zeng2023mrgsm8k} (500 problems: 0.965 AUROC at 1.5B and 0.982 at 7B; 64.5 and 79.0 F1) and Hard2Verify~\cite{pandit2025hard2verify} (200 frontier proofs: lifting AUROC from 0.515 at 1.5B to 0.637--0.648 at 7B), retrain the architecture from scratch without ProcessBench supervision on deduplicated PRM800K~\cite{lightman2024lets} and Math-Shepherd~\cite{wang2024mathshepherd} splits (0.898 and 0.993 AUROC at 1.5B; 0.944 and 0.986 at 7B; 66.9 F1 transferring PRM800K zero-shot to Math-Shepherd), validate contamination-free LoRA PRM fine-tuning on 11,955 PRM800K trajectories (0.906 val step AUROC; 0.923 ProcessBench AUROC and 60.3 mean F1), scale PRM and layer-19 probing to 7B~\cite{zhang2025lessons} (0.952 ProcessBench AUROC, 68.0\% / 82.5\% exact/within-one, 72.5 mean F1), and establish through six automated diagnostics that inner out-of-fold stacking suppresses high-dimensional probe memorization by 3.4--4.8$\times$.
+\end{itemize}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:related} reviews related work, Section~\ref{sec:setup} formalizes the task and datasets, Section~\ref{sec:method} details each pipeline stage and the probing framework, Section~\ref{sec:exp} describes experimental protocols and overfitting controls, Section~\ref{sec:results} presents quantitative in-distribution, cross-benchmark, out-of-distribution, and overfitting analyses, Section~\ref{sec:discussion} discusses limitations, and Section~\ref{sec:conclusion} concludes.
+
+%% ---------------------------------------------------------------------
+\section{Related Work}\label{sec:related}
+%% ---------------------------------------------------------------------
+
+\subsection{Process Supervision and Process Reward Models}
+Fine-grained step supervision was popularized by PRM800K~\cite{lightman2024lets}, demonstrating that process reward models (PRMs) trained on human step ratings outperform outcome-only verifiers when selecting valid reasoning traces. To eliminate costly manual step labeling, Math-Shepherd~\cite{wang2024mathshepherd} introduced automated Monte-Carlo rollout supervision, assigning positive or negative step labels based on whether stochastic completions reach the ground-truth answer. ProcessBench~\cite{zheng2024processbench} subsequently introduced 3,400 expert-annotated problems across four difficulty tiers to evaluate earliest-error identification, while MR-GSM8K~\cite{zeng2023mrgsm8k} and Hard2Verify~\cite{pandit2025hard2verify} test meta-reasoning on elementary perturbations and open-ended frontier olympiad proofs, respectively. Open-weight models such as Skywork-o1-Open-PRM~\cite{he2024skywork} provide strong step-level reward signals, though their training corpora remain undisclosed. Unlike standalone zero-shot PRMs that rely solely on reward thresholds, our approach combines PRM scores with symbolic checking, sampling consistency, token log-probabilities, and internal activation probes, and validates both ProcessBench-free training on PRM800K and Math-Shepherd and contamination-controlled LoRA~\cite{hu2022lora} PRM fine-tuning.
+
+\subsection{Sampling Consistency and Uncertainty Estimation}
+Self-consistency~\cite{wang2023selfconsistency} leverages agreement among multiple stochastic chain-of-thought samples to improve answer accuracy. Kuhn et al.~\cite{kuhn2023semantic} and Farquhar et al.~\cite{farquhar2024detecting} formalized semantic entropy over equivalence classes of sampled answers to detect hallucinations without external references, while SelfCheckGPT~\cite{manakul2023selfcheckgpt} extended sample-consistency checking to sentence-level NLI and prompting. We adapt these ideas specifically to mathematical reasoning by clustering final answers via exact SymPy equivalence, aligning intermediate numbers as exact fractions, and comparing against both semantic entropy and SelfCheck-NLI-style baselines.
+
+\subsection{Symbolic Verification and Internal Probing}
+Symbolic math engines such as SymPy~\cite{meurer2017sympy} enable exact verification of arithmetic and algebraic identities, offering near-perfect precision when expressions are self-contained. Orthogonal to surface text and external verifiers, representation-probing studies~\cite{azaria2023internal,burns2023discovering} showed that linear classifiers over intermediate LLM hidden layers recover latent truthfulness signals even when generated outputs are false. Our work transfers internal probing to step-level mathematical error localisation, establishing via rigorous leakage-free stacking, generator-family holdout, and multi-dataset overfitting audits that mid-depth activations encode error cues invisible to symbolic and numeric surface checks.
+
+%% ---------------------------------------------------------------------
+\section{Problem Formulation and Benchmark Setup}\label{sec:setup}
+%% ---------------------------------------------------------------------
+
+\subsection{Task Definition}
+Let each instance $(x, S, y, c)$ consist of a mathematical problem $x$, an original candidate solution decomposed into $m$ ordered steps $S = (s_0, s_1, \dots, s_{m-1})$, an earliest-error index $y \in \{-1, 0, \dots, m-1\}$ where $y = -1$ denotes an entirely valid solution, and a binary indicator $c \in \{\text{True}, \text{False}\}$ recording whether the solution's final answer matches ground truth.
+
+We evaluate three complementary tasks:
+\begin{enumerate}
+    \item \textbf{Solution-level process-error detection:} Predict $P(y \neq -1 \mid x, S)$, evaluated via AUROC across all solutions and on the \emph{hard subset} ($c = \text{True}$), where final-answer checking fails by construction. We also report wrong-final-answer prediction ($c = \text{False}$) for completeness.
+    \item \textbf{Step-level first-wrong-step localisation:} Given an erroneous solution ($y \ge 0$), predict the index $\hat{k} \in \{0, \dots, m-1\}$ of the earliest wrong step, evaluated by exact match ($\hat{k} = y$) and within-one-step accuracy ($|\hat{k} - y| \le 1$).
+    \item \textbf{End-to-end ProcessBench protocol:} Following~\cite{zheng2024processbench}, flag a solution if its error score exceeds a threshold $\tau$. Accuracy on erroneous solutions ($\text{Acc}_{\text{err}}$) counts only flagged solutions with $\hat{k} = y$; accuracy on correct solutions ($\text{Acc}_{\text{corr}}$) is the unflagged rate. Performance is the harmonic mean $F_1 = 2\,\text{Acc}_{\text{err}}\,\text{Acc}_{\text{corr}} / (\text{Acc}_{\text{err}} + \text{Acc}_{\text{corr}})$.
+\end{enumerate}
+
+\subsection{Primary ProcessBench Sample and External Benchmarks}
+ProcessBench comprises 3,400 problems across GSM8K (400), MATH (1,000), OlympiadBench (1,000), and Omni-MATH (1,000)~\cite{cobbe2021training,hendrycks2021measuring,he2024olympiadbench,gao2024omnimath}. Because generating five stochastic reasoning traces per problem and extracting full-sequence activations scales linearly with sample count, we construct a fixed stratified sample of 1,300 problems (all 400 GSM8K plus 300 problems each from MATH, OlympiadBench, and Omni-MATH using random seed 0), totaling 9,022 steps, 777 erroneous solutions, 523 fully correct solutions, and 166 hard cases. Solutions in ProcessBench originate from 12 generator LLMs across five model families (\texttt{Llama-3.1}, \texttt{Meta-Llama-3}, \texttt{Qwen2}, \texttt{Qwen2.5}, and \texttt{Qwen2.5-Math}). Table~\ref{tab:dataset} summarizes ProcessBench split statistics.
+
+\begin{table}[!t]
+\caption{Stratified ProcessBench Sample Statistics (1,300 Problems)}
+\label{tab:dataset}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Split} & \textbf{n} & \textbf{Erroneous} & \textbf{Hard} & \textbf{Mean Steps} & \textbf{Trunc. (\%)} & \textbf{Invis. (\%)} \\
+\midrule
+GSM8K         & 400 & 207 (51.8\%) & 7   & 5.2 & 1.0  & 10.1 \\
+MATH          & 300 & 167 (55.7\%) & 30  & 6.4 & 8.1  & 28.7 \\
+OlympiadBench & 300 & 189 (63.0\%) & 52  & 8.8 & 21.7 & 34.4 \\
+Omni-MATH     & 300 & 214 (71.3\%) & 77  & 7.9 & 18.8 & 41.6 \\
+\midrule
+\textbf{Pooled} & \textbf{1,300} & \textbf{777 (59.8\%)} & \textbf{166} & \textbf{6.9} & \textbf{11.5} & \textbf{28.7} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+To evaluate out-of-distribution generalization and eliminate ProcessBench supervision, we construct four strictly deduplicated external datasets (excluding any problem matching our 1,300 ProcessBench problems or cross-dataset splits under exact NFKC-normalized text or word-set Jaccard similarity $\ge 0.8$):
+\begin{itemize}
+    \item \textbf{MR-GSM8K (500 zero-shot test):} From 2,999 MetaMath-7B solutions~\cite{zeng2023mrgsm8k} (after removing 467 exact and 37 near-duplicate ProcessBench overlaps), we draw a seed-0 class-balanced sample of 500 solutions (250 erroneous, 250 correct; original, reversed, and program-of-thought question types).
+    \item \textbf{Hard2Verify (200 zero-shot test):} All 200 olympiad-level open-ended proof solutions (158 erroneous, 42 correct; zero ProcessBench overlap) generated by \texttt{GPT-5}, \texttt{Gemini 2.5 Pro}, and \texttt{Claude Sonnet 4}~\cite{pandit2025hard2verify}.
+    \item \textbf{PRM800K Phase 2 (200 train / 100 test):} From OpenAI PRM800K Phase 2~\cite{lightman2024lets} (93,619 usable \texttt{phase2\_train} and 2,663 usable \texttt{phase2\_test} human-rated trajectories with \texttt{solution} or \texttt{found\_error} finish reasons), we keep at most one solution per unique problem, exclude all ProcessBench and train/test overlaps, normalize trailing \texttt{\# Answer} blocks to \texttt{\textbackslash boxed\{\}}, and sample balanced splits of 200 train (100 erroneous, 100 correct) and 100 held-out test (50 erroneous, 50 correct) problems.
+    \item \textbf{Math-Shepherd (200 train / 100 test):} From the 444,655 Monte-Carlo step-annotated solutions released in Math-Shepherd~\cite{wang2024mathshepherd}, we retain 410,975 character-aligned non-empty trajectories after excluding synthetic reverse-variable (``unknown variable'') prompts, then remove all ProcessBench, PRM800K, and MR-GSM8K overlaps, we draw task- and class-balanced disjoint splits of 200 train (100 GSM8K + 100 MATH; 50\% erroneous) and 100 held-out test (50 GSM8K + 50 MATH; 50\% erroneous) problems.
+\end{itemize}
+
+%% ---------------------------------------------------------------------
+\section{Proposed Methodology}\label{sec:method}
+%% ---------------------------------------------------------------------
+
+Fig.~\ref{fig:pipeline} illustrates our end-to-end architecture, which extracts symbolic, statistical, neural, and internal-activation signals without accessing ground-truth labels during feature construction.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig1_pipeline.png}
+\caption{Overview of the multi-signal detection and localisation pipeline. Stage~1 parses steps and equations; Stage~2 samples $N=5$ alternative traces from \texttt{Qwen2.5-Math-1.5B-Instruct}; Stages~3, 4, 7, external PRM, token log-probabilities, and the layer-19 mean hidden-state probe feed dual logistic heads evaluated under the ProcessBench protocol.}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Stage 1: Preprocessing, Equation Extraction, and Step Typing}
+Each step $s_k$ undergoes canonical text normalization (standardizing Unicode arithmetic operators, unwrapping formatting macros such as \texttt{\textbackslash boxed} and \texttt{\textbackslash text}, while preserving currency \texttt{\$} on GSM8K-style splits). Our equation extractor scans around \texttt{=} tokens, stripping unit nouns and parenthetical notes, balancing parentheses, trimming incomplete chain boundaries, and splitting juxtaposed equations. Each step is categorized into one of three types: \texttt{computational} (contains at least one extracted equation and $\ge 2$ numeric literals), \texttt{knowledge\_claim} (matches theorem, lemma, formula, or definition cues), or \texttt{reasoning} otherwise.
+
+\subsection{Stages 2 and 7: Sampling, Equivalence Clustering, and Consistency}
+For every problem $x$, we sample $N=5$ independent solutions from \texttt{Qwen2.5-Math-1.5B-Instruct} (temperature $0.7$, top-$p$ $0.95$, max new tokens $768$ for GSM8K and $1{,}024$ for competition and external splits). Each sample records its mean token log-probability, mean next-token entropy, token count $n_{\text{tok}}$, and extracted final answer (last \texttt{\textbackslash boxed\{...\}} or fallback trailing number).
+
+Answers are normalized by stripping currency signs, commas, trailing units, and formatting wrappers, and converting proper mixed numbers into fractions. To cluster mathematically equivalent answers (e.g., $0.5$, $1/2$, and $\frac{1}{2}$), we parse normalized expressions with SymPy and merge clusters via union-find whenever $\text{simplify}(a - b) = 0$ (or $\text{expand}(a - b) = 0$ for symbolic expressions). Answers containing multi-letter words or unparseable syntax fall back to exact string matching. Let $p_c$ be the fraction of answered samples in cluster $c$. Stage~7 computes 11 solution features: \texttt{majority\_share} ($\max_c p_c$), \texttt{agree\_with\_original} (allowing percent equivalence $X\% \leftrightarrow X/100$ or $X$), \texttt{n\_clusters}, \texttt{semantic\_entropy} ($-\sum_c p_c \ln p_c$), \texttt{no\_answer\_rate}, \texttt{mean\_logprob\_\{mean,min\}}, \texttt{mean\_entropy\_\{mean,max\}}, \texttt{n\_tokens\_mean}, and \texttt{truncated\_rate}. We additionally evaluate a \texttt{--truncated-no-answer} rule that treats samples hitting the token cap without a \texttt{\textbackslash boxed\{\}} answer as empty rather than taking their trailing number.
+
+\subsection{Stage 4: Symbolic Equation Verification (SymPy)}
+Each extracted equation from Stage~1 is converted from LaTeX into a Python/SymPy expression and assigned a ternary verdict:
+\begin{itemize}
+    \item \textbf{pass:} Both sides have no free variables and simplify to zero difference (allowing stated decimal rounding tolerance $|\Delta| \le 10^{-d}$, percent notation equivalence, and integer quotients), or contain variables and satisfy $\text{expand}(a - b) = 0$.
+    \item \textbf{fail:} Both sides are numeric constants and differ beyond tolerance, indicating an explicit calculation error.
+    \item \textbf{skip:} Contains unsolved free variables, inequalities, unbalanced brackets, or unsupported LaTeX. Importantly, \emph{skip is never treated as pass}.
+\end{itemize}
+A step fails if any equation in it fails. Stage~4 yields five solution features (\texttt{n\_fail}, \texttt{n\_checked}, \texttt{first\_fail\_step}, \texttt{sympy\_flag}, \texttt{n\_equations}) and two step indicators (\texttt{sympy\_fail}, \texttt{sympy\_pass}).
+
+\subsection{Stage 3: Exact-Fraction Cross-Sample Number Alignment}
+While Stage~7 compares final answers, Stage~3 checks whether intermediate quantities computed in step $s_k$ appear in the five sampled traces. Numbers in text, fractions, mixed numbers, and percentages are parsed as exact Python \texttt{Fraction} objects (with $25\%$ matching both $25$ and $1/4$). List numbering and step headers are ignored. For each step, \emph{key numbers} are taken from the numerical right-hand side of its extracted equations, or---when none exist---from non-trivial numbers ($\notin \{0,1,2,10,100\}$) absent from the problem statement. A number from the problem statement never counts as a key number.
+
+For step $k$, each key number's support is the fraction of the $N=5$ samples containing it, giving \texttt{support\_mean} and \texttt{support\_min} (or \texttt{None} if no key numbers exist). Six solution features summarize minimum support, mean support, count/fraction of signal-bearing steps, and the earliest step with \texttt{support\_min} $\le 0.2$ (\texttt{s3\_first\_low\_step}).
+
+\subsection{Stages 5--6: Claim Extraction and RAG/NLI Evidence (Pilot and Source B)}
+To test whether claim-level textual verification adds signal beyond symbolic and consistency features, Stage~5 decomposes each step into atomic claims via rule-based sentence, semicolon, and connective splitting while filtering planning phrases. Stage~6 evaluates five evidence sources using \texttt{DeBERTa-v3-base-mnli-fever-anli}~\cite{he2023debertav3} (max length 512) and \texttt{BAAI/bge-small-en-v1.5}~\cite{xiao2024cpack}:
+\begin{itemize}
+    \item \textbf{Source A (Problem NLI):} Premise is the problem text (or top-3 BM25 sentences + full problem if exceeding 512 tokens).
+    \item \textbf{Source A2 (Problem + Prior Steps NLI):} Premise appends preceding solution steps, dropping oldest steps first if exceeding 512 tokens.
+    \item \textbf{Source B (Sample-NLI, SelfCheck-NLI style):} For each of the 5 samples, premise is its top-3 BM25 sentences matching the claim; yields mean contradiction and max entailment per claim.
+    \item \textbf{Source C (Symbolic Spot-Check):} Evaluates free-variable equations after extracting simple substitution bindings.
+    \item \textbf{Source D (ProofWiki Retrieval):} Retrieves top-5 theorem statements from 5,000 ProofWiki entries via BM25 or \texttt{bge-small} for \texttt{knowledge\_claim} steps and scores NLI.
+\end{itemize}
+
+\subsection{Process Rewards, Token Log-Probabilities, and Step Embeddings}
+We augment the pipeline with three dense per-step signals:
+\begin{enumerate}
+    \item \textbf{Process Reward Model (PRM):} A single fp32 forward pass per solution with \texttt{Skywork-o1-Open-PRM-Qwen-2.5-1.5B}~\cite{he2024skywork} reads the sigmoid value-head output $r_k \in (0,1)$ at each Stage~1 step delimiter, producing \texttt{prm\_score} ($r_k$), \texttt{prm\_drop} ($r_{k-1} - r_k$ with $r_{-1}=1.0$), and solution mean \texttt{prm\_mean}. To audit PRM provenance without undisclosed training data, we also fine-tune a contamination-controlled PRM directly from \texttt{Qwen2.5-Math-1.5B-Instruct} using LoRA~\cite{hu2022lora} ($r=16, \alpha=32$) plus a step value head on 11,955 PRM800K trajectories.
+    \item \textbf{Step Token Log-Probabilities:} A single forward pass of \texttt{Qwen2.5-Math-1.5B-Instruct} over the original solution computes token log-probabilities excluding step separators: \texttt{lp\_mean}, \texttt{lp\_min}, \texttt{lp\_num\_mean} (mean over tokens containing digits or math operators), and \texttt{lp\_delta} ($\text{lp\_mean}_k - \text{lp\_mean}_{k-1}$).
+    \item \textbf{Embedding Step Support (EMB):} Symmetric cosine similarities between \texttt{bge-small-en-v1.5} step embeddings of the original solution and all split steps of the 5 samples yield \texttt{emb\_max}, \texttt{emb\_top3}, and \texttt{emb\_delta}.
+\end{enumerate}
+
+\subsection{Hazard Step Localiser and Hidden-State Probe}
+Erroneous solutions exhibit an asymmetry: steps after the first error ($k > y$) depend on a corrupted state and often appear plausible or self-consistent under downstream arithmetic. We therefore train step-level classifiers \emph{only on prefix steps} $k \in \{0, \dots, y\}$ of erroneous training solutions, assigning target $1$ at $k=y$ and $0$ for $k < y$. The resulting classifier estimates the discrete-time hazard $h_k = P(y = k \mid y \ge k, \mathbf{x}_k)$. At test time, over all steps $0, \dots, m-1$ of a held-out solution, we predict via the survival-consistent \textbf{first-error rule} in Eq.~\eqref{eq:first_error}:
+\begin{equation}
+\hat{k} = \arg\max_{k \in \{0,\dots,m-1\}} \; h_k \prod_{j=0}^{k-1} (1 - h_j)
+\label{eq:first_error}
+\end{equation}
+Our surface feature base \texttt{(b)} (10 features) combines \texttt{rel\_pos} ($k/m$), \texttt{n\_steps}, \texttt{s3\_support\_min}, \texttt{s3\_has\_signal}, \texttt{s3\_delta\_prev}, \texttt{sympy\_fail}, \texttt{sympy\_pass}, \texttt{type\_computational}, \texttt{type\_knowledge}, and \texttt{n\_claims}. Adding PRM features yields \texttt{(b)+PRM} (12 features), and adding the four LP features yields \texttt{(f') = (b)+PRM+LP} (16 features).
+
+To address steps invisible to both SymPy and Stage~3, we extract hidden states from \texttt{Qwen2.5-Math-1.5B-Instruct} (28 decoder layers, $d=1{,}536$) during the same forward pass, testing four fixed settings: layer 19 ($2/3$ depth) vs.\ layer 28 (final norm), and last-token vs.\ mean-pooling over the step's tokens. A fixed probe pipeline (\texttt{StandardScaler} $\rightarrow$ \texttt{PCA($\min(64, n_{\text{rows}})$)} $\rightarrow$ \texttt{LogisticRegression(C=0.1)}) maps activations to scalar log-odds $z_k$. As detailed in Algorithm~\ref{alg:probe}, we prevent stacking leakage and high-dimensional probe memorization by computing inner 5-fold out-of-fold probe log-odds on the outer training set before fitting the combined 17-feature \texttt{(f') + probe} localiser.
+
+\begin{algorithm}[!t]
+\caption{Leakage-Free Stacked Localisation with Hidden-State Probe}\label{alg:probe}
+\begin{algorithmic}[1]
+\REQUIRE Erroneous solutions $\mathcal{D}_{\text{err}}$, surface features $\mathbf{F}_i$, activations $\mathbf{H}_i$, labels $y_i$
+\ENSURE Out-of-fold first-wrong-step predictions $\{\hat{k}_i\}$
+\FOR{each outer fold $(I_{\text{tr}}, I_{\text{te}})$ stratified by split}
+    \STATE Fit probe $\psi_{\text{full}}$ on prefix rows $\{(\mathbf{H}_i[0..y_i], \mathbf{e}_{y_i})\}_{i \in I_{\text{tr}}}$
+    \FOR{each test solution $i \in I_{\text{te}}$}
+        \STATE $z_i \leftarrow \psi_{\text{full}}.\text{decision\_function}(\mathbf{H}_i)$
+    \ENDFOR
+    \FOR{each inner fold $(J_{\text{tr}}, J_{\text{val}})$ of $I_{\text{tr}}$}
+        \STATE Fit inner probe $\psi_{\text{in}}$ on prefix rows of $J_{\text{tr}}$
+        \FOR{each $i \in J_{\text{val}}$}
+            \STATE $z_i \leftarrow \psi_{\text{in}}.\text{decision\_function}(\mathbf{H}_i)$
+        \ENDFOR
+    \ENDFOR
+    \STATE Form combined step features $\tilde{\mathbf{F}}_i = [\mathbf{F}_i,\, z_i]$ for all $i \in I_{\text{tr}} \cup I_{\text{te}}$
+    \STATE Fit hazard LR ($C=1.0$) on prefix rows $\{(\tilde{\mathbf{F}}_i[0..y_i], \mathbf{e}_{y_i})\}_{i \in I_{\text{tr}}}$
+    \FOR{each $i \in I_{\text{te}}$}
+        \STATE Compute hazards $h_0, \dots, h_{m_i-1}$ on $\tilde{\mathbf{F}}_i$
+        \STATE Predict $\hat{k}_i \leftarrow \arg\max_k h_k \prod_{j<k}(1 - h_j)$
+    \ENDFOR
+\ENDFOR
+\RETURN $\{\hat{k}_i\}$
+\end{algorithmic}
+\end{algorithm}
+
+%% ---------------------------------------------------------------------
+\section{Experimental Setup and Validation Controls}\label{sec:exp}
+%% ---------------------------------------------------------------------
+
+\subsection{Models, GPU Infrastructure, and Reproducibility}
+All model revisions are pinned: \texttt{Qwen2.5-Math-1.5B-Instruct} (\texttt{aafeb0fc}), \texttt{Skywork-o1-Open-PRM-Qwen-2.5-1.5B} (\texttt{98d69606}), \texttt{DeBERTa-v3-base-mnli-fever-anli} (\texttt{6f5cf0a2}), and \texttt{BAAI/bge-small-en-v1.5} (\texttt{5c38ec7c}), with Python 3.11.18, PyTorch 2.8.0 (\texttt{cu126}), Transformers 4.57.6, SymPy 1.14.0, and scikit-learn 1.6.1. External PRM800K and Math-Shepherd feature extraction (fp16 Stage~2 sampling and fp32 PRM/Qwen forward passes) was executed on an NVIDIA RTX A4000 (16~GB VRAM) workstation. Our 131-test automated \texttt{pytest} suite verifies zero label leakage, deterministic split deduplication, and multi-regime overfitting bounds.
+
+\subsection{In-Distribution and Out-of-Distribution Protocols}
+\textbf{ProcessBench evaluation:} Solution-level detection uses standardized logistic regression ($C=1.0$, L2, \texttt{lbfgs}) and random forests (200 trees, depth 4) under stratified 5-fold CV repeated 10 times (seed 0; 80\%/20\% train/test per fold), with 2,000-resample bootstrap 95\% confidence intervals on repeat-averaged out-of-fold probabilities, plus LOSO transfer. Step-level localisation runs 5-fold stratified CV across 10 fold seeds ($0\dots 9$) over the 777 erroneous solutions. Under the ProcessBench protocol, flagging thresholds $\tau$ are chosen on GSM8K alone and applied across all four splits (and unchanged to MR-GSM8K and Hard2Verify).
+
+\textbf{ProcessBench-free OOD training:} On PRM800K and Math-Shepherd, all detectors, hazard localisers, PCA-64 probes, and inner-OOF stacked localisers are trained exclusively on each dataset's 200-problem training split (66.7\% train / 33.3\% held-out test), with protocol thresholds $\tau$ selected strictly on 5-fold out-of-fold predictions within the 200 training problems before single-pass evaluation on the 100 held-out test problems and zero-shot cross-dataset transfer to the opposite benchmark's test split.
+
+\subsection{Pre-Registered Probe Controls and Overfitting Audits}
+Before inspecting probe outcomes, we fixed two ProcessBench criteria: (1) \emph{invisible-step efficacy}: \texttt{(f')+probe} must improve exact match on invisible true steps by $\ge +4.0$ percentage points pooled over \texttt{(f')} with paired 95\% CI $>0$ on $\ge 8/10$ seeds; and (2) \emph{non-shortcut reading}: \texttt{(f')+probe} must retain $\ge +4.0$ points pooled gain ($\ge 8/10$ seeds CI $>0$) under leave-one-generator-family-out (LOGO), while a lexical TF-IDF (1--2 grams, TruncatedSVD 64) control achieves less than half of the hidden-state gain. For cross-benchmark transfer of the frozen ProcessBench probe to MR-GSM8K and Hard2Verify, we pre-registered transfer as $\ge +3.0$ points exact match over \texttt{(f')} with paired CI $>0$ (reporting positive point estimates whose CI includes zero as ``consistent with transfer, inconclusive at sample size''). Finally, across all three trained regimes (ProcessBench, PRM800K, Math-Shepherd), we run six overfitting audits: exact/Jaccard overlap checks, label-permutation null collapse, train-vs-CV-vs-test gap tracking, naive in-sample vs.\ inner-OOF probe weight comparison, oracle-vs-frozen threshold hindsight gaps, and $1{,}000\times$ L2 regularization ($C \in [0.01, 10]$) and learning-curve ($25\% \to 100\%$) sweeps.
+
+%% ---------------------------------------------------------------------
+\section{Results and Analysis}\label{sec:results}
+%% ---------------------------------------------------------------------
+
+\subsection{Solution-Level Process-Error Detection and Baselines}
+Table~\ref{tab:detection} and Fig.~\ref{fig:auroc} present solution-level process-error detection AUROC for logistic regression across all four splits, pooled evaluation, and the hard subset (random forests show identical trends, e.g., 0.874 pooled for \texttt{ALL} and 0.909 for \texttt{ALL+PRM}). Combining Stage~4 and Stage~7 (\texttt{ALL}) achieves 0.897 pooled AUROC, significantly outperforming semantic entropy (0.646, $\Delta=+0.251$ $[+0.221, +0.282]$), SelfCheck-NLI-style scoring (0.733, $\Delta=+0.164$), Stage~3 alone (0.777), and answer agreement alone (0.836). Adding \texttt{prm\_mean} (\texttt{ALL+PRM}) improves pooled AUROC further to \textbf{0.916} ($+0.019$ $[+0.012, +0.028]$ over \texttt{ALL}), with strong gains on OlympiadBench ($+0.043$), Omni-MATH ($+0.034$), and the hard subset ($0.839 \rightarrow 0.876$, $+0.036$ $[+0.016, +0.057]$). Adding \texttt{lp\_mean} gives 0.919 ($+0.003$ $[+0.000, +0.006]$), and augmenting the full surface/PRM/LP detector with maximum per-step layer-19 probe log-odds (\texttt{probe\_max}) reaches \textbf{0.924} [0.908, 0.938] ($\Delta = +0.005$ $[+0.001, +0.008]$), whereas adding \texttt{Stage 3} features to \texttt{ALL} leaves pooled AUROC unchanged (0.895 vs.\ 0.897).
+
+For wrong-final-answer prediction ($n=611/1{,}300$), \texttt{ALL} reaches 0.871 [0.851, 0.888] pooled (0.952 GSM8K, 0.916 MATH, 0.730 OlympiadBench, 0.714 Omni-MATH). Under LOSO transfer, \texttt{ALL+PRM} maintains 0.911 [0.893, 0.927] pooled AUROC (0.961 GSM8K, 0.942 MATH, 0.835 OlympiadBench, 0.852 Omni-MATH), confirming cross-difficulty generalization.
+
+\begin{table*}[!t]
+\caption{Solution-Level Process-Error Detection AUROC [95\% Bootstrap CI] via Logistic Regression (5-Fold $\times$ 10 CV)}
+\label{tab:detection}
+\centering
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Feature Set} & \textbf{GSM8K (400)} & \textbf{MATH (300)} & \textbf{OlympiadBench (300)} & \textbf{Omni-MATH (300)} & \textbf{Pooled (1,300)} & \textbf{Hard Pooled (689)} \\
+\midrule
+Semantic entropy only & 0.581 [0.526, 0.641] & 0.605 [0.536, 0.668] & 0.586 [0.520, 0.652] & 0.598 [0.521, 0.670] & 0.646 [0.615, 0.676] & 0.655 [0.604, 0.705] \\
+Stage 4 (SymPy) only  & 0.550 [0.496, 0.606] & 0.538 [0.474, 0.604] & 0.479 [0.411, 0.550] & 0.648 [0.580, 0.713] & 0.586 [0.556, 0.616] & 0.623 [0.573, 0.670] \\
+SelfCheck-NLI-style   & 0.838 [0.799, 0.874] & 0.749 [0.691, 0.804] & 0.607 [0.537, 0.675] & 0.593 [0.516, 0.667] & 0.733 [0.704, 0.762] & 0.689 [0.644, 0.730] \\
+Stage 3 alignment only & 0.894 [0.859, 0.925] & 0.774 [0.720, 0.827] & 0.640 [0.574, 0.708] & 0.757 [0.697, 0.815] & 0.777 [0.751, 0.803] & 0.730 [0.686, 0.773] \\
+Agreement only        & 0.922 [0.889, 0.955] & 0.857 [0.805, 0.909] & 0.675 [0.600, 0.749] & 0.713 [0.635, 0.786] & 0.836 [0.810, 0.860] & 0.714 [0.664, 0.763] \\
+Skywork PRM mean only & 0.903 [0.873, 0.930] & 0.865 [0.819, 0.905] & 0.807 [0.757, 0.855] & 0.839 [0.788, 0.884] & 0.854 [0.833, 0.875] & 0.859 [0.827, 0.887] \\
+\midrule
+ALL (Stage 4 + 7)     & 0.940 [0.912, 0.965] & 0.915 [0.879, 0.949] & 0.773 [0.715, 0.827] & 0.835 [0.785, 0.884] & 0.897 [0.877, 0.914] & 0.839 [0.803, 0.873] \\
+ALL + Stage 3         & 0.948 [0.921, 0.970] & 0.912 [0.875, 0.947] & 0.777 [0.722, 0.829] & 0.851 [0.800, 0.897] & 0.895 [0.874, 0.912] & 0.840 [0.802, 0.874] \\
+\textbf{ALL + PRM mean} & \textbf{0.961 [0.942, 0.978]} & \textbf{0.924 [0.888, 0.955]} & \textbf{0.816 [0.765, 0.864]} & \textbf{0.869 [0.822, 0.913]} & \textbf{0.916 [0.899, 0.931]} & \textbf{0.876 [0.845, 0.903]} \\
+\midrule
+\multicolumn{7}{l}{\emph{Contamination-controlled PRM (Qwen2.5-Math-1.5B LoRA fine-tuned only on deduplicated PRM800K)}} \\
+PRM800K-LoRA-FT mean only & -- & -- & -- & -- & 0.868 [0.848, 0.887] & -- \\
+ALL + PRM800K-LoRA-FT mean & 0.970 & 0.927 & 0.851 & 0.869 & 0.923 [0.907, 0.937] & 0.894 [0.868, 0.920] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig2_detection_auroc.png}
+\caption{Solution-level process-error detection AUROC across splits and pooled (1,300 problems) with 95\% bootstrap confidence intervals.}
+\label{fig:auroc}
+\end{figure*}
+
+\subsection{Why OlympiadBench and Omni-MATH Degrade: Truncation Analysis}
+Sample agreement drops sharply from GSM8K (0.922) and MATH (0.857) to OlympiadBench (0.675) and Omni-MATH (0.713). Disaggregating problems by whether any of the five sampled solutions hit the 1,024-token cap explains this gap: on problems with \emph{no truncated samples}, agreement AUROC remains strong on OlympiadBench (0.829, $n=175$) and Omni-MATH (0.841, $n=176$), comparable to MATH (0.914, $n=252$) and pooled (0.901, $n=991$). Conversely, on problems with $\ge 1$ truncated sample, agreement AUROC collapses to chance on OlympiadBench (0.500, $n=125$) and 0.636 on Omni-MATH ($n=124$). Switching to the \texttt{--truncated-no-answer} rule raises \texttt{ALL} pooled AUROC slightly from 0.897 to 0.902 (and hard pooled from 0.839 to 0.849), confirming that sample truncation---rather than failure of the consistency principle---limits 1.5B samplers on olympiad problems.
+
+\subsection{Negative Results: RAG/NLI Evidence and Step Embeddings}
+In the 150-solution RAG pilot (TEST $n=74$, 1,265 claims), Table~\ref{tab:rag} shows that NLI against the problem (Source A: 0.537 AUROC) and problem + prior steps (Source A2: 0.514) perform at chance because DeBERTa-v3 ignores arithmetic state transitions. Source C (symbolic spot-check) fires on only 23 of roughly 13,600 equations across all 1,300 problems (1/38 on TEST) because equations with free variables are usually conditions to solve rather than identities. Source D (ProofWiki) yields only 18.0\% precision@1 and 22.0\% hit@5 across 50 audited rows, and only 12/74 TEST solutions contain a \texttt{knowledge\_claim} step.
+
+Only Source B (NLI against 5 samples) shows standalone signal on the pilot (0.747 AUROC). However, when evaluated across all 1,300 problems, \texttt{B only} reaches 0.738 [0.709, 0.765], and \texttt{ALL + B} scores 0.896 vs.\ 0.897 for \texttt{ALL} (paired $\Delta = -0.001$ $[-0.004, +0.002]$; hard subset $\Delta = -0.001$ $[-0.008, +0.006]$). Because Source B inspects the same five samples already summarized by Stage~7 features, it adds no new detection information. Similarly, adding \texttt{bge-small} step embeddings (\texttt{EMB}) yields $+0.002$ $[-0.002, +0.006]$ pooled detection AUROC and $+0.7$ pp $[-0.1, +1.3]$ step localisation over \texttt{(b)}.
+
+\begin{table}[!t]
+\caption{RAG Pilot Detection AUROC on TEST ($n=74$, 15 Hard Cases)}
+\label{tab:rag}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcc}
+\toprule
+\textbf{Source} & \textbf{Best Score} & \textbf{TEST All (74)} & \textbf{Hard vs.\ Corr (15/36)} \\
+\midrule
+A: Problem NLI & $1 - \min p_{\text{ent}}$ & 0.537 [0.407, 0.675] & 0.461 [0.272, 0.653] \\
+A2: + Prior Steps & $1 - \min p_{\text{ent}}$ & 0.514 [0.384, 0.649] & 0.381 [0.201, 0.569] \\
+B: Samples NLI & $1 - \min(\max p_{\text{ent}})$ & \textbf{0.747 [0.625, 0.854]} & \textbf{0.737 [0.578, 0.872]} \\
+C: Numeric Spot & $n_{\text{fail}}$ & 0.513 [0.500, 0.544] & constant \\
+D: ProofWiki+NLI & $1 - \min(\max p_{\text{ent}})$ & 0.551 [0.471, 0.635]$^\dagger$ & 0.513 [0.421, 0.627]$^\dagger$ \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize $^\dagger$Only 12/74 TEST solutions contain a \texttt{knowledge\_claim} step (rest score 0).}
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Step-Level Localisation and the Invisible-Step Bottleneck}
+On the full ProcessBench splits, Stage~4 SymPy achieves 100.0\% precision on GSM8K (8.2\% flagged, 7.2\% exact), 98.0\% on MATH (16.3\% flagged, 7.9\% exact), 92.1\% on OlympiadBench (10.6\% flagged, 2.9\% exact), and 94.4\% on Omni-MATH (11.1\% flagged, 4.9\% exact), while Stage~3 (\texttt{support\_min} $\le 0.2$) reaches 44.4\% exact match on GSM8K (vs.\ 20.8\% chance) but only 17.5--21.0\% on competition splits with 26.3--46.5\% false alarms on correct solutions.
+
+Error analysis of the learned surface localiser \texttt{(b)} (seed 0, 34.2\% pooled exact) reveals the root bottleneck: 28.7\% (223/777) of true first wrong steps are \emph{invisible} to both SymPy and Stage~3 (30.0\% lack a key number, 70.8\% lack a checkable SymPy equation), rising from 10.1\% on GSM8K to 41.6\% on Omni-MATH. Exact match on invisible steps is only 13.5\% (30/223) vs.\ 42.6\% (236/554) on visible steps, accounting for 37.8\% of all misses and 51.6\% of late misses.
+
+Table~\ref{tab:localisation} and Fig.~\ref{fig:localisation} trace the progression across feature families (10-seed means). Hazard learning \texttt{(b)} reaches 34.6\% exact (65.2\% within one), outperforming always-middle-step (23.6\%) and forced Stage~3 (30.8\%). Adding PRM features reaches 40.6\%, and adding token log-probabilities \texttt{(f')} reaches 43.2\% (69.5\% within one). Yet \texttt{(f')} still manages only 18.4\% on invisible steps vs.\ 53.2\% on visible steps.
+
+Integrating the hidden-state probe resolves this bottleneck. Across all four settings, layer-19 mean pooling (\texttt{mid\_mean}) performs best: \texttt{probe alone} attains 44.4\% pooled exact (39.0\% invisible), and \texttt{(f') + probe [L19, mean]} reaches \textbf{52.0\%} pooled exact (73.9\% within one step), improving by $+8.8$ points $[+7.1, +9.9]$ over \texttt{(f')} overall and by \textbf{+15.7 points} $[+13.0, +17.9]$ on invisible steps ($18.4\% \rightarrow 34.1\%$, paired CI $>0$ on 10/10 seeds), as well as $+6.0$ points on visible steps ($53.2\% \rightarrow 59.1\%$). Stratifying by length confirms consistent probe gains across every bin: exact match rises from 61.3\% to 68.1\% on short traces ($[2,5)$ steps, 13.2\% invisible) and from 33.3\% to 42.8\% on long traces ($[8,30]$ steps, $n=303$, 38.9\% invisible, vs.\ 11.2\% middle-step baseline).
+
+\begin{table*}[!t]
+\caption{First-Wrong-Step Localisation Exact Match / Within-One-Step Accuracy (\%) Across 777 Erroneous Solutions (Mean Over Seeds 0--9)}
+\label{tab:localisation}
+\centering
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Method} & \textbf{GSM8K (207)} & \textbf{MATH (167)} & \textbf{Olympiad (189)} & \textbf{Omni-MATH (214)} & \textbf{Pooled (777)} & \textbf{Invis. (223)} & \textbf{Vis. (554)} \\
+\midrule
+Chance (uniform step)   & 20.8 / ---   & 18.1 / ---   & 13.1 / ---   & 14.4 / ---   & 16.6 / ---   & --- & --- \\
+Always middle step      & 30.9 / 77.3  & 27.5 / 66.5  & 15.9 / 43.4  & 20.1 / 54.2  & 23.6 / 60.4  & --- & --- \\
+Stage 3 (forced)        & 49.3 / 79.2  & 28.1 / 60.5  & 20.6 / 41.3  & 23.8 / 49.1  & 30.8 / 57.7  & --- & --- \\
+PRM alone ($1\text{st} < t$) & 54.6 / 69.1 & 35.3 / 62.9 & 12.7 / 31.7 & 15.0 / 38.3 & 29.3 / 50.2 & 20.6 & 32.9 \\
+\midrule
+(b) Surface features    & 46.3 / 78.1  & 33.1 / 67.4  & 27.6 / 52.9  & 30.5 / 61.8  & 34.6 / 65.2  & 13.9 & 42.9 \\
+(b) + PRM               & 56.7 / 83.8  & 46.1 / 77.6  & 26.6 / 51.7  & 33.3 / 62.0  & 40.6 / 68.7  & 16.9 & 50.2 \\
+(f') = (b) + PRM + LP   & 61.4 / 83.0  & 42.8 / 72.0  & 32.4 / 58.3  & 35.3 / 64.4  & 43.2 / 69.5  & 18.4 & 53.2 \\
+\midrule
+Probe alone [L19, mean] & 52.7 / 81.6  & 44.2 / 72.6  & 37.7 / 63.7  & 42.6 / 69.5  & 44.4 / 72.0  & \textbf{39.0} & 46.6 \\
+(f') + Probe [L28, mean] & 64.9 / 81.5 & 51.7 / 75.1  & 38.8 / 58.5  & 42.1 / 69.4  & 49.4 / 71.2  & 29.7 & 57.4 \\
+\textbf{(f') + Probe [L19, mean]} & \textbf{66.5 / 83.5} & \textbf{53.8 / 76.9} & \textbf{41.3 / 63.1} & \textbf{45.9 / 71.9} & \textbf{52.0 / 73.9} & 34.1 & \textbf{59.1} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig3_localisation_progression.png}
+\caption{(a) First-wrong-step exact match (\%) across splits. (b) Exact match stratified by whether the true first wrong step is invisible (223) or visible (554) to Stage~3 and SymPy; the layer-19 mean probe closes a major fraction of the invisible-step deficit.}
+\label{fig:localisation}
+\end{figure*}
+
+\subsection{End-to-End ProcessBench Protocol and LOSO Transfer}
+Table~\ref{tab:protocol} reports end-to-end F1 scores under the ProcessBench protocol with thresholds selected exclusively on GSM8K. Standalone Skywork PRM reaches 36.0 mean F1. Replacing the detector and localiser with \texttt{ALL + (b)} raises mean F1 to 42.8, \texttt{ALL+PRM + (b)+PRM} reaches 48.9, \texttt{ALL+PRM + (f')} reaches 51.4, and \textbf{ALL+PRM + (f')+Probe [L19, mean]} achieves \textbf{57.5 mean F1} (58.8 pooled: 47.6\% erroneous exact-step accuracy and 76.9\% correct-solution specificity; 58.5 per-split threshold upper bound). Under LOSO step-level transfer, \texttt{(f')+Probe [L19, mean]} attains 50.2\% pooled exact match vs.\ 38.6\% for \texttt{(f')} ($+11.6$ pp $[+8.2, +14.8]$), improving on every held-out split (GSM8K $+5.8$, MATH $+14.4$, OlympiadBench $+11.6$, Omni-MATH $+15.0$).
+
+\begin{table*}[!t]
+\caption{End-to-End ProcessBench Protocol F1 ($\text{Acc}_{\text{err}}$ / $\text{Acc}_{\text{corr}}$) with GSM8K-Chosen Threshold (Fold Seed 0)}
+\label{tab:protocol}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Error Score} & \textbf{Step Rule} & \textbf{GSM8K} & \textbf{MATH} & \textbf{OlympiadBench} & \textbf{Omni-MATH} & \textbf{Pooled} & \textbf{Mean F1} \\
+\midrule
+PRM mean alone & PRM first $< t$ & 62.6 (51.7/79.3) & 43.8 (32.9/65.4) & 17.7 (12.2/32.4) & 20.1 (14.5/32.6) & 37.6 (27.8/58.1) & 36.0 \\
+ALL & (b) & 57.4 (42.0/90.7) & 42.5 (28.1/86.5) & 32.7 (23.8/52.3) & 38.7 (28.5/60.5) & 44.0 (30.9/76.5) & 42.8 \\
+ALL + PRM mean & (b) + PRM & 67.4 (54.6/88.1) & 57.6 (43.7/84.2) & 32.7 (23.3/55.0) & 37.9 (29.0/54.7) & 50.0 (37.6/74.6) & 48.9 \\
+ALL + PRM mean & (f') & 72.5 (60.4/90.7) & 54.7 (40.1/85.7) & 37.3 (27.5/57.7) & 41.2 (32.2/57.0) & 52.9 (40.3/76.9) & 51.4 \\
+\textbf{ALL + PRM mean} & \textbf{(f') + Probe [L19m]} & \textbf{72.8 (60.9/90.7)} & \textbf{64.3 (51.5/85.7)} & \textbf{45.1 (37.0/57.7)} & \textbf{47.8 (41.1/57.0)} & \textbf{58.8 (47.6/76.9)} & \textbf{57.5} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Probe Validation Controls}
+Fig.~\ref{fig:controls} summarizes the six validation controls verifying that the hidden-state probe is not exploiting artifacts:
+\begin{itemize}
+    \item \textbf{Sanity controls:} Shuffling training step labels on layer-28 mean activations drops exact match to 19.0\% (within the $\le 21.6\%$ chance margin); probing only (\texttt{rel\_pos}, \texttt{n\_steps}) yields 24.1\%, matching the 23.7\% position baseline.
+    \item \textbf{Random-weight network:} Extracting layer-19 mean activations from an untrained model of the same architecture gives 43.3\% pooled exact match (18.6\% invisible), indistinguishable from \texttt{(f')} ($+0.1$ pp, 0/10 seeds $>0$). Trained activations outperform random weights by $+8.7$ pp pooled ($+15.6$ pp invisible, 10/10 seeds).
+    \item \textbf{Lexical TF-IDF + SVD 64 control:} Replacing hidden states with n-gram lexical features adds only $+1.8$ pp over \texttt{(f')} (45.0\% pooled, 24.2\% invisible), which is 20.5\% of the $+8.8$ pp hidden-state gain---well below the 50\% pre-registered threshold.
+    \item \textbf{Leave-one-generator-family-out (LOGO):} Under strict family holdout, \texttt{(f')+probe [L19, mean]} improves over \texttt{(f')} by \textbf{+9.6 pp} pooled ($42.5\% \rightarrow 52.1\%$) and \textbf{+15.7 pp} on invisible steps ($10/10$ seeds CI $>0$), passing the pre-registered criterion. Gains are large on \texttt{Llama-3.1} ($+7.4$), \texttt{Meta-Llama-3} ($+12.9$), \texttt{Qwen2} ($+15.2$), and \texttt{Qwen2.5} ($+11.6$), whereas held-out \texttt{Qwen2.5-Math} (7B/72B) shows $+0.3$ pp. One-hot generator identity + position alone achieves only 23.9\% pooled vs.\ 44.4\% for the probe alone.
+    \item \textbf{Nested setting selection:} Inner 5-fold CV selects layer-19 mean in 49/50 outer folds, yielding 51.9\% pooled exact match (0.1 pp optimism vs.\ 52.0\% fixed). Nested selection over non-probe variants \texttt{(b)}--\texttt{(g')} yields 43.0\% vs.\ 43.2\% fixed \texttt{(f')}.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig4_controls_and_protocol.png}
+\caption{(a) Exact localisation across probe validation controls: random-weight activations match the \texttt{(f')} baseline and lexical n-grams capture only 20.5\% of the probe gain, whereas nested selection and LOGO family holdout preserve the full $+8.7$ to $+9.6$ pp gain. (b) End-to-end ProcessBench protocol F1 progression (GSM8K-chosen threshold).}
+\label{fig:controls}
+\end{figure*}
+
+\subsection{Zero-Shot Cross-Benchmark Transfer: MR-GSM8K and Hard2Verify}
+Table~\ref{tab:external} (top block) evaluates the frozen ProcessBench-trained models and GSM8K-chosen thresholds ($\tau = 0.4582$) applied completely unchanged to MR-GSM8K and Hard2Verify:
+\begin{itemize}
+    \item \textbf{MR-GSM8K (500 MetaMath-7B solutions):} \texttt{ALL+PRM} achieves \textbf{0.965} [0.951, 0.979] detection AUROC, outperforming \texttt{ALL} (0.949, $\Delta=+0.015$ $[+0.005, +0.027]$) and \texttt{PRM alone} (0.918). On the 250 erroneous solutions (26.4\% invisible), \texttt{(f')} and \texttt{(f')+probe} reach 53.2\% and \textbf{53.6\%} exact match ($+37.2$ pp $[+30.0, +44.0]$ over \texttt{always-middle}), while \texttt{(f')+probe} lifts within-one accuracy from 64.8\% to \textbf{72.8\%} and more than doubles exact match on the 66 invisible errors from 16.7\% to \textbf{34.8\%} (paired $\Delta = \mathbf{+18.2}$ pp $[+6.1, +30.3]$). Under the pre-registered reading, overall exact gain ($+0.4$ pp $[-6.0, +6.8]$) is consistent with transfer though inconclusive at $n_{\text{err}}=250$, while protocol F1 reaches \textbf{65.1} (\texttt{f'}) and \textbf{64.5} (\texttt{f'+probe}) vs.\ 53.9 for \texttt{PRM alone}.
+    \item \textbf{Hard2Verify (200 frontier olympiad proofs):} Evaluating open-ended 2023--2025 olympiad proofs written by \texttt{GPT-5}, \texttt{Gemini 2.5 Pro}, and \texttt{Claude Sonnet 4} exposes an informative capability ceiling for 1.5B verifiers: solution-level AUROC drops to chance across all methods (\texttt{ALL} 0.510, \texttt{ALL+PRM} 0.515, \texttt{PRM alone} 0.504), and \texttt{PRM alone} flags 100\% of proofs ($F_1 = 0.0$). Nevertheless, on the 158 erroneous proofs (50.0\% invisible), our step localisers still significantly outperform \texttt{always-middle} (14.6\%): \texttt{(b)} reaches 28.5\% ($+13.9$ pp $[+5.7, +22.2]$) and \texttt{(f')+probe} reaches 25.9\% ($+11.4$ pp $[+1.9, +20.9]$; 26.6\% vs.\ 21.5\% on invisible steps, $+5.1$ pp $[-2.5, +12.7]$).
+\end{itemize}
+
+\begin{table*}[!t]
+\caption{External Cross-Benchmark Transfer, ProcessBench-Free Out-of-Distribution Training, and Bidirectional Generalization [95\% CI]}
+\label{tab:external}
+\centering
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Regime (Train $\rightarrow$ Test)} & \textbf{Test $n$ (Err/Corr)} & \textbf{ALL+PRM AUROC} & \textbf{PRM Alone AUROC} & \textbf{(f') Exact / W1 (\%)} & \textbf{(f')+Probe Exact / W1 (\%)} & \textbf{Protocol F1 (Ours)} & \textbf{PRM Alone F1} \\
+\midrule
+\multicolumn{8}{l}{\emph{A. Frozen ProcessBench-1,300 model \& GSM8K threshold ($\tau=0.4582$) applied zero-shot:}} \\
+PB-1,300 $\rightarrow$ MR-GSM8K & 500 (250/250) & \textbf{0.965 [0.951, 0.979]} & 0.918 [0.894, 0.940] & 53.2 / 64.8 & \textbf{53.6 / 72.8}$^\ddagger$ & \textbf{64.5 [59.2, 69.5]} & 53.9 \\
+PB-1,300 $\rightarrow$ Hard2Verify & 200 (158/42) & 0.515 [0.419, 0.615] & 0.504 [0.404, 0.604] & 25.9 / \textbf{47.5} & \textbf{25.9} / 45.6 & \textbf{15.2 [5.0, 22.0]} & 0.0 \\
+\midrule
+\multicolumn{8}{l}{\emph{B. ProcessBench-free independent training \& OOF threshold calibration (zero ProcessBench labels or overlap):}} \\
+PRM800K-200 $\rightarrow$ PRM800K-Test & 100 (50/50) & \textbf{0.898 [0.821, 0.962]} & 0.877 [0.799, 0.946] & 30.0 / 36.0 & \textbf{32.0 / 38.0} & \textbf{45.7 [30.8, 57.8]} & 42.9 \\
+MathShep-200 $\rightarrow$ MathShep-Test & 100 (50/50) & \textbf{0.993 [0.978, 1.000]} & 0.907 [0.842, 0.962] & 46.0 / 74.0 & \textbf{48.0 / 76.0} & \textbf{60.3 [45.9, 72.5]} & 53.5 \\
+\midrule
+\multicolumn{8}{l}{\emph{C. Bidirectional zero-shot cross-dataset transfer between PRM800K and Math-Shepherd:}} \\
+PRM800K-200 $\rightarrow$ MathShep-Test & 100 (50/50) & \textbf{0.992 [0.978, 1.000]} & 0.907 [0.842, 0.962] & 50.0 / 70.0 & \textbf{54.0 / 74.0} & \textbf{66.9 [54.7, 77.0]} & 47.7 \\
+MathShep-200 $\rightarrow$ PRM800K-Test & 100 (50/50) & \textbf{0.907 [0.839, 0.963]} & 0.877 [0.799, 0.946] & 24.0 / \textbf{34.0} & \textbf{24.0} / 32.0 & 37.5 [21.8, 51.1] & \textbf{41.6} \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^\ddagger$On MR-GSM8K's 66 invisible errors, \texttt{(f')+probe} improves exact match from 16.7\% to \textbf{34.8\%} ($\Delta = +18.2$ pp $[+6.1, +30.3]$); \texttt{ALL+PRM+(f')} F1 is 65.1.}
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{ProcessBench-Free OOD Training (PRM800K \& Math-Shepherd) and Contamination-Controlled PRM Fine-Tuning}
+To remove ProcessBench labels from training and calibration altogether, Table~\ref{tab:external} (blocks B and C) and Fig.~\ref{fig:ood_overfit}(a) report independent training on PRM800K and Math-Shepherd:
+\begin{itemize}
+    \item \textbf{PRM800K Phase 2 ($200 \rightarrow 100$):} Trained strictly on \texttt{prm800k\_train} ($\tau = 0.2015$), \texttt{ALL+PRM} reaches 0.887 5-fold CV AUROC and \textbf{0.898} [0.821, 0.962] on held-out \texttt{prm800k\_test} (vs.\ 0.885 \texttt{ALL}, 0.877 \texttt{PRM alone}). Despite 60.0\% (30/50) of erroneous test solutions having invisible first errors, \texttt{(f')+probe} reaches 32.0\% exact match ($+2.0$ pp $[+0.0, +6.0]$ over \texttt{(f')}, $+10.0$ pp over \texttt{(b)}, $+20.0$ pp over \texttt{always-middle}) and \textbf{45.7} protocol F1 ($+2.1$ $[+0.0, +7.0]$ over \texttt{(f')}; $+2.8$ over \texttt{PRM alone} while raising correct-solution specificity from 58.0\% to 80.0\%).
+    \item \textbf{Math-Shepherd ($200 \rightarrow 100$):} Trained strictly on \texttt{math\_shepherd\_train} ($\tau = 0.3940$), \texttt{ALL+PRM} reaches 0.970 CV AUROC and \textbf{0.993} [0.978, 1.000] on held-out \texttt{math\_shepherd\_test} ($\Delta = +0.016$ $[+0.000, +0.043]$ over \texttt{ALL} 0.976; vs.\ 0.907 \texttt{PRM alone}). \texttt{(f')+probe} reaches \textbf{48.0\% / 76.0\%} exact/within-one ($+2.0$ pp $[+0.0, +6.0]$ over \texttt{(f')}, $+16.0$ pp over \texttt{(b)}) and \textbf{60.3} protocol F1 (96.0\% correct-solution specificity vs.\ 64.0\% for \texttt{PRM alone} at 53.5 F1).
+    \item \textbf{Asymmetric human-vs-rollout cross-dataset transfer:} Applying the human-annotated \texttt{prm800k\_train} model zero-shot to \texttt{math\_shepherd\_test} yields \textbf{0.992} AUROC, \textbf{54.0\% / 74.0\%} exact/within-one ($+4.0$ pp $[+0.0, +10.0]$ over \texttt{(f')}), and \textbf{66.9} protocol F1---outperforming in-domain training on Math-Shepherd's Monte-Carlo rollout labels (60.3 F1) by $+6.6$ points because human step ratings avoid noisy rollout false positives. In the reverse direction, \texttt{math\_shepherd\_train} still transfers strong solution detection to \texttt{prm800k\_test} (\textbf{0.907} AUROC vs.\ 0.898 in-domain), though noisier step rollouts yield lower exact localisation (24.0\%).
+    \item \textbf{Contamination-controlled PRM800K LoRA fine-tuning:} Fine-tuning \texttt{Qwen2.5-Math-1.5B-Instruct} via LoRA ($r=16, \alpha=32$, $\text{lr}=10^{-4}$, head $\text{lr}=10^{-3}$, batch size 16) for 1 epoch (747 steps, 51.6 min) on 11,955 deduplicated PRM800K trajectories increases validation step AUROC ($n_{\text{val}}=491$) monotonically across every checkpoint ($0.756 \rightarrow 0.843 \rightarrow 0.879 \rightarrow 0.896 \rightarrow 0.903 \rightarrow 0.905 \rightarrow \mathbf{0.906}$) and trajectory AUROC from $0.624$ to $\mathbf{0.819}$ (reaching 46.8\% peak / 43.9\% final exact first-wrong-step match at threshold 0.5) with zero late-epoch validation degradation. Substituting this contamination-controlled PRM for Skywork on all 1,300 ProcessBench problems (Table~\ref{tab:detection}) yields 0.868 [0.848, 0.887] standalone AUROC (vs.\ 0.854 for Skywork), 0.923 [0.907, 0.937] for \texttt{ALL+PRM-FT} ($\Delta=+0.027$ $[+0.018, +0.036]$ over \texttt{ALL}; 0.894 on the hard subset; 0.917 under LOSO), 47.9\% standalone exact localisation, 54.6\% / 75.0\% exact/within-one (40.7\% invisible) for \texttt{(f')+probe} over 10 seeds, and 60.3 mean / 61.7 pooled ProcessBench-protocol F1 at the GSM8K-calibrated threshold---matching or exceeding the Skywork-based pipeline without any PRM trained on undisclosed data.
+\end{itemize}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig5_ood_and_overfitting.png}
+\caption{(a) External zero-shot, ProcessBench-free out-of-distribution, and cross-dataset ProcessBench-protocol F1 comparing \texttt{ALL+PRM+(f')+Probe} against \texttt{PRM Alone}. (b) Multi-regime overfitting diagnostics: in-sample train, 5-fold out-of-fold CV, held-out test/OOD, and permuted-label null AUROC across ProcessBench (1,300), PRM800K (200/100), and Math-Shepherd (200/100).}
+\label{fig:ood_overfit}
+\end{figure*}
+
+\subsection{Multi-Regime Overfitting, Stacking, and Calibration Diagnostics}
+Because training probes over 1,536-dimensional activations on compact 200-problem datasets risks memorization, Table~\ref{tab:overfitting} and Fig.~\ref{fig:ood_overfit}(b) report six automated overfitting diagnostics across all three trained regimes:
+\begin{enumerate}
+    \item \textbf{Zero split overlap:} Exact and near-duplicate ($\text{Jaccard} \ge 0.8$) problem collisions equal \textbf{0} across all eight train/test and cross-benchmark split pairs.
+    \item \textbf{Label-permutation null collapse:} Shuffling labels before running the full 5-fold pipeline (including scaling, PCA-64, and hazard LR) collapses OOF AUROC to random chance (0.508 ProcessBench, 0.474 PRM800K, 0.410 Math-Shepherd) and step exact match to uniform $1/m$ chance (expected 10.2\% on PRM800K and 26.0\% on Math-Shepherd): the scaled hazard localiser \texttt{(f')} reaches 7.0\% and 24.0\%, and the full PCA-64 inner-OOF stacked \texttt{(f')+probe} localiser reaches 9.0\% and 22.0\%, respectively, ruling out subtle pipeline leakage.
+    \item \textbf{Calibrated detector generalization:} On ProcessBench ($n=1{,}300$), the train-to-CV AUROC gap is $+0.006$ ($0.922 \rightarrow 0.916$). At $n=200$, 5-fold OOF CV tracks held-out test AUROC conservatively without drop ($0.887 \rightarrow 0.898$ on PRM800K; $0.970 \rightarrow 0.993$ on Math-Shepherd).
+    \item \textbf{Inner-OOF stacking suppresses probe memorization:} At $n_{\text{err}}=100$, standalone \texttt{probe alone} exhibits expected high-dimensional drop from train to test ($37.0\% \rightarrow 16.0\%$ on PRM800K; $58.0\% \rightarrow 32.0\%$ on Math-Shepherd). Fitting the stacked localiser naively on in-sample probe logits assigns an over-confident logistic weight to the probe ($1.748$ on PRM800K, degrading test exact match to 24.0\%; $2.885$ on Math-Shepherd, 46.0\%). Algorithm~\ref{alg:probe}'s inner 5-fold OOF stacking automatically damps the probe weight by \textbf{3.4$\times$} ($0.515$) on PRM800K and \textbf{4.8$\times$} ($0.603$) on Math-Shepherd, lifting held-out test exact match by \textbf{+8.0 pp} ($24.0\% \rightarrow 32.0\%$) and \textbf{+2.0 pp} ($46.0\% \rightarrow 48.0\%$), respectively, with CV-to-test gaps of just $+3.0$ pp on both benchmarks.
+    \item \textbf{Minimal threshold-calibration overfitting:} Comparing test-oracle thresholds against our frozen train-calibrated thresholds yields hindsight F1 gaps of only $+0.7$ pts on non-GSM8K ProcessBench, $+0.3$ pts on MR-GSM8K-500, $+1.2$ pts on PRM800K, and $+3.7$ pts on Math-Shepherd.
+    \item \textbf{Regularization plateau and learning curves:} Across $C \in \{0.01, 0.1, 1.0, 10.0\}$, $C=1.0$ stays within $0.001$--$0.030$ AUROC of the grid optimum, and scaling training data from $25\% \rightarrow 100\%$ preserves high detection AUROC while raising held-out \texttt{(f')} step localisation from $48.4\% \rightarrow 53.2\%$ (ProcessBench $\rightarrow$ MR-GSM8K) and $22.0\% \rightarrow 30.0\%$ (PRM800K).
+\end{enumerate}
+
+\begin{table*}[!t]
+\caption{Overfitting, Permutation-Null, Inner-OOF Probe Stacking, and Threshold-Calibration Diagnostics Across All Three Regimes}
+\label{tab:overfitting}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Training Regime} & \textbf{Det.\ AUROC (Tr / CV / Test)} & \textbf{Null AUROC} & \textbf{Stacked Exact \% (Tr$_{\text{OOF}}$ / CV / Test)} & \textbf{Naive Stack Test \%} & \textbf{Probe Wt.\ (Naive $\rightarrow$ OOF)} & \textbf{Thr.\ Oracle $\Delta F_1$} \\
+\midrule
+ProcessBench ($n=1{,}300$)$^\dagger$ & 0.922 / 0.916 / 0.911 & 0.508 & --- / 52.0 / 50.2 & --- & Inner-OOF (42.4 vs.\ 44.4\%) & +0.7 (+0.3 OOD) \\
+PRM800K ($200 \rightarrow 100$)      & 0.949 / 0.887 / 0.898 & 0.474 & 39.0 / 35.0 / \textbf{32.0} & 24.0 & 1.748 $\rightarrow$ \textbf{0.515} (3.4$\times$ damp) & +1.2 \\
+Math-Shepherd ($200 \rightarrow 100$)& 0.990 / 0.970 / 0.993 & 0.410 & 64.0 / 51.0 / \textbf{48.0} & 46.0 & 2.885 $\rightarrow$ \textbf{0.603} (4.8$\times$ damp) & +3.7 \\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize $^\dagger$For ProcessBench, ``Test'' denotes held-out LOSO domain transfer (0.965 AUROC and 53.6\% exact zero-shot on MR-GSM8K-500). Zero overlap collisions across all 8 split pairs.}
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Scaling Verifier and Activation-Probe Backbones from 1.5B to 7B}
+To test how verifier model scale affects both competition benchmarks and the 1.5B capability boundary on Hard2Verify, we replace the 1.5B reward, log-probability, and activation components with 7B mathematical backbones across all 2,600 solutions in our five-benchmark suite while keeping the Stage~2--5 symbolic/consistency features and outer CV/OOD protocols fixed: \texttt{Qwen2.5-Math-PRM-7B}~\cite{zhang2025lessons} for step rewards and \texttt{Qwen2.5-Math-7B-Instruct}~\cite{yang2024qwen25math} (28 layers, $d=3{,}584$) for step token log-probabilities and Layer-19 ($2/3$-depth) mean-pooled PCA-64 activation probing. Table~\ref{tab:scale7b} summarizes the 1.5B-to-7B comparison:
+\begin{itemize}
+    \item \textbf{Substantial gains on ProcessBench (1,300 problems):} Scaling to 7B raises standalone PRM detection AUROC from 0.854 (Skywork-1.5B) and 0.868 (PRM800K-LoRA-FT-1.5B) to \textbf{0.940} [0.926, 0.953], and lifts \texttt{ALL+PRM-7B} to \textbf{0.952} [0.939, 0.963] ($\Delta=+0.055$ $[+0.042, +0.070]$ over \texttt{ALL}; \textbf{0.923} [0.900, 0.945] on the $n=689$ correct-answer hard subset; \textbf{0.950} [0.937, 0.962] under LOSO; per-split: 0.974 GSM8K, 0.956 MATH, 0.891 OlympiadBench, 0.921 Omni-MATH). Over 10 CV seeds ($n_{\text{err}}=777$), standalone \texttt{Probe-7B alone} rises from 40.7\% to \textbf{48.1\%} exact match (74.2\% within one; 43.2\% invisible), while \texttt{(f'-7B)+Probe-7B} reaches \textbf{68.0\% / 82.5\%} exact/within-one (\textbf{57.8\%} on invisible steps, $+23.7$ pp above 1.5B) and lifts ProcessBench-protocol F1 at the GSM8K-calibrated threshold ($\tau=0.4754$) to \textbf{72.5} mean / \textbf{73.7} pooled (84.7 GSM8K, 78.5 MATH, 64.1 OlympiadBench, 62.8 Omni-MATH---$+15.0$ mean F1 points over 1.5B Skywork and $+6.4$ mean / $+6.1$ pooled F1 points over standalone \texttt{PRM-7B alone} at 66.1 / 67.6).
+    \item \textbf{Breaking above random chance on Hard2Verify frontier proofs:} Whereas every 1.5B detector remained indistinguishable from random guessing on Hard2Verify ($0.515$ [0.415, 0.614] for \texttt{ALL+PRM-1.5B}, $0.501$ for \texttt{PRM-1.5B alone}), 7B verification breaks above chance with 95\% confidence intervals strictly exceeding 0.50: \textbf{0.648} [0.548, 0.750] for \texttt{PRM-7B alone} and \textbf{0.637} [0.541, 0.733] for \texttt{ALL+PRM-7B}. At the step level ($n_{\text{err}}=158$), \texttt{PRM-7B} reaches \textbf{27.9\%} [21.5, 34.8] exact match and doubles invisible-step exact match from 15.2\% to \textbf{30.4\%}, while \texttt{Probe-7B alone} raises within-one localisation from 39.9\% (1.5B stacked) to \textbf{48.7\%} (26.0\% exact, 26.6\% invisible). Nevertheless, frozen GSM8K thresholds still over-flag valid long proofs (11.9\% correct-proof specificity, 15.9--16.3 F1), indicating that frontier proof verification requires proof-domain threshold calibration alongside model scale.
+    \item \textbf{Stronger zero-shot MR-GSM8K and ProcessBench-free OOD generalization:} Applied zero-shot to MR-GSM8K ($n=500$), the frozen 7B ProcessBench pipeline reaches \textbf{0.982} [0.970, 0.992] AUROC, \textbf{71.6\% / 86.0\%} exact/within-one (60.6\% invisible; $+1.2$ pp exact and $+2.4$ pp within-one over \texttt{(f'-7B)}), and \textbf{79.0} [75.0, 82.7] F1 ($+14.5$ F1 points over 1.5B). Retrained from scratch on PRM800K ($200 \rightarrow 100$), 7B features lift held-out AUROC from 0.898 to \textbf{0.944} [0.897, 0.978], exact/within-one from 32.0\% / 56.0\% to \textbf{54.0\% / 62.0\%}, and protocol F1 from 45.7 to \textbf{65.4} ($+2.2$ points over \texttt{PRM-7B alone} at 63.1), while achieving \textbf{0.986} [0.962, 1.000] AUROC on Math-Shepherd ($+0.052$ over \texttt{PRM-7B alone} 0.933) and \textbf{0.963} AUROC / \textbf{60.4} F1 transferring human PRM800K supervision zero-shot to Math-Shepherd ($+5.6$ F1 over \texttt{PRM-7B alone}).
+\end{itemize}
+
+\begin{table*}[!t]
+\caption{Verifier and Activation-Probe Backbone Scaling Across All Five Benchmarks (2,600 Solutions): 1.5B vs.\ 7B}
+\label{tab:scale7b}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Benchmark / Regime} & \textbf{Verifier \& Probe Backbone} & \textbf{PRM Alone AUROC} & \textbf{ALL+PRM AUROC} & \textbf{Exact / Within-1 (\%)} & \textbf{Invisible Exact (\%)} & \textbf{Protocol $F_1$ (PRM / Ours)} \\
+\midrule
+ProcessBench ($n=1{,}300$, CV) & Skywork-PRM-1.5B + Qwen-1.5B L19 & 0.854 [0.833, 0.875] & 0.916 [0.899, 0.931] & 52.0 / 73.9 & 34.1 & 36.0 / 57.5 (mean) \\
+ProcessBench ($n=1{,}300$, CV) & PRM800K-LoRA-FT-1.5B + Qwen-1.5B L19 & 0.868 [0.848, 0.887] & 0.923 [0.907, 0.937] & 54.6 / 75.0 & 40.7 & 48.5 / 60.3 (mean) \\
+ProcessBench ($n=1{,}300$, CV) & \textbf{Qwen2.5-PRM-7B + Qwen-7B L19} & \textbf{0.940 [0.926, 0.953]} & \textbf{0.952 [0.939, 0.963]} & \textbf{68.0 / 82.5} & \textbf{57.8} & \textbf{66.1 / 72.5} (mean) \\
+\midrule
+MR-GSM8K ($n=500$, zero-shot) & Skywork-PRM-1.5B + Qwen-1.5B L19 & 0.952 [0.933, 0.968] & 0.965 [0.949, 0.979] & 49.2 / 72.8 & 34.8 & 49.5 / 64.5 \\
+MR-GSM8K ($n=500$, zero-shot) & \textbf{Qwen2.5-PRM-7B + Qwen-7B L19} & \textbf{0.970 [0.955, 0.982]} & \textbf{0.982 [0.970, 0.992]} & \textbf{71.6 / 86.0} & \textbf{60.6} & \textbf{78.3 / 79.0} \\
+\midrule
+Hard2Verify ($n=200$, zero-shot) & Skywork-PRM-1.5B + Qwen-1.5B L19 & 0.501 [0.402, 0.598] & 0.515 [0.415, 0.614] & 23.4 / 39.9 & 15.2 & 12.1 / 17.6 \\
+Hard2Verify ($n=200$, zero-shot) & \textbf{Qwen2.5-PRM-7B + Qwen-7B L19} & \textbf{0.648 [0.548, 0.750]} & \textbf{0.637 [0.541, 0.733]} & \textbf{24.7 / 46.8}$^\ddagger$ & \textbf{30.4}$^\ddagger$ & 11.4 / 15.9 \\
+\midrule
+PRM800K ($200 \rightarrow 100$ OOD) & Skywork-PRM-1.5B + Qwen-1.5B L19 & 0.877 [0.802, 0.941] & 0.898 [0.821, 0.962] & 32.0 / 56.0 & --- & 42.9 / 45.7 \\
+PRM800K ($200 \rightarrow 100$ OOD) & \textbf{Qwen2.5-PRM-7B + Qwen-7B L19} & \textbf{0.924 [0.867, 0.969]} & \textbf{0.944 [0.897, 0.978]} & \textbf{54.0 / 62.0} & --- & \textbf{63.1 / 65.4} \\
+\midrule
+Math-Shepherd ($200 \rightarrow 100$ OOD) & Skywork-PRM-1.5B + Qwen-1.5B L19 & 0.907 [0.840, 0.960] & \textbf{0.993 [0.978, 1.000]} & \textbf{48.0 / 76.0} & --- & 53.5 / \textbf{60.3} \\
+Math-Shepherd ($200 \rightarrow 100$ OOD) & Qwen2.5-PRM-7B + Qwen-7B L19 & \textbf{0.933 [0.881, 0.973]} & 0.986 [0.962, 1.000] & 42.0 / 66.0 & --- & \textbf{61.5} / 58.4 \\
+PRM800K $\rightarrow$ Math-Shepherd (0-shot) & Qwen2.5-PRM-7B + Qwen-7B L19 & 0.933 [0.881, 0.973] & 0.963 [0.929, 0.988] & 52.0 / 68.0 & --- & 54.8 / \textbf{60.4} \\
+\bottomrule
+\multicolumn{7}{l}{\footnotesize $^\ddagger$On Hard2Verify at 7B, standalone \texttt{PRM-7B} reaches 27.9\% exact (30.4\% invisible), \texttt{Probe-7B alone} reaches 26.0\% exact / \textbf{48.7\%} within-one (26.6\% invisible), and \texttt{(f'-7B)} reaches 16.3 $F_1$.}
+\end{tabular}%
+}
+\end{table*}
+
+%% ---------------------------------------------------------------------
+\section{Discussion, Limitations, and Future Work}\label{sec:discussion}
+%% ---------------------------------------------------------------------
+
+Several limitations bound our findings and motivate future work:
+\begin{enumerate}
+    \item \textbf{Sample budgets on ProcessBench and external OOD splits:} Our ProcessBench experiments use 1,300 of 3,400 problems, and our ProcessBench-free PRM800K and Math-Shepherd training runs use 200 train / 100 test problems each ($n_{\text{err}}=50$ on test, yielding $\pm 12$--$14$ pp confidence intervals). While overfitting diagnostics confirm well-calibrated CV-to-test behavior ($+3.0$ pp gap), scaling GPU extraction on PRM800K and Math-Shepherd to $\ge 1{,}300$ training problems will further reduce small-sample step-localiser variance (where stronger regularization $C=0.01$ currently improves Math-Shepherd \texttt{(f')} test exact match from 46.0\% to 54.0\%).
+    \item \textbf{Verifier capacity and domain-calibration shift on frontier proofs:} Scaling the PRM and probe backbone from 1.5B to 7B breaks above the 1.5B chance ceiling ($0.515$) on Hard2Verify's open-ended 2023--2025 olympiad proofs from \texttt{GPT-5}, \texttt{Gemini 2.5 Pro}, and \texttt{Claude Sonnet 4} (reaching $0.637$--$0.648$ AUROC, doubling invisible-step exact match to $30.4\%$, and lifting probe within-one accuracy to $48.7\%$). Yet Hard2Verify remains far below competition benchmarks ($0.944$--$0.986$ AUROC), 18.8--21.7\% of 1.5B Stage-2 samples hit the 1,024-token cap on OlympiadBench/Omni-MATH, and GSM8K-calibrated thresholds over-flag long valid proofs (11.9\% specificity at 7B). Scaling multi-sample generation and proof-calibrated verification to 32B--72B reasoners and formal proof assistants is a key next step.
+    \item \textbf{Label quality in automated vs.\ human process supervision:} Our bidirectional transfer experiment reveals a striking asymmetry: training on 200 human-annotated PRM800K problems achieves 66.9 F1 (1.5B) and 60.4 F1 (7B) on Math-Shepherd's test split, outperforming in-domain training on 200 Monte-Carlo-labeled Math-Shepherd problems (60.3 and 58.4 F1). Denoising rollout supervision with symbolic and hidden-state consistency filters is a promising direction.
+    \item \textbf{Remaining invisible-step and long-horizon gaps:} Layer-19 probing at 1.5B nearly doubles invisible-step exact match on ProcessBench ($18.4\% \rightarrow 34.1\%$) and MR-GSM8K ($16.7\% \rightarrow 34.8\%$), and scaling to 7B pushes invisible-step exact match to 57.8\% and 60.6\%, respectively, yet invisible steps still trail visible steps (72.2\% at 7B on ProcessBench) and accuracy on very long traces ($\ge 8$ steps) lags shorter derivations.
+\end{enumerate}
+
+%% ---------------------------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+%% ---------------------------------------------------------------------
+
+We presented an end-to-end empirical investigation of mathematical hallucination detection and first-wrong-step localisation across ProcessBench, MR-GSM8K, Hard2Verify, PRM800K, and Math-Shepherd at both 1.5B and 7B verifier scales. Combining SymPy equation verification, multi-sample equivalence clustering, and process rewards achieves 0.916 pooled AUROC on ProcessBench with Skywork-1.5B (0.924 with max probe log-odds; 0.923 and 60.3 mean F1 with our contamination-controlled PRM800K-LoRA-FT-1.5B) and \textbf{0.952} AUROC (\textbf{72.5} mean / \textbf{73.7} pooled F1) at 7B, transfers zero-shot to MR-GSM8K at 0.965 (1.5B) and \textbf{0.982} AUROC / \textbf{79.0} F1 (7B), lifts Hard2Verify frontier proof detection from chance (0.515 at 1.5B) to \textbf{0.637--0.648} AUROC at 7B, and reaches 0.898--0.993 (1.5B) and \textbf{0.944--0.986} (7B) AUROC when trained completely out-of-distribution on PRM800K and Math-Shepherd, whereas five retrieval-augmented NLI and embedding designs add no detection gain over sample consistency. At the step level, discrete-time hazard estimation with a layer-19 mean-pooled hidden-state probe lifts 1.5B ProcessBench exact match to 52.0\% (34.1\% invisible; 57.5 mean F1) and scales at 7B to \textbf{68.0\% / 82.5\%} exact/within-one (57.8\% invisible). Finally, comprehensive shortcut and overfitting audits demonstrate zero cross-split leakage, chance-level permutation nulls, and 3.4--4.8$\times$ probe-weight damping via inner out-of-fold stacking.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,35 @@
+split,section,method,vs,group,metric,delta,ci_low,ci_high,n
+prm800k_train_cv5,detection,ALL + PRM,ALL,all,auroc,0.025,0.0,0.05,200
+prm800k_train_cv5,localisation,(f') + probe,(f'),erroneous,exact,2.0,-3.0,7.0,100
+prm800k_train_cv5,localisation,(f') + probe,(f'),invisible,exact,5.0,0.0,12.5,40
+prm800k_train_cv5,localisation,(f') + probe,(f'),visible,exact,0.0,-6.7,6.7,60
+prm800k_train_cv5,localisation,(f') + probe,always-middle,erroneous,exact,25.0,14.0,36.0,100
+prm800k_train_cv5,localisation,(f') + probe,always-middle,invisible,exact,17.5,2.5,32.5,40
+prm800k_train_cv5,localisation,(f') + probe,always-middle,visible,exact,30.0,13.3,45.0,60
+prm800k_train_cv5,localisation,(f'),always-middle,erroneous,exact,23.0,13.0,34.0,100
+prm800k_train_cv5,localisation,(f'),always-middle,invisible,exact,12.5,-2.5,27.5,40
+prm800k_train_cv5,localisation,(f'),always-middle,visible,exact,30.0,15.0,45.0,60
+prm800k_train_cv5,localisation,(b),always-middle,erroneous,exact,17.0,6.0,28.0,100
+prm800k_train_cv5,localisation,(b),always-middle,invisible,exact,7.5,-5.0,20.0,40
+prm800k_train_cv5,localisation,(b),always-middle,visible,exact,23.3,8.3,38.4,60
+prm800k_train_cv5,localisation,(f'),(b),erroneous,exact,6.0,-4.0,16.0,100
+prm800k_train_cv5,localisation,(f'),(b),invisible,exact,5.0,-10.0,22.5,40
+prm800k_train_cv5,localisation,(f'),(b),visible,exact,6.7,-6.7,18.4,60
+prm800k_train_cv5,protocol,ALL + PRM + (f') + probe,ALL + PRM + (f'),all,f1,1.9,-2.6,7.1,200
+prm800k_test,detection,ALL + PRM,ALL,all,auroc,0.013,-0.008,0.039,100
+prm800k_test,localisation,(f') + probe,(f'),erroneous,exact,2.0,0.0,6.0,50
+prm800k_test,localisation,(f') + probe,(f'),invisible,exact,3.3,0.0,10.0,30
+prm800k_test,localisation,(f') + probe,(f'),visible,exact,0.0,0.0,0.0,20
+prm800k_test,localisation,(f') + probe,always-middle,erroneous,exact,20.0,6.0,36.0,50
+prm800k_test,localisation,(f') + probe,always-middle,invisible,exact,10.0,-6.7,30.0,30
+prm800k_test,localisation,(f') + probe,always-middle,visible,exact,35.0,15.0,55.0,20
+prm800k_test,localisation,(f'),always-middle,erroneous,exact,18.0,4.0,34.0,50
+prm800k_test,localisation,(f'),always-middle,invisible,exact,6.7,-10.0,23.3,30
+prm800k_test,localisation,(f'),always-middle,visible,exact,35.0,15.0,55.0,20
+prm800k_test,localisation,(b),always-middle,erroneous,exact,10.0,-4.0,24.0,50
+prm800k_test,localisation,(b),always-middle,invisible,exact,-10.0,-23.3,0.0,30
+prm800k_test,localisation,(b),always-middle,visible,exact,40.0,15.0,65.0,20
+prm800k_test,localisation,(f'),(b),erroneous,exact,8.0,-4.0,20.0,50
+prm800k_test,localisation,(f'),(b),invisible,exact,16.7,6.7,30.0,30
+prm800k_test,localisation,(f'),(b),visible,exact,-5.0,-30.0,15.0,20
+prm800k_test,protocol,ALL + PRM + (f') + probe,ALL + PRM + (f'),all,f1,2.1,0.0,7.0,100

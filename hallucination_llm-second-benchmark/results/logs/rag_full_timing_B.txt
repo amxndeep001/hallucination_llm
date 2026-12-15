@@ -1,0 +1,12 @@
+source B: 100 solutions, 1724 claims, 0 solutions already done
+  10/100 solutions, 117 claims, 585 pairs, 11 s (96 s per 1000 claims)
+  20/100 solutions, 207 claims, 1035 pairs, 19 s (94 s per 1000 claims)
+  30/100 solutions, 295 claims, 1475 pairs, 27 s (93 s per 1000 claims)
+  40/100 solutions, 488 claims, 2440 pairs, 66 s (135 s per 1000 claims)
+  50/100 solutions, 620 claims, 3100 pairs, 81 s (130 s per 1000 claims)
+  60/100 solutions, 823 claims, 4115 pairs, 109 s (133 s per 1000 claims)
+  70/100 solutions, 1084 claims, 5420 pairs, 151 s (139 s per 1000 claims)
+  80/100 solutions, 1323 claims, 6615 pairs, 193 s (146 s per 1000 claims)
+  90/100 solutions, 1555 claims, 7775 pairs, 247 s (159 s per 1000 claims)
+  100/100 solutions, 1724 claims, 8620 pairs, 271 s (157 s per 1000 claims)
+exit=0

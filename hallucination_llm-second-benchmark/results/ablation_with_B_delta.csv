@@ -1,0 +1,19 @@
+group,subset,model,delta_auroc,delta_ci_low,delta_ci_high,n,n_pos
+gsm8k,all,LR,-0.001,-0.005,0.002,400,207
+gsm8k,all,RF,0.003,-0.01,0.017,400,207
+math,all,LR,-0.006,-0.013,0.0,300,167
+math,all,RF,0.0,-0.012,0.012,300,167
+math,hard,LR,-0.012,-0.063,0.032,163,30
+math,hard,RF,-0.005,-0.027,0.016,163,30
+olympiadbench,all,LR,-0.003,-0.011,0.005,300,189
+olympiadbench,all,RF,0.003,-0.018,0.023,300,189
+olympiadbench,hard,LR,-0.013,-0.023,-0.005,163,52
+olympiadbench,hard,RF,-0.011,-0.03,0.01,163,52
+omnimath,all,LR,-0.001,-0.01,0.008,300,214
+omnimath,all,RF,-0.005,-0.023,0.012,300,214
+omnimath,hard,LR,0.003,-0.025,0.027,163,77
+omnimath,hard,RF,0.002,-0.022,0.025,163,77
+pooled (gsm8k + math + olympiadbench + omnimath),all,LR,-0.001,-0.004,0.002,1300,777
+pooled (gsm8k + math + olympiadbench + omnimath),all,RF,0.01,0.002,0.018,1300,777
+pooled (gsm8k + math + olympiadbench + omnimath),hard,LR,-0.001,-0.008,0.006,689,166
+pooled (gsm8k + math + olympiadbench + omnimath),hard,RF,0.002,-0.006,0.01,689,166

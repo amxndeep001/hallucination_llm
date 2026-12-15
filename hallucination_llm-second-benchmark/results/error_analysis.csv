@@ -1,0 +1,68 @@
+section,group,metric,count,n,pct
+1 visibility of true first wrong step,gsm8k,a_no_key_number,25,207,12.1
+1 visibility of true first wrong step,gsm8k,b_no_sympy_check,93,207,44.9
+1 visibility of true first wrong step,gsm8k,c_invisible,21,207,10.1
+1 visibility of true first wrong step,gsm8k,d_visible,186,207,89.9
+1 visibility of true first wrong step,math,a_no_key_number,49,167,29.3
+1 visibility of true first wrong step,math,b_no_sympy_check,132,167,79.0
+1 visibility of true first wrong step,math,c_invisible,48,167,28.7
+1 visibility of true first wrong step,math,d_visible,119,167,71.3
+1 visibility of true first wrong step,olympiadbench,a_no_key_number,66,189,34.9
+1 visibility of true first wrong step,olympiadbench,b_no_sympy_check,154,189,81.5
+1 visibility of true first wrong step,olympiadbench,c_invisible,65,189,34.4
+1 visibility of true first wrong step,olympiadbench,d_visible,124,189,65.6
+1 visibility of true first wrong step,omnimath,a_no_key_number,93,214,43.5
+1 visibility of true first wrong step,omnimath,b_no_sympy_check,171,214,79.9
+1 visibility of true first wrong step,omnimath,c_invisible,89,214,41.6
+1 visibility of true first wrong step,omnimath,d_visible,125,214,58.4
+1 visibility of true first wrong step,pooled,a_no_key_number,233,777,30.0
+1 visibility of true first wrong step,pooled,b_no_sympy_check,550,777,70.8
+1 visibility of true first wrong step,pooled,c_invisible,223,777,28.7
+1 visibility of true first wrong step,pooled,d_visible,554,777,71.3
+2 exact match by visibility,gsm8k,exact_invisible,0,21,0.0
+2 exact match by visibility,gsm8k,exact_visible,95,186,51.1
+2 exact match by visibility,gsm8k,misses_with_invisible_true_step,21,112,18.8
+2 exact match by visibility,math,exact_invisible,7,48,14.6
+2 exact match by visibility,math,exact_visible,44,119,37.0
+2 exact match by visibility,math,misses_with_invisible_true_step,41,116,35.3
+2 exact match by visibility,olympiadbench,exact_invisible,10,65,15.4
+2 exact match by visibility,olympiadbench,exact_visible,43,124,34.7
+2 exact match by visibility,olympiadbench,misses_with_invisible_true_step,55,136,40.4
+2 exact match by visibility,omnimath,exact_invisible,13,89,14.6
+2 exact match by visibility,omnimath,exact_visible,54,125,43.2
+2 exact match by visibility,omnimath,misses_with_invisible_true_step,76,147,51.7
+2 exact match by visibility,pooled,exact_invisible,30,223,13.5
+2 exact match by visibility,pooled,exact_visible,236,554,42.6
+2 exact match by visibility,pooled,misses_with_invisible_true_step,193,511,37.8
+3 label-derived key numbers in predicted step,gsm8k,count,0,207,0.0
+3 label-derived key numbers in predicted step,gsm8k,exact_of_those,0,0,
+3 label-derived key numbers in predicted step,math,count,0,167,0.0
+3 label-derived key numbers in predicted step,math,exact_of_those,0,0,
+3 label-derived key numbers in predicted step,olympiadbench,count,1,189,0.5
+3 label-derived key numbers in predicted step,olympiadbench,exact_of_those,0,1,0.0
+3 label-derived key numbers in predicted step,omnimath,count,0,214,0.0
+3 label-derived key numbers in predicted step,omnimath,exact_of_those,0,0,
+3 label-derived key numbers in predicted step,pooled,count,1,777,0.1
+3 label-derived key numbers in predicted step,pooled,exact_of_those,0,1,0.0
+4 false alarms before the true step,pooled,correct (SymPy),4,36,11.1
+4 false alarms before the true step,pooled,incorrect (SymPy),0,36,0.0
+4 false alarms before the true step,pooled,not checked,32,36,88.9
+4 false alarms before the true step,pooled,clear_miss_before,147,777,18.9
+4 false alarms before the true step,pooled,clear_miss_after,124,777,16.0
+4 false alarms before the true step,pooled,before_with_zero_support_number,36,777,4.6
+4b predicted step in clear misses,before the true step,lowest_support_none,37,147,25.2
+4b predicted step in clear misses,before the true step,lowest_support_0,36,147,24.5
+4b predicted step in clear misses,before the true step,lowest_support_1-2,28,147,19.0
+4b predicted step in clear misses,before the true step,lowest_support_3-5,46,147,31.3
+4b predicted step in clear misses,before the true step,sympy_fail,2,147,1.4
+4b predicted step in clear misses,after the true step,lowest_support_none,22,124,17.7
+4b predicted step in clear misses,after the true step,lowest_support_0,52,124,41.9
+4b predicted step in clear misses,after the true step,lowest_support_1-2,28,124,22.6
+4b predicted step in clear misses,after the true step,lowest_support_3-5,22,124,17.7
+4b predicted step in clear misses,after the true step,sympy_fail,5,124,4.0
+4b predicted step in clear misses,after the true step,true_step_invisible,64,124,51.6
+3 label-derived key numbers in predicted step,all steps,steps_with_label_number,4,5747,0.07
+outcomes,pooled,exact,266,777,34.2
+outcomes,pooled,within one,240,777,30.9
+outcomes,pooled,clear miss (before),147,777,18.9
+outcomes,pooled,clear miss (after),124,777,16.0

@@ -1,0 +1,46 @@
+group,method,n_erroneous,exact_pct,exact_ci_low,exact_ci_high,within_one_pct,within_one_ci_low,within_one_ci_high
+gsm8k,(a) position only [argmax],207,7.7,4.8,12.2,29.0,23.2,35.5
+gsm8k,(a) position only [first],207,30.4,24.6,37.0,75.8,69.6,81.2
+gsm8k,(b) position + Stage 3 + SymPy + type [argmax],207,15.0,10.8,20.5,35.7,29.5,42.5
+gsm8k,(b) position + Stage 3 + SymPy + type [first],207,45.9,39.2,52.7,77.8,71.6,82.9
+gsm8k,(c) (b) + B [argmax],207,15.5,11.2,21.0,37.7,31.4,44.5
+gsm8k,(c) (b) + B [first],207,48.3,41.6,55.1,80.7,74.8,85.5
+gsm8k,Stage 3 (forced),207,49.3,42.5,56.0,79.2,73.2,84.2
+gsm8k,middle step,207,30.9,25.0,37.5,77.3,71.1,82.5
+gsm8k,chance,207,20.8,,,55.9,,
+math,(a) position only [argmax],167,6.0,3.3,10.7,21.6,16.0,28.4
+math,(a) position only [first],167,28.1,21.9,35.4,65.9,58.4,72.6
+math,(b) position + Stage 3 + SymPy + type [argmax],167,13.2,8.9,19.1,31.1,24.6,38.5
+math,(b) position + Stage 3 + SymPy + type [first],167,30.5,24.1,37.9,66.5,59.0,73.2
+math,(c) (b) + B [argmax],167,12.6,8.4,18.5,33.5,26.8,41.0
+math,(c) (b) + B [first],167,32.9,26.3,40.4,70.1,62.7,76.5
+math,Stage 3 (forced),167,28.1,21.9,35.4,60.5,52.9,67.6
+math,middle step,167,27.5,21.3,34.8,66.5,59.0,73.2
+math,chance,167,18.1,,,49.1,,
+olympiadbench,(a) position only [argmax],189,5.8,3.3,10.1,17.5,12.7,23.5
+olympiadbench,(a) position only [first],189,15.9,11.4,21.8,47.6,40.6,54.7
+olympiadbench,(b) position + Stage 3 + SymPy + type [argmax],189,12.7,8.7,18.2,25.9,20.2,32.6
+olympiadbench,(b) position + Stage 3 + SymPy + type [first],189,28.0,22.1,34.8,53.4,46.3,60.4
+olympiadbench,(c) (b) + B [argmax],189,12.2,8.2,17.6,28.0,22.1,34.8
+olympiadbench,(c) (b) + B [first],189,23.3,17.8,29.8,49.2,42.2,56.3
+olympiadbench,Stage 3 (forced),189,20.6,15.5,27.0,41.3,34.5,48.4
+olympiadbench,middle step,189,15.9,11.4,21.8,43.4,36.5,50.5
+olympiadbench,chance,189,13.1,,,37.1,,
+omnimath,(a) position only [argmax],214,0.9,0.3,3.3,14.5,10.4,19.8
+omnimath,(a) position only [first],214,20.6,15.7,26.5,54.7,48.0,61.2
+omnimath,(b) position + Stage 3 + SymPy + type [argmax],214,13.1,9.2,18.3,25.7,20.3,31.9
+omnimath,(b) position + Stage 3 + SymPy + type [first],214,31.3,25.5,37.8,62.1,55.5,68.4
+omnimath,(c) (b) + B [argmax],214,12.6,8.8,17.7,24.8,19.5,31.0
+omnimath,(c) (b) + B [first],214,35.5,29.4,42.1,60.3,53.6,66.6
+omnimath,Stage 3 (forced),214,23.8,18.6,30.0,49.1,42.4,55.7
+omnimath,middle step,214,20.1,15.3,26.0,54.2,47.5,60.7
+omnimath,chance,214,14.4,,,41.3,,
+pooled,(a) position only [argmax],777,5.0,3.7,6.8,20.6,17.9,23.6
+pooled,(a) position only [first],777,23.7,20.8,26.8,61.0,57.5,64.4
+pooled,(b) position + Stage 3 + SymPy + type [argmax],777,13.5,11.3,16.1,29.6,26.5,32.9
+pooled,(b) position + Stage 3 + SymPy + type [first],777,34.2,31.0,37.6,65.1,61.7,68.4
+pooled,(c) (b) + B [argmax],777,13.3,11.1,15.8,30.9,27.7,34.2
+pooled,(c) (b) + B [first],777,35.4,32.1,38.8,65.1,61.7,68.4
+pooled,Stage 3 (forced),777,30.8,27.6,34.1,57.7,54.2,61.1
+pooled,middle step,777,23.6,20.7,26.7,60.4,56.9,63.7
+pooled,chance,777,16.6,,,45.8,,

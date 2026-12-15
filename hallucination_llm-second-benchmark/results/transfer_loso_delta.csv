@@ -1,0 +1,101 @@
+level,held_out,method,model,metric,comparison,delta,ci_low,ci_high,ci_excludes_zero
+solution,gsm8k,ALL (Stage 4 + 7),LR,auroc,transfer - in-distribution,-0.009,-0.029,0.012,False
+solution,gsm8k,ALL (Stage 4 + 7),RF,auroc,transfer - in-distribution,-0.031,-0.056,-0.006,True
+solution,gsm8k,ALL + PRM mean,LR,auroc,transfer - in-distribution,-0.0,-0.009,0.009,False
+solution,gsm8k,ALL + PRM mean,RF,auroc,transfer - in-distribution,-0.007,-0.02,0.006,False
+solution,gsm8k,PRM mean only,LR,auroc,transfer - in-distribution,0.002,0.001,0.003,True
+solution,gsm8k,PRM mean only,RF,auroc,transfer - in-distribution,-0.003,-0.021,0.014,False
+solution,gsm8k,semantic entropy only,LR,auroc,transfer - in-distribution,0.054,0.026,0.082,True
+solution,gsm8k,semantic entropy only,RF,auroc,transfer - in-distribution,0.064,0.036,0.093,True
+solution,gsm8k,SelfCheck-NLI-style,LR,auroc,transfer - in-distribution,0.002,0.001,0.003,True
+solution,gsm8k,SelfCheck-NLI-style,RF,auroc,transfer - in-distribution,-0.011,-0.043,0.021,False
+solution,gsm8k,Stage 3 only,LR,auroc,transfer - in-distribution,-0.028,-0.053,-0.002,True
+solution,gsm8k,Stage 3 only,RF,auroc,transfer - in-distribution,-0.001,-0.02,0.016,False
+solution,gsm8k,agreement only,LR,auroc,transfer - in-distribution,0.027,0.015,0.04,True
+solution,gsm8k,agreement only,RF,auroc,transfer - in-distribution,0.027,0.015,0.04,True
+solution,math,ALL (Stage 4 + 7),LR,auroc,transfer - in-distribution,0.023,0.009,0.04,True
+solution,math,ALL (Stage 4 + 7),RF,auroc,transfer - in-distribution,0.037,0.013,0.061,True
+solution,math,ALL + PRM mean,LR,auroc,transfer - in-distribution,0.018,0.005,0.033,True
+solution,math,ALL + PRM mean,RF,auroc,transfer - in-distribution,0.031,0.01,0.054,True
+solution,math,PRM mean only,LR,auroc,transfer - in-distribution,0.002,0.001,0.004,True
+solution,math,PRM mean only,RF,auroc,transfer - in-distribution,0.005,-0.014,0.024,False
+solution,math,semantic entropy only,LR,auroc,transfer - in-distribution,0.081,0.051,0.112,True
+solution,math,semantic entropy only,RF,auroc,transfer - in-distribution,0.103,0.072,0.133,True
+solution,math,SelfCheck-NLI-style,LR,auroc,transfer - in-distribution,0.003,0.001,0.005,True
+solution,math,SelfCheck-NLI-style,RF,auroc,transfer - in-distribution,-0.005,-0.049,0.038,False
+solution,math,Stage 3 only,LR,auroc,transfer - in-distribution,-0.012,-0.036,0.009,False
+solution,math,Stage 3 only,RF,auroc,transfer - in-distribution,0.006,-0.028,0.038,False
+solution,math,agreement only,LR,auroc,transfer - in-distribution,0.044,0.027,0.062,True
+solution,math,agreement only,RF,auroc,transfer - in-distribution,0.056,0.037,0.075,True
+solution,olympiadbench,ALL (Stage 4 + 7),LR,auroc,transfer - in-distribution,0.023,-0.003,0.05,False
+solution,olympiadbench,ALL (Stage 4 + 7),RF,auroc,transfer - in-distribution,0.046,0.01,0.084,True
+solution,olympiadbench,ALL + PRM mean,LR,auroc,transfer - in-distribution,0.019,-0.002,0.041,False
+solution,olympiadbench,ALL + PRM mean,RF,auroc,transfer - in-distribution,0.036,0.015,0.058,True
+solution,olympiadbench,PRM mean only,LR,auroc,transfer - in-distribution,0.001,-0.001,0.003,False
+solution,olympiadbench,PRM mean only,RF,auroc,transfer - in-distribution,0.007,-0.029,0.043,False
+solution,olympiadbench,semantic entropy only,LR,auroc,transfer - in-distribution,0.039,0.027,0.053,True
+solution,olympiadbench,semantic entropy only,RF,auroc,transfer - in-distribution,0.076,0.025,0.131,True
+solution,olympiadbench,SelfCheck-NLI-style,LR,auroc,transfer - in-distribution,0.007,0.004,0.01,True
+solution,olympiadbench,SelfCheck-NLI-style,RF,auroc,transfer - in-distribution,0.014,-0.055,0.081,False
+solution,olympiadbench,Stage 3 only,LR,auroc,transfer - in-distribution,0.014,-0.028,0.058,False
+solution,olympiadbench,Stage 3 only,RF,auroc,transfer - in-distribution,0.008,-0.045,0.061,False
+solution,olympiadbench,agreement only,LR,auroc,transfer - in-distribution,0.061,0.032,0.089,True
+solution,olympiadbench,agreement only,RF,auroc,transfer - in-distribution,0.076,0.046,0.102,True
+solution,omnimath,ALL (Stage 4 + 7),LR,auroc,transfer - in-distribution,-0.007,-0.03,0.017,False
+solution,omnimath,ALL (Stage 4 + 7),RF,auroc,transfer - in-distribution,0.016,-0.016,0.048,False
+solution,omnimath,ALL + PRM mean,LR,auroc,transfer - in-distribution,-0.018,-0.045,0.008,False
+solution,omnimath,ALL + PRM mean,RF,auroc,transfer - in-distribution,0.011,-0.013,0.035,False
+solution,omnimath,PRM mean only,LR,auroc,transfer - in-distribution,0.003,0.001,0.006,True
+solution,omnimath,PRM mean only,RF,auroc,transfer - in-distribution,0.038,0.016,0.06,True
+solution,omnimath,semantic entropy only,LR,auroc,transfer - in-distribution,0.042,0.028,0.055,True
+solution,omnimath,semantic entropy only,RF,auroc,transfer - in-distribution,0.109,0.064,0.156,True
+solution,omnimath,SelfCheck-NLI-style,LR,auroc,transfer - in-distribution,0.006,0.002,0.01,True
+solution,omnimath,SelfCheck-NLI-style,RF,auroc,transfer - in-distribution,0.032,-0.051,0.112,False
+solution,omnimath,Stage 3 only,LR,auroc,transfer - in-distribution,-0.046,-0.094,0.002,False
+solution,omnimath,Stage 3 only,RF,auroc,transfer - in-distribution,-0.065,-0.126,-0.008,True
+solution,omnimath,agreement only,LR,auroc,transfer - in-distribution,0.051,0.028,0.077,True
+solution,omnimath,agreement only,RF,auroc,transfer - in-distribution,0.07,0.043,0.098,True
+solution,pooled,ALL (Stage 4 + 7),LR,auroc,transfer - in-distribution,-0.012,-0.017,-0.008,True
+solution,pooled,ALL (Stage 4 + 7),RF,auroc,transfer - in-distribution,-0.013,-0.022,-0.006,True
+solution,pooled,ALL + PRM mean,LR,auroc,transfer - in-distribution,-0.005,-0.009,-0.002,True
+solution,pooled,ALL + PRM mean,RF,auroc,transfer - in-distribution,-0.01,-0.014,-0.005,True
+solution,pooled,PRM mean only,LR,auroc,transfer - in-distribution,-0.007,-0.01,-0.005,True
+solution,pooled,PRM mean only,RF,auroc,transfer - in-distribution,-0.008,-0.014,-0.003,True
+solution,pooled,semantic entropy only,LR,auroc,transfer - in-distribution,0.019,0.005,0.032,True
+solution,pooled,semantic entropy only,RF,auroc,transfer - in-distribution,0.022,0.008,0.036,True
+solution,pooled,SelfCheck-NLI-style,LR,auroc,transfer - in-distribution,-0.007,-0.011,-0.004,True
+solution,pooled,SelfCheck-NLI-style,RF,auroc,transfer - in-distribution,-0.017,-0.029,-0.006,True
+solution,pooled,Stage 3 only,LR,auroc,transfer - in-distribution,-0.019,-0.024,-0.013,True
+solution,pooled,Stage 3 only,RF,auroc,transfer - in-distribution,-0.027,-0.035,-0.02,True
+solution,pooled,agreement only,LR,auroc,transfer - in-distribution,-0.003,-0.013,0.008,False
+solution,pooled,agreement only,RF,auroc,transfer - in-distribution,0.001,-0.009,0.011,False
+step,gsm8k,(b) learned,LR,exact,method - always middle,7.7,-0.5,15.9,False
+step,gsm8k,(b) learned,LR,within_one,method - always middle,-4.3,-11.6,2.4,False
+step,gsm8k,(b) + PRM,LR,exact,method - always middle,19.3,10.1,28.5,True
+step,gsm8k,(b) + PRM,LR,within_one,method - always middle,0.5,-7.2,7.7,False
+step,gsm8k,Stage 3 (forced),LR,exact,method - always middle,18.4,8.7,28.0,True
+step,gsm8k,Stage 3 (forced),LR,within_one,method - always middle,1.9,-4.8,9.7,False
+step,math,(b) learned,LR,exact,method - always middle,4.8,-4.2,13.8,False
+step,math,(b) learned,LR,within_one,method - always middle,0.0,-7.8,7.2,False
+step,math,(b) + PRM,LR,exact,method - always middle,12.0,2.4,21.6,True
+step,math,(b) + PRM,LR,within_one,method - always middle,9.0,0.6,17.4,True
+step,math,Stage 3 (forced),LR,exact,method - always middle,0.6,-8.4,10.2,False
+step,math,Stage 3 (forced),LR,within_one,method - always middle,-6.0,-15.0,3.0,False
+step,olympiadbench,(b) learned,LR,exact,method - always middle,9.0,2.1,16.4,True
+step,olympiadbench,(b) learned,LR,within_one,method - always middle,7.9,-0.5,16.4,False
+step,olympiadbench,(b) + PRM,LR,exact,method - always middle,10.1,2.6,17.5,True
+step,olympiadbench,(b) + PRM,LR,within_one,method - always middle,6.3,-3.2,15.9,False
+step,olympiadbench,Stage 3 (forced),LR,exact,method - always middle,4.8,-2.6,12.7,False
+step,olympiadbench,Stage 3 (forced),LR,within_one,method - always middle,-2.1,-11.6,6.9,False
+step,omnimath,(b) learned,LR,exact,method - always middle,11.7,4.2,19.6,True
+step,omnimath,(b) learned,LR,within_one,method - always middle,8.4,1.9,15.4,True
+step,omnimath,(b) + PRM,LR,exact,method - always middle,5.1,-3.3,13.1,False
+step,omnimath,(b) + PRM,LR,within_one,method - always middle,-2.3,-11.2,6.5,False
+step,omnimath,Stage 3 (forced),LR,exact,method - always middle,3.7,-3.7,12.1,False
+step,omnimath,Stage 3 (forced),LR,within_one,method - always middle,-5.1,-14.5,4.7,False
+step,pooled,(b) learned,LR,exact,method - always middle,8.5,4.5,12.6,True
+step,pooled,(b) learned,LR,within_one,method - always middle,3.1,-0.6,6.8,False
+step,pooled,(b) + PRM,LR,exact,method - always middle,11.6,7.1,16.1,True
+step,pooled,(b) + PRM,LR,within_one,method - always middle,3.0,-1.3,7.3,False
+step,pooled,Stage 3 (forced),LR,exact,method - always middle,7.2,3.1,11.8,True
+step,pooled,Stage 3 (forced),LR,within_one,method - always middle,-2.7,-7.0,1.8,False

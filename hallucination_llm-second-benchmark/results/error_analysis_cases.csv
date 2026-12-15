@@ -1,0 +1,778 @@
+id,split,n_steps,true_step,predicted_step,outcome,true_has_key_number,true_has_sympy_check,visibility,pred_label_numbers,pred_zero_support_numbers,pred_zero_support_sympy
+gsm8k-0,gsm8k,4,1,2,within one,True,True,visible,,,
+gsm8k-1,gsm8k,7,1,1,exact,True,True,visible,,,
+gsm8k-2,gsm8k,4,1,1,exact,True,True,visible,,800,incorrect (SymPy)
+gsm8k-3,gsm8k,4,2,2,exact,True,False,visible,,15 35,not checked; not checked
+gsm8k-4,gsm8k,5,2,3,within one,True,True,visible,,37,correct (SymPy)
+gsm8k-5,gsm8k,4,2,2,exact,True,False,visible,,7455,not checked
+gsm8k-6,gsm8k,3,2,1,within one,True,False,visible,,,
+gsm8k-7,gsm8k,4,1,1,exact,True,True,visible,,4500,incorrect (SymPy)
+gsm8k-8,gsm8k,6,2,2,exact,True,True,visible,,45,correct (SymPy)
+gsm8k-9,gsm8k,4,0,0,exact,True,True,visible,,500,correct (SymPy)
+gsm8k-10,gsm8k,5,0,2,clear miss (after),False,False,invisible,,7,correct (SymPy)
+gsm8k-11,gsm8k,6,2,2,exact,True,True,visible,,12,correct (SymPy)
+gsm8k-12,gsm8k,7,1,1,exact,True,False,visible,,18,not checked
+gsm8k-13,gsm8k,4,1,1,exact,True,True,visible,,74 75,not checked; correct (SymPy)
+gsm8k-14,gsm8k,7,4,2,clear miss (before),True,False,visible,,,
+gsm8k-15,gsm8k,6,2,2,exact,True,False,visible,,8,not checked
+gsm8k-16,gsm8k,7,4,2,clear miss (before),False,False,invisible,,,
+gsm8k-17,gsm8k,4,0,2,clear miss (after),True,False,visible,,,
+gsm8k-18,gsm8k,4,3,2,within one,True,True,visible,,,
+gsm8k-19,gsm8k,4,0,0,exact,True,True,visible,,19,correct (SymPy)
+gsm8k-20,gsm8k,3,0,1,within one,True,True,visible,,,
+gsm8k-21,gsm8k,7,5,5,exact,True,False,visible,,8,not checked
+gsm8k-22,gsm8k,7,5,3,clear miss (before),True,True,visible,,,
+gsm8k-23,gsm8k,6,1,2,within one,True,True,visible,,7,correct (SymPy)
+gsm8k-24,gsm8k,4,1,1,exact,True,True,visible,,150,correct (SymPy)
+gsm8k-25,gsm8k,4,3,2,within one,True,False,visible,,,
+gsm8k-26,gsm8k,4,0,1,within one,False,False,invisible,,30,not checked
+gsm8k-27,gsm8k,4,0,0,exact,True,True,visible,,,
+gsm8k-28,gsm8k,4,1,1,exact,True,True,visible,,11,correct (SymPy)
+gsm8k-29,gsm8k,4,1,1,exact,True,False,visible,,18,not checked
+gsm8k-30,gsm8k,3,2,1,within one,True,False,visible,,,
+gsm8k-31,gsm8k,7,6,2,clear miss (before),True,False,visible,,,
+gsm8k-32,gsm8k,5,2,0,clear miss (before),True,True,visible,,,
+gsm8k-33,gsm8k,5,2,3,within one,True,False,visible,,,
+gsm8k-34,gsm8k,4,3,3,exact,True,True,visible,,43000,incorrect (SymPy)
+gsm8k-35,gsm8k,5,3,3,exact,True,False,visible,,178,not checked
+gsm8k-36,gsm8k,5,3,3,exact,True,True,visible,,,
+gsm8k-37,gsm8k,4,1,1,exact,True,True,visible,,288,correct (SymPy)
+gsm8k-38,gsm8k,8,5,5,exact,True,True,visible,,50,incorrect (SymPy)
+gsm8k-39,gsm8k,5,2,2,exact,True,False,visible,,,
+gsm8k-40,gsm8k,4,1,1,exact,True,False,visible,,94860,not checked
+gsm8k-41,gsm8k,6,1,0,within one,True,False,visible,,0.25,not checked
+gsm8k-42,gsm8k,7,3,2,within one,False,False,invisible,,250%,correct (SymPy)
+gsm8k-43,gsm8k,5,1,2,within one,True,False,visible,,5 35,not checked; not checked
+gsm8k-44,gsm8k,3,0,1,within one,True,False,visible,,63,not checked
+gsm8k-45,gsm8k,5,3,2,within one,True,True,visible,,,
+gsm8k-46,gsm8k,5,3,2,within one,True,False,visible,,,
+gsm8k-47,gsm8k,6,3,3,exact,True,True,visible,,0,correct (SymPy)
+gsm8k-48,gsm8k,5,3,1,clear miss (before),True,True,visible,,0.3,correct (SymPy)
+gsm8k-49,gsm8k,16,2,4,clear miss (after),True,True,visible,,6.91 41.47,correct (SymPy); correct (SymPy)
+gsm8k-50,gsm8k,4,2,2,exact,True,True,visible,,1300,correct (SymPy)
+gsm8k-51,gsm8k,7,5,3,clear miss (before),True,True,visible,,,
+gsm8k-52,gsm8k,5,3,3,exact,True,False,visible,,7,not checked
+gsm8k-53,gsm8k,5,3,2,within one,True,False,visible,,,
+gsm8k-54,gsm8k,7,0,2,clear miss (after),False,False,invisible,,2.25 25,not checked; not checked
+gsm8k-55,gsm8k,4,0,0,exact,True,False,visible,,80000,not checked
+gsm8k-56,gsm8k,12,2,2,exact,True,False,visible,,,
+gsm8k-57,gsm8k,8,0,1,within one,False,False,invisible,,,
+gsm8k-58,gsm8k,6,0,2,clear miss (after),True,True,visible,,,
+gsm8k-59,gsm8k,3,2,1,within one,True,False,visible,,,
+gsm8k-60,gsm8k,6,1,2,within one,True,True,visible,,12.375,correct (SymPy)
+gsm8k-61,gsm8k,6,1,3,clear miss (after),True,False,visible,,,
+gsm8k-62,gsm8k,5,1,1,exact,True,True,visible,,50,correct (SymPy)
+gsm8k-63,gsm8k,7,2,3,within one,False,False,invisible,,12,not checked
+gsm8k-64,gsm8k,6,3,2,within one,False,False,invisible,,6000,correct (SymPy)
+gsm8k-65,gsm8k,10,4,0,clear miss (before),True,False,visible,,150,correct (SymPy)
+gsm8k-66,gsm8k,10,6,3,clear miss (before),False,False,invisible,,,
+gsm8k-67,gsm8k,5,1,1,exact,True,True,visible,,18,correct (SymPy)
+gsm8k-68,gsm8k,7,2,1,within one,True,False,visible,,,
+gsm8k-69,gsm8k,5,1,1,exact,True,True,visible,,,
+gsm8k-70,gsm8k,4,0,0,exact,True,True,visible,,150,correct (SymPy)
+gsm8k-71,gsm8k,6,2,3,within one,False,True,visible,,0.6,correct (SymPy)
+gsm8k-72,gsm8k,4,3,1,clear miss (before),True,True,visible,,,
+gsm8k-73,gsm8k,6,1,1,exact,True,False,visible,,3.01,not checked
+gsm8k-74,gsm8k,7,4,4,exact,True,True,visible,,3500,incorrect (SymPy)
+gsm8k-75,gsm8k,5,1,3,clear miss (after),False,False,invisible,,21,correct (SymPy)
+gsm8k-76,gsm8k,5,4,1,clear miss (before),True,False,visible,,1.636,not checked
+gsm8k-77,gsm8k,4,3,2,within one,True,True,visible,,,
+gsm8k-78,gsm8k,9,1,3,clear miss (after),True,True,visible,,45,correct (SymPy)
+gsm8k-79,gsm8k,3,1,1,exact,True,True,visible,,,
+gsm8k-80,gsm8k,4,2,1,within one,True,True,visible,,1350,correct (SymPy)
+gsm8k-81,gsm8k,7,4,4,exact,True,True,visible,,12%,correct (SymPy)
+gsm8k-82,gsm8k,8,7,4,clear miss (before),True,False,visible,,,
+gsm8k-83,gsm8k,5,3,1,clear miss (before),True,True,visible,,,
+gsm8k-84,gsm8k,5,3,2,within one,True,True,visible,,,
+gsm8k-85,gsm8k,4,0,0,exact,True,True,visible,,51.2,correct (SymPy)
+gsm8k-86,gsm8k,3,1,1,exact,True,True,visible,,5.4,correct (SymPy)
+gsm8k-87,gsm8k,5,1,1,exact,True,True,visible,,24,correct (SymPy)
+gsm8k-88,gsm8k,7,5,3,clear miss (before),True,False,visible,,26,not checked
+gsm8k-89,gsm8k,5,3,1,clear miss (before),True,True,visible,,,
+gsm8k-90,gsm8k,5,0,2,clear miss (after),False,False,invisible,,4,not checked
+gsm8k-91,gsm8k,3,0,1,within one,True,True,visible,,,
+gsm8k-92,gsm8k,8,4,4,exact,True,False,visible,,1.75,not checked
+gsm8k-93,gsm8k,12,5,8,clear miss (after),True,False,visible,,4,not checked
+gsm8k-94,gsm8k,3,1,0,within one,True,True,visible,,5,correct (SymPy)
+gsm8k-95,gsm8k,3,0,2,clear miss (after),True,True,visible,,0,correct (SymPy)
+gsm8k-96,gsm8k,4,1,2,within one,True,True,visible,,80,correct (SymPy)
+gsm8k-97,gsm8k,5,2,1,within one,True,True,visible,,,
+gsm8k-98,gsm8k,4,0,1,within one,True,False,visible,,30 90,not checked; not checked
+gsm8k-99,gsm8k,6,4,3,within one,True,False,visible,,,
+gsm8k-100,gsm8k,3,2,2,exact,True,True,visible,,16,not checked
+gsm8k-101,gsm8k,5,2,2,exact,True,True,visible,,60,correct (SymPy)
+gsm8k-102,gsm8k,3,1,1,exact,True,False,visible,,0.5,not checked
+gsm8k-103,gsm8k,7,2,1,within one,False,False,invisible,,0.5,not checked
+gsm8k-104,gsm8k,6,2,2,exact,True,True,visible,,,
+gsm8k-105,gsm8k,4,1,1,exact,True,False,visible,,,
+gsm8k-106,gsm8k,4,1,2,within one,True,True,visible,,4/3,not checked
+gsm8k-107,gsm8k,4,1,1,exact,True,False,visible,,5 21,not checked; not checked
+gsm8k-108,gsm8k,10,1,4,clear miss (after),False,False,invisible,,,
+gsm8k-109,gsm8k,8,1,2,within one,False,True,visible,,,
+gsm8k-110,gsm8k,6,4,4,exact,True,True,visible,,,
+gsm8k-111,gsm8k,3,1,0,within one,True,False,visible,,7000,not checked
+gsm8k-112,gsm8k,5,2,2,exact,True,True,visible,,540 595,correct (SymPy); correct (SymPy)
+gsm8k-113,gsm8k,7,3,4,within one,True,True,visible,,44,not checked
+gsm8k-114,gsm8k,4,1,2,within one,False,True,visible,,,
+gsm8k-115,gsm8k,5,0,2,clear miss (after),True,False,visible,,,
+gsm8k-116,gsm8k,6,3,3,exact,True,True,visible,,,
+gsm8k-117,gsm8k,4,3,2,within one,True,False,visible,,,
+gsm8k-118,gsm8k,4,1,1,exact,True,True,visible,,,
+gsm8k-119,gsm8k,6,1,1,exact,True,True,visible,,,
+gsm8k-120,gsm8k,8,5,5,exact,True,False,visible,,26.67,not checked
+gsm8k-121,gsm8k,7,5,5,exact,True,True,visible,,21,correct (SymPy)
+gsm8k-122,gsm8k,4,0,0,exact,True,True,visible,,160,incorrect (SymPy)
+gsm8k-123,gsm8k,6,1,2,within one,True,False,visible,,190/3,not checked
+gsm8k-124,gsm8k,4,0,0,exact,True,False,visible,,6,not checked
+gsm8k-125,gsm8k,6,3,2,within one,True,True,visible,,45,correct (SymPy)
+gsm8k-126,gsm8k,2,0,0,exact,True,True,visible,,430,incorrect (SymPy)
+gsm8k-127,gsm8k,5,2,3,within one,True,True,visible,,750,correct (SymPy)
+gsm8k-128,gsm8k,4,1,1,exact,True,True,visible,,14.99,correct (SymPy)
+gsm8k-129,gsm8k,6,1,3,clear miss (after),True,False,visible,,0.4,not checked
+gsm8k-130,gsm8k,5,2,1,within one,True,False,visible,,,
+gsm8k-131,gsm8k,4,1,1,exact,True,True,visible,,73,correct (SymPy)
+gsm8k-132,gsm8k,4,1,1,exact,True,False,visible,,80% 0.8,not checked; not checked
+gsm8k-133,gsm8k,6,3,3,exact,True,False,visible,,323,not checked
+gsm8k-134,gsm8k,5,1,2,within one,True,True,visible,,52500 55625,correct (SymPy); incorrect (SymPy)
+gsm8k-135,gsm8k,5,2,2,exact,True,False,visible,,7,not checked
+gsm8k-136,gsm8k,4,1,1,exact,True,False,visible,,,
+gsm8k-137,gsm8k,5,2,2,exact,True,True,visible,,291,correct (SymPy)
+gsm8k-138,gsm8k,4,2,2,exact,True,True,visible,,50,correct (SymPy)
+gsm8k-139,gsm8k,9,2,6,clear miss (after),True,True,visible,,,
+gsm8k-140,gsm8k,7,3,3,exact,True,True,visible,,5100,correct (SymPy)
+gsm8k-141,gsm8k,7,2,2,exact,True,False,visible,,5 8 3,not checked; not checked; not checked
+gsm8k-142,gsm8k,4,1,2,within one,False,True,visible,,,
+gsm8k-143,gsm8k,7,1,1,exact,True,False,visible,,3 600,not checked; not checked
+gsm8k-144,gsm8k,5,1,2,within one,True,False,visible,,21 12 15,not checked; not checked; not checked
+gsm8k-145,gsm8k,4,0,2,clear miss (after),False,False,invisible,,,
+gsm8k-146,gsm8k,3,1,1,exact,True,True,visible,,700,incorrect (SymPy)
+gsm8k-147,gsm8k,4,1,1,exact,True,True,visible,,38,incorrect (SymPy)
+gsm8k-148,gsm8k,5,2,3,within one,True,True,visible,,,
+gsm8k-149,gsm8k,5,3,3,exact,True,True,visible,,28,correct (SymPy)
+gsm8k-150,gsm8k,9,5,1,clear miss (before),False,False,invisible,,,
+gsm8k-151,gsm8k,7,5,4,within one,True,True,visible,,,
+gsm8k-152,gsm8k,4,1,1,exact,True,True,visible,,320,correct (SymPy)
+gsm8k-153,gsm8k,9,5,1,clear miss (before),True,False,visible,,,
+gsm8k-154,gsm8k,3,0,0,exact,True,False,visible,,18,not checked
+gsm8k-155,gsm8k,6,4,3,within one,True,False,visible,,40,correct (SymPy)
+gsm8k-156,gsm8k,8,4,5,within one,False,False,invisible,,,
+gsm8k-157,gsm8k,3,0,0,exact,True,True,visible,,386,correct (SymPy)
+gsm8k-158,gsm8k,4,2,2,exact,True,True,visible,,70,correct (SymPy)
+gsm8k-159,gsm8k,4,0,1,within one,True,False,visible,,24,not checked
+gsm8k-160,gsm8k,5,2,2,exact,True,True,visible,,4 12,correct (SymPy); correct (SymPy)
+gsm8k-161,gsm8k,4,2,2,exact,True,False,visible,,7,not checked
+gsm8k-162,gsm8k,3,1,0,within one,True,True,visible,,24 96,correct (SymPy); correct (SymPy)
+gsm8k-163,gsm8k,6,2,3,within one,True,False,visible,,,
+gsm8k-164,gsm8k,5,0,2,clear miss (after),True,True,visible,,,
+gsm8k-165,gsm8k,6,2,3,within one,True,False,visible,,5 70,not checked; not checked
+gsm8k-166,gsm8k,6,1,1,exact,True,True,visible,,60.75,correct (SymPy)
+gsm8k-167,gsm8k,5,0,3,clear miss (after),False,False,invisible,,6,correct (SymPy)
+gsm8k-168,gsm8k,5,0,1,within one,True,True,visible,,3 18000,not checked; not checked
+gsm8k-169,gsm8k,4,2,2,exact,True,True,visible,,240,correct (SymPy)
+gsm8k-170,gsm8k,8,1,5,clear miss (after),True,True,visible,,24,correct (SymPy)
+gsm8k-171,gsm8k,7,2,4,clear miss (after),True,True,visible,,31.5,correct (SymPy)
+gsm8k-172,gsm8k,5,3,3,exact,True,True,visible,,,
+gsm8k-173,gsm8k,5,0,1,within one,True,False,visible,,8.8,correct (SymPy)
+gsm8k-174,gsm8k,4,2,2,exact,True,False,visible,,,
+gsm8k-175,gsm8k,5,0,3,clear miss (after),False,False,invisible,,,
+gsm8k-176,gsm8k,7,5,3,clear miss (before),True,True,visible,,,
+gsm8k-177,gsm8k,4,0,2,clear miss (after),True,True,visible,,168,correct (SymPy)
+gsm8k-178,gsm8k,4,1,1,exact,True,True,visible,,138,correct (SymPy)
+gsm8k-179,gsm8k,5,1,1,exact,True,False,visible,,,
+gsm8k-180,gsm8k,5,1,1,exact,True,True,visible,,75,correct (SymPy)
+gsm8k-181,gsm8k,8,3,5,clear miss (after),True,True,visible,,,
+gsm8k-182,gsm8k,5,2,2,exact,True,False,visible,,6 22 22/3,not checked; not checked; not checked
+gsm8k-183,gsm8k,5,1,2,within one,True,True,visible,,5400,not checked
+gsm8k-184,gsm8k,3,2,1,within one,True,True,visible,,12,not checked
+gsm8k-185,gsm8k,5,3,3,exact,True,True,visible,,,
+gsm8k-186,gsm8k,5,2,1,within one,True,True,visible,,,
+gsm8k-187,gsm8k,6,2,2,exact,True,False,visible,,50,not checked
+gsm8k-188,gsm8k,5,0,1,within one,True,True,visible,,20,correct (SymPy)
+gsm8k-189,gsm8k,6,3,1,clear miss (before),True,False,visible,,37.5,not checked
+gsm8k-190,gsm8k,10,3,4,within one,False,False,invisible,,51,not checked
+gsm8k-191,gsm8k,6,1,3,clear miss (after),True,True,visible,,12,not checked
+gsm8k-192,gsm8k,8,2,2,exact,True,True,visible,,6,correct (SymPy)
+gsm8k-193,gsm8k,8,3,2,within one,True,True,visible,,153,correct (SymPy)
+gsm8k-194,gsm8k,4,2,1,within one,False,False,invisible,,300,not checked
+gsm8k-195,gsm8k,5,1,3,clear miss (after),False,False,invisible,,,
+gsm8k-196,gsm8k,4,2,2,exact,True,False,visible,,12 720,not checked; not checked
+gsm8k-197,gsm8k,7,2,2,exact,True,False,visible,,5,not checked
+gsm8k-198,gsm8k,6,4,3,within one,True,True,visible,,,
+gsm8k-199,gsm8k,3,2,2,exact,True,True,visible,,22,correct (SymPy)
+gsm8k-208,gsm8k,5,4,2,clear miss (before),True,False,visible,,,
+gsm8k-264,gsm8k,4,1,1,exact,True,True,visible,,200,correct (SymPy)
+gsm8k-290,gsm8k,2,0,1,within one,True,True,visible,,,
+gsm8k-293,gsm8k,4,0,2,clear miss (after),True,False,visible,,,
+gsm8k-307,gsm8k,4,1,1,exact,True,True,visible,,,
+gsm8k-312,gsm8k,3,0,0,exact,True,True,visible,,8,correct (SymPy)
+gsm8k-399,gsm8k,6,0,0,exact,True,False,visible,,85,not checked
+math-1,math,17,9,2,clear miss (before),True,False,visible,,15 24,not checked; not checked
+math-12,math,4,2,3,within one,True,False,visible,,5 2.5,not checked; not checked
+math-13,math,5,0,0,exact,True,False,visible,,1001,not checked
+math-14,math,4,1,1,exact,True,True,visible,,101,incorrect (SymPy)
+math-16,math,8,2,2,exact,True,False,visible,,,
+math-22,math,5,2,2,exact,True,False,visible,,,
+math-23,math,8,3,4,within one,False,False,invisible,,1/3,not checked
+math-27,math,4,1,0,within one,True,False,visible,,72,correct (SymPy)
+math-33,math,4,0,2,clear miss (after),False,False,invisible,,,
+math-37,math,4,1,1,exact,False,False,invisible,,,
+math-39,math,4,0,1,within one,False,False,invisible,,,
+math-40,math,7,4,2,clear miss (before),True,False,visible,,,
+math-41,math,10,6,4,clear miss (before),False,False,invisible,,,
+math-46,math,6,3,1,clear miss (before),True,False,visible,,20/7 6/7,not checked; not checked
+math-59,math,6,0,0,exact,True,False,visible,,23 11.5,not checked; not checked
+math-62,math,3,2,1,within one,False,False,invisible,,,
+math-63,math,10,1,2,within one,True,False,visible,,,
+math-64,math,5,1,2,within one,False,False,invisible,,5.37,not checked
+math-70,math,10,3,2,within one,True,False,visible,,0.5,not checked
+math-71,math,5,3,2,within one,True,False,visible,,,
+math-73,math,5,1,1,exact,True,False,visible,,40.71,not checked
+math-75,math,5,1,3,clear miss (after),True,False,visible,,,
+math-80,math,3,0,1,within one,True,False,visible,,,
+math-82,math,5,1,1,exact,True,True,visible,,,
+math-84,math,5,1,2,within one,True,False,visible,,,
+math-91,math,2,0,0,exact,True,True,visible,,,
+math-93,math,3,2,1,within one,True,False,visible,,1024,not checked
+math-95,math,7,3,3,exact,False,True,visible,,,
+math-97,math,23,1,12,clear miss (after),False,False,invisible,,,
+math-101,math,5,3,3,exact,True,False,visible,,,
+math-103,math,10,4,4,exact,False,False,invisible,,,
+math-111,math,4,1,2,within one,False,False,invisible,,84,not checked
+math-118,math,4,2,2,exact,True,False,visible,,12/7 1.714285714,not checked; not checked
+math-119,math,12,10,3,clear miss (before),True,True,visible,,,
+math-120,math,10,5,1,clear miss (before),False,False,invisible,,,
+math-122,math,8,2,2,exact,True,False,visible,,,
+math-126,math,4,2,1,within one,True,False,visible,,,
+math-127,math,8,1,3,clear miss (after),True,True,visible,,,
+math-133,math,5,2,3,within one,True,False,visible,,,
+math-138,math,7,2,1,within one,False,False,invisible,,,
+math-142,math,9,7,6,within one,True,False,visible,,74/3 24.67,not checked; not checked
+math-143,math,3,1,2,within one,True,False,visible,,4.5 0.5 2.25,not checked; not checked; not checked
+math-145,math,8,1,2,within one,False,False,invisible,,1/13,not checked
+math-149,math,5,3,2,within one,True,True,visible,,,
+math-150,math,5,2,2,exact,True,False,visible,,0.2,not checked
+math-153,math,3,0,1,within one,True,False,visible,,,
+math-157,math,10,1,2,within one,False,False,invisible,,,
+math-162,math,9,6,3,clear miss (before),True,False,visible,,,
+math-165,math,8,1,4,clear miss (after),False,False,invisible,,6,not checked
+math-173,math,14,5,6,within one,True,False,visible,,,
+math-174,math,6,3,3,exact,True,False,visible,,,
+math-179,math,7,5,4,within one,True,True,visible,,61/9,not checked
+math-184,math,7,1,2,within one,False,False,invisible,,,
+math-188,math,4,1,2,within one,True,False,visible,,,
+math-189,math,11,8,7,within one,True,True,visible,,7 12,not checked; not checked
+math-191,math,4,3,1,clear miss (before),True,True,visible,,39,not checked
+math-193,math,8,1,3,clear miss (after),False,False,invisible,,,
+math-194,math,8,2,0,clear miss (before),False,False,invisible,,,
+math-195,math,10,0,5,clear miss (after),False,False,invisible,,,
+math-199,math,10,1,7,clear miss (after),True,False,visible,,8 16/3 8.5,not checked; not checked; not checked
+math-204,math,3,2,1,within one,True,True,visible,,,
+math-208,math,8,1,3,clear miss (after),False,False,invisible,,,
+math-209,math,11,1,3,clear miss (after),False,False,invisible,,64 32,not checked; not checked
+math-215,math,4,1,1,exact,True,True,visible,,4.5,correct (SymPy)
+math-220,math,5,1,1,exact,True,False,visible,,9/49 3/98 65/196,not checked; not checked; not checked
+math-223,math,6,1,3,clear miss (after),True,False,visible,,23,not checked
+math-224,math,10,4,5,within one,False,False,invisible,,,
+math-225,math,5,2,2,exact,True,False,visible,,6336,not checked
+math-226,math,7,3,0,clear miss (before),True,False,visible,,,
+math-227,math,5,4,2,clear miss (before),True,False,visible,,,
+math-241,math,6,3,3,exact,False,False,invisible,,,
+math-244,math,6,4,1,clear miss (before),True,True,visible,,,
+math-245,math,14,3,3,exact,True,True,visible,,2,correct (SymPy)
+math-247,math,7,5,1,clear miss (before),True,True,visible,,45,not checked
+math-248,math,9,8,2,clear miss (before),True,False,visible,,4.5,not checked
+math-249,math,11,2,1,within one,False,False,invisible,,,
+math-256,math,12,5,9,clear miss (after),True,False,visible,,,
+math-265,math,3,1,1,exact,True,True,visible,,,
+math-266,math,9,3,3,exact,False,False,invisible,,,
+math-277,math,4,1,2,within one,True,False,visible,,90,correct (SymPy)
+math-281,math,3,2,2,exact,True,True,visible,,2.5,correct (SymPy)
+math-282,math,9,1,1,exact,True,True,visible,,4.75,incorrect (SymPy)
+math-287,math,5,1,0,within one,True,False,visible,,,
+math-288,math,7,6,1,clear miss (before),True,False,visible,,161051,correct (SymPy)
+math-294,math,8,1,0,within one,True,False,visible,,3.2 4 5,not checked; not checked; not checked
+math-297,math,10,1,4,clear miss (after),False,False,invisible,,,
+math-298,math,8,2,2,exact,True,True,visible,,11 15,not checked; not checked
+math-308,math,11,6,3,clear miss (before),True,False,visible,,,
+math-310,math,8,2,2,exact,True,False,visible,,20 30 40,not checked; not checked; not checked
+math-317,math,8,0,2,clear miss (after),False,False,invisible,,0.5,correct (SymPy)
+math-318,math,6,2,2,exact,True,False,visible,,,
+math-323,math,12,0,4,clear miss (after),False,False,invisible,,,
+math-324,math,5,2,1,within one,False,False,invisible,,,
+math-327,math,11,1,3,clear miss (after),True,False,visible,,25,not checked
+math-332,math,8,1,1,exact,False,False,invisible,,,
+math-333,math,5,2,2,exact,True,True,visible,,,
+math-338,math,2,0,1,within one,True,False,visible,,2336,not checked
+math-340,math,4,3,1,clear miss (before),False,False,invisible,,,
+math-341,math,4,1,1,exact,True,False,visible,,44,not checked
+math-343,math,8,1,3,clear miss (after),True,False,visible,,,
+math-350,math,3,1,1,exact,True,True,visible,,,
+math-358,math,5,3,2,within one,True,False,visible,,,
+math-360,math,5,2,0,clear miss (before),True,False,visible,,252,not checked
+math-362,math,7,4,3,within one,True,False,visible,,7290,correct (SymPy)
+math-365,math,5,1,1,exact,True,False,visible,,,
+math-366,math,3,0,1,within one,True,False,visible,,12,incorrect (SymPy)
+math-367,math,4,1,3,clear miss (after),False,False,invisible,,,
+math-379,math,3,1,1,exact,True,True,visible,,1/3 18,not checked; not checked
+math-380,math,6,1,2,within one,False,False,invisible,,,
+math-394,math,9,0,4,clear miss (after),False,False,invisible,,,
+math-397,math,3,0,1,within one,True,False,visible,,660,correct (SymPy)
+math-400,math,7,5,2,clear miss (before),True,True,visible,,,
+math-408,math,6,3,0,clear miss (before),True,True,visible,,5 7,not checked; not checked
+math-414,math,13,6,2,clear miss (before),True,False,visible,,,
+math-419,math,5,1,1,exact,True,True,visible,,10,correct (SymPy)
+math-429,math,4,1,3,clear miss (after),True,False,visible,,,
+math-430,math,6,0,2,clear miss (after),False,False,invisible,,,
+math-435,math,3,0,1,within one,True,False,visible,,60 72,not checked; not checked
+math-436,math,9,6,4,clear miss (before),True,False,visible,,,
+math-444,math,10,5,2,clear miss (before),True,False,visible,,,
+math-446,math,5,3,3,exact,True,False,visible,,1680,not checked
+math-452,math,9,3,3,exact,True,False,visible,,,
+math-453,math,15,0,4,clear miss (after),False,False,invisible,,,
+math-455,math,11,1,2,within one,False,False,invisible,,,
+math-458,math,4,1,1,exact,True,True,visible,,,
+math-461,math,5,2,0,clear miss (before),True,False,visible,,,
+math-468,math,6,4,2,clear miss (before),True,False,visible,,,
+math-478,math,6,2,3,within one,True,False,visible,,,
+math-481,math,16,10,10,exact,True,True,visible,,5.0625,incorrect (SymPy)
+math-482,math,10,3,4,within one,False,False,invisible,,,
+math-483,math,5,3,3,exact,True,True,visible,,371251400,incorrect (SymPy)
+math-487,math,3,1,2,within one,True,False,visible,,2.5,not checked
+math-488,math,4,1,2,within one,False,False,invisible,,,
+math-490,math,5,1,2,within one,True,True,visible,,5,not checked
+math-493,math,15,0,5,clear miss (after),False,False,invisible,,118 1600 944 656 164 41,not checked; not checked; not checked; not checked; not checked; not checked
+math-497,math,8,3,2,within one,True,False,visible,,0,not checked
+math-498,math,3,0,2,clear miss (after),True,False,visible,,72900,not checked
+math-501,math,7,2,4,clear miss (after),False,False,invisible,,,
+math-520,math,11,3,5,clear miss (after),True,False,visible,,137,not checked
+math-533,math,6,0,0,exact,True,False,visible,,90,not checked
+math-537,math,4,1,2,within one,False,False,invisible,,,
+math-542,math,5,2,2,exact,True,True,visible,,4973,correct (SymPy)
+math-547,math,5,1,0,within one,False,False,invisible,,90,not checked
+math-556,math,8,2,1,within one,True,False,visible,,3 540,not checked; not checked
+math-561,math,5,1,1,exact,True,True,visible,,40 201600,correct (SymPy); correct (SymPy)
+math-565,math,5,0,1,within one,True,False,visible,,1/3,not checked
+math-583,math,6,2,1,within one,True,False,visible,,,
+math-597,math,5,4,2,clear miss (before),True,True,visible,,,
+math-620,math,6,3,4,within one,True,False,visible,,,
+math-624,math,4,1,1,exact,True,False,visible,,32 88,not checked; not checked
+math-626,math,6,0,1,within one,False,False,invisible,,,
+math-640,math,9,7,2,clear miss (before),True,False,visible,,,
+math-649,math,5,1,1,exact,False,False,invisible,,,
+math-688,math,8,0,2,clear miss (after),True,False,visible,,5/6,not checked
+math-692,math,9,4,5,within one,True,False,visible,,,
+math-697,math,5,0,1,within one,True,False,visible,,45 90,not checked; not checked
+math-744,math,2,0,1,within one,True,True,visible,,,
+math-774,math,8,4,4,exact,True,False,visible,,5/3,not checked
+math-791,math,7,3,3,exact,False,False,invisible,,,
+math-834,math,7,2,2,exact,True,False,visible,,,
+math-851,math,5,2,1,within one,True,True,visible,,64 6 16 4,not checked; not checked; not checked; not checked
+math-900,math,4,0,1,within one,False,False,invisible,,0.1,not checked
+math-913,math,3,1,1,exact,True,False,visible,,400 9 961 8 1936,not checked; not checked; not checked; not checked; not checked
+math-923,math,8,2,2,exact,True,True,visible,,18,correct (SymPy)
+math-938,math,9,6,4,clear miss (before),False,False,invisible,,,
+math-940,math,5,0,2,clear miss (after),True,False,visible,,,
+math-998,math,10,5,5,exact,True,False,visible,,8192,not checked
+olympiadbench-1,olympiadbench,5,3,1,clear miss (before),True,False,visible,,,
+olympiadbench-12,olympiadbench,6,4,1,clear miss (before),True,False,visible,,,
+olympiadbench-13,olympiadbench,16,9,2,clear miss (before),True,False,visible,,81,not checked
+olympiadbench-14,olympiadbench,18,12,6,clear miss (before),True,True,visible,,0.5 1/3,not checked; not checked
+olympiadbench-16,olympiadbench,5,4,1,clear miss (before),True,False,visible,,,
+olympiadbench-22,olympiadbench,7,5,3,clear miss (before),True,False,visible,,,
+olympiadbench-23,olympiadbench,6,1,1,exact,True,False,visible,,,
+olympiadbench-27,olympiadbench,18,1,10,clear miss (after),False,False,invisible,,5,not checked
+olympiadbench-33,olympiadbench,12,2,5,clear miss (after),False,False,invisible,,,
+olympiadbench-37,olympiadbench,10,7,4,clear miss (before),False,False,invisible,,,
+olympiadbench-39,olympiadbench,5,1,2,within one,True,False,visible,,,
+olympiadbench-40,olympiadbench,11,1,6,clear miss (after),False,False,invisible,,256,not checked
+olympiadbench-41,olympiadbench,6,2,2,exact,True,False,visible,,,
+olympiadbench-46,olympiadbench,5,4,1,clear miss (before),True,False,visible,,,
+olympiadbench-59,olympiadbench,6,2,0,clear miss (before),False,False,invisible,,,
+olympiadbench-62,olympiadbench,10,2,2,exact,True,False,visible,,45 6.75,not checked; not checked
+olympiadbench-63,olympiadbench,8,2,3,within one,False,False,invisible,,,
+olympiadbench-64,olympiadbench,5,3,3,exact,True,False,visible,,0.2387 13.8,not checked; not checked
+olympiadbench-70,olympiadbench,11,8,6,clear miss (before),False,False,invisible,,,
+olympiadbench-71,olympiadbench,11,6,5,within one,False,False,invisible,,,
+olympiadbench-73,olympiadbench,11,10,5,clear miss (before),True,False,visible,,,
+olympiadbench-75,olympiadbench,7,1,2,within one,False,False,invisible,,45,correct (SymPy)
+olympiadbench-80,olympiadbench,12,7,5,clear miss (before),True,False,visible,,1.164231,not checked
+olympiadbench-82,olympiadbench,10,8,3,clear miss (before),True,False,visible,,,
+olympiadbench-84,olympiadbench,24,17,16,within one,False,False,invisible,,,
+olympiadbench-91,olympiadbench,12,6,6,exact,True,False,visible,,,
+olympiadbench-93,olympiadbench,12,10,6,clear miss (before),True,False,visible,,,
+olympiadbench-95,olympiadbench,8,2,2,exact,True,False,visible,,,
+olympiadbench-97,olympiadbench,11,6,6,exact,True,False,visible,,,
+olympiadbench-101,olympiadbench,11,2,2,exact,True,False,visible,,,
+olympiadbench-103,olympiadbench,5,0,0,exact,True,False,visible,,400000,not checked
+olympiadbench-111,olympiadbench,10,6,6,exact,True,False,visible,,,
+olympiadbench-118,olympiadbench,11,8,2,clear miss (before),False,False,invisible,,,
+olympiadbench-119,olympiadbench,6,1,3,clear miss (after),True,False,visible,,,
+olympiadbench-120,olympiadbench,19,7,10,clear miss (after),True,False,visible,,,
+olympiadbench-122,olympiadbench,5,2,2,exact,False,False,invisible,,,
+olympiadbench-126,olympiadbench,9,2,3,within one,True,True,visible,,120,not checked
+olympiadbench-127,olympiadbench,7,2,1,within one,True,False,visible,,,
+olympiadbench-133,olympiadbench,22,0,15,clear miss (after),True,False,visible,,18,not checked
+olympiadbench-138,olympiadbench,16,7,11,clear miss (after),True,False,visible,,,
+olympiadbench-142,olympiadbench,5,2,1,within one,False,False,invisible,,,
+olympiadbench-143,olympiadbench,8,5,3,clear miss (before),True,False,visible,,,
+olympiadbench-145,olympiadbench,5,1,1,exact,False,False,invisible,,,
+olympiadbench-149,olympiadbench,5,1,1,exact,False,False,invisible,,,
+olympiadbench-150,olympiadbench,10,1,1,exact,True,True,visible,,,
+olympiadbench-153,olympiadbench,6,2,0,clear miss (before),True,True,visible,,,
+olympiadbench-157,olympiadbench,5,1,2,within one,True,False,visible,,1910,not checked
+olympiadbench-162,olympiadbench,8,3,2,within one,True,False,visible,,,
+olympiadbench-165,olympiadbench,6,2,2,exact,False,False,invisible,,,
+olympiadbench-173,olympiadbench,11,8,3,clear miss (before),False,False,invisible,,,
+olympiadbench-174,olympiadbench,6,4,4,exact,True,False,visible,,34,not checked
+olympiadbench-179,olympiadbench,11,2,2,exact,True,True,visible,,29,not checked
+olympiadbench-184,olympiadbench,6,2,2,exact,True,False,visible,,1011.5,not checked
+olympiadbench-188,olympiadbench,14,8,6,clear miss (before),True,False,visible,,2.569,not checked
+olympiadbench-189,olympiadbench,11,5,5,exact,True,False,visible,,,
+olympiadbench-191,olympiadbench,9,4,5,within one,True,False,visible,,,
+olympiadbench-193,olympiadbench,19,2,6,clear miss (after),True,False,visible,,8055,not checked
+olympiadbench-194,olympiadbench,4,3,3,exact,True,True,visible,,,
+olympiadbench-195,olympiadbench,7,3,2,within one,True,False,visible,,,
+olympiadbench-199,olympiadbench,13,6,6,exact,True,False,visible,,542,not checked
+olympiadbench-204,olympiadbench,7,4,4,exact,True,True,visible,,51,correct (SymPy)
+olympiadbench-208,olympiadbench,4,0,1,within one,False,False,invisible,,62541,not checked
+olympiadbench-209,olympiadbench,23,1,14,clear miss (after),False,False,invisible,,,
+olympiadbench-215,olympiadbench,5,3,2,within one,False,False,invisible,,,
+olympiadbench-220,olympiadbench,9,5,3,clear miss (before),True,True,visible,,,
+olympiadbench-223,olympiadbench,5,0,1,within one,False,False,invisible,,,
+olympiadbench-224,olympiadbench,7,2,2,exact,True,False,visible,,4,not checked
+olympiadbench-225,olympiadbench,7,4,2,clear miss (before),False,False,invisible,,,
+olympiadbench-226,olympiadbench,8,5,2,clear miss (before),False,False,invisible,,,
+olympiadbench-227,olympiadbench,7,2,3,within one,False,False,invisible,,,
+olympiadbench-241,olympiadbench,10,8,5,clear miss (before),True,True,visible,,,
+olympiadbench-244,olympiadbench,20,13,13,exact,True,True,visible,,,
+olympiadbench-245,olympiadbench,6,4,2,clear miss (before),True,True,visible,,,
+olympiadbench-247,olympiadbench,4,2,2,exact,True,True,visible,,2.625,incorrect (SymPy)
+olympiadbench-248,olympiadbench,5,0,1,within one,False,False,invisible,,,
+olympiadbench-249,olympiadbench,14,8,3,clear miss (before),True,False,visible,,,
+olympiadbench-256,olympiadbench,14,6,6,exact,False,False,invisible,,,
+olympiadbench-265,olympiadbench,18,3,8,clear miss (after),True,False,visible,,,
+olympiadbench-266,olympiadbench,20,2,11,clear miss (after),False,False,invisible,,4,not checked
+olympiadbench-277,olympiadbench,8,4,2,clear miss (before),False,False,invisible,,,
+olympiadbench-281,olympiadbench,9,2,1,within one,True,False,visible,,,
+olympiadbench-282,olympiadbench,21,6,7,within one,True,True,visible,,1/12,not checked
+olympiadbench-287,olympiadbench,14,1,5,clear miss (after),False,False,invisible,,,
+olympiadbench-288,olympiadbench,13,3,0,clear miss (before),False,True,visible,,,
+olympiadbench-294,olympiadbench,8,2,2,exact,True,False,visible,,,
+olympiadbench-297,olympiadbench,10,3,3,exact,True,False,visible,,13,not checked
+olympiadbench-298,olympiadbench,6,1,3,clear miss (after),False,False,invisible,,,
+olympiadbench-308,olympiadbench,12,0,2,clear miss (after),True,False,visible,,31,not checked
+olympiadbench-310,olympiadbench,8,0,2,clear miss (after),True,False,visible,,,
+olympiadbench-317,olympiadbench,10,5,3,clear miss (before),True,False,visible,,,
+olympiadbench-318,olympiadbench,12,10,3,clear miss (before),True,False,visible,,0.5,not checked
+olympiadbench-323,olympiadbench,6,2,1,within one,False,False,invisible,,,
+olympiadbench-324,olympiadbench,4,1,1,exact,True,False,visible,,565,not checked
+olympiadbench-327,olympiadbench,8,7,2,clear miss (before),False,False,invisible,,,
+olympiadbench-332,olympiadbench,4,1,2,within one,True,True,visible,,,
+olympiadbench-333,olympiadbench,7,1,2,within one,False,False,invisible,,11 2001 12 2002,not checked; not checked; not checked; not checked
+olympiadbench-338,olympiadbench,27,15,10,clear miss (before),True,False,visible,,1224,not checked
+olympiadbench-340,olympiadbench,9,0,2,clear miss (after),True,False,visible,,5,not checked
+olympiadbench-341,olympiadbench,5,1,1,exact,True,True,visible,,,
+olympiadbench-343,olympiadbench,9,2,1,within one,True,False,visible,,1.5,not checked
+olympiadbench-350,olympiadbench,5,1,1,exact,False,False,invisible,,,
+olympiadbench-358,olympiadbench,9,1,5,clear miss (after),False,False,invisible,,361 400 441 760 840 798,not checked; not checked; not checked; not checked; not checked; not checked
+olympiadbench-360,olympiadbench,2,1,0,within one,True,False,visible,,,
+olympiadbench-362,olympiadbench,8,1,2,within one,True,False,visible,,,
+olympiadbench-365,olympiadbench,14,10,10,exact,True,True,visible,,9961472,correct (SymPy)
+olympiadbench-366,olympiadbench,13,9,9,exact,True,False,visible,,,
+olympiadbench-367,olympiadbench,10,9,3,clear miss (before),False,False,invisible,,,
+olympiadbench-379,olympiadbench,6,5,1,clear miss (before),False,False,invisible,,,
+olympiadbench-380,olympiadbench,6,0,2,clear miss (after),False,False,invisible,,,
+olympiadbench-394,olympiadbench,4,2,2,exact,True,False,visible,,,
+olympiadbench-397,olympiadbench,8,3,3,exact,True,True,visible,,,
+olympiadbench-400,olympiadbench,15,2,4,clear miss (after),False,False,invisible,,27,correct (SymPy)
+olympiadbench-408,olympiadbench,9,2,5,clear miss (after),True,False,visible,,,
+olympiadbench-414,olympiadbench,6,3,2,within one,True,True,visible,,,
+olympiadbench-419,olympiadbench,9,6,0,clear miss (before),True,True,visible,,1024,correct (SymPy)
+olympiadbench-429,olympiadbench,8,1,2,within one,False,False,invisible,,,
+olympiadbench-430,olympiadbench,6,4,1,clear miss (before),True,False,visible,,30/41 0.732,not checked; not checked
+olympiadbench-435,olympiadbench,7,4,3,within one,True,False,visible,,4,not checked
+olympiadbench-436,olympiadbench,6,2,4,clear miss (after),True,True,visible,,1.5,not checked
+olympiadbench-444,olympiadbench,9,7,5,clear miss (before),False,False,invisible,,,
+olympiadbench-446,olympiadbench,6,3,1,clear miss (before),True,False,visible,,,
+olympiadbench-452,olympiadbench,8,5,4,within one,True,True,visible,,,
+olympiadbench-453,olympiadbench,5,2,1,within one,True,True,visible,,49,correct (SymPy)
+olympiadbench-455,olympiadbench,7,1,3,clear miss (after),False,False,invisible,,,
+olympiadbench-458,olympiadbench,13,9,4,clear miss (before),False,False,invisible,,,
+olympiadbench-461,olympiadbench,8,4,2,clear miss (before),False,False,invisible,5,5,not checked
+olympiadbench-468,olympiadbench,13,4,5,within one,False,False,invisible,,731,not checked
+olympiadbench-478,olympiadbench,9,6,0,clear miss (before),True,False,visible,,5,not checked
+olympiadbench-481,olympiadbench,10,8,6,clear miss (before),True,False,visible,,117.5,not checked
+olympiadbench-482,olympiadbench,7,3,3,exact,True,False,visible,,,
+olympiadbench-483,olympiadbench,7,2,3,within one,False,False,invisible,,,
+olympiadbench-487,olympiadbench,10,5,2,clear miss (before),True,False,visible,,36,not checked
+olympiadbench-488,olympiadbench,12,1,0,within one,False,False,invisible,,,
+olympiadbench-490,olympiadbench,5,2,2,exact,True,False,visible,,,
+olympiadbench-493,olympiadbench,11,7,4,clear miss (before),True,False,visible,,,
+olympiadbench-497,olympiadbench,10,5,5,exact,False,False,invisible,,,
+olympiadbench-498,olympiadbench,8,5,1,clear miss (before),True,False,visible,,,
+olympiadbench-534,olympiadbench,9,4,3,within one,True,False,visible,,,
+olympiadbench-545,olympiadbench,4,2,1,within one,True,False,visible,,150,not checked
+olympiadbench-561,olympiadbench,6,1,3,clear miss (after),True,False,visible,,,
+olympiadbench-564,olympiadbench,4,2,2,exact,False,False,invisible,,,
+olympiadbench-565,olympiadbench,12,8,6,clear miss (before),True,False,visible,,1.129,not checked
+olympiadbench-583,olympiadbench,12,9,4,clear miss (before),True,False,visible,,87616 8092 79524,not checked; not checked; not checked
+olympiadbench-587,olympiadbench,8,2,2,exact,True,True,visible,,100/71,correct (SymPy)
+olympiadbench-593,olympiadbench,6,3,2,within one,True,True,visible,,1031,correct (SymPy)
+olympiadbench-601,olympiadbench,11,7,5,clear miss (before),True,True,visible,,,
+olympiadbench-603,olympiadbench,10,3,1,clear miss (before),True,False,visible,,0.5,not checked
+olympiadbench-611,olympiadbench,10,1,4,clear miss (after),True,True,visible,,19,not checked
+olympiadbench-617,olympiadbench,8,7,3,clear miss (before),True,False,visible,,,
+olympiadbench-624,olympiadbench,8,3,3,exact,True,True,visible,,,
+olympiadbench-635,olympiadbench,6,2,3,within one,False,False,invisible,,,
+olympiadbench-650,olympiadbench,10,1,0,within one,True,False,visible,,,
+olympiadbench-655,olympiadbench,11,5,4,within one,False,False,invisible,,,
+olympiadbench-664,olympiadbench,5,0,1,within one,False,False,invisible,,,
+olympiadbench-673,olympiadbench,11,5,6,within one,True,False,visible,,,
+olympiadbench-688,olympiadbench,5,0,0,exact,False,False,invisible,,,
+olympiadbench-696,olympiadbench,7,1,3,clear miss (after),False,False,invisible,,,
+olympiadbench-700,olympiadbench,9,2,3,within one,False,False,invisible,,,
+olympiadbench-723,olympiadbench,8,7,0,clear miss (before),True,False,visible,,,
+olympiadbench-736,olympiadbench,8,0,0,exact,True,True,visible,,,
+olympiadbench-737,olympiadbench,9,6,1,clear miss (before),True,False,visible,,,
+olympiadbench-749,olympiadbench,16,9,9,exact,True,True,visible,,2.25,correct (SymPy)
+olympiadbench-771,olympiadbench,7,1,1,exact,True,False,visible,,4,not checked
+olympiadbench-791,olympiadbench,7,1,1,exact,True,False,visible,,,
+olympiadbench-794,olympiadbench,6,4,1,clear miss (before),True,True,visible,,,
+olympiadbench-801,olympiadbench,12,9,7,clear miss (before),True,True,visible,,,
+olympiadbench-810,olympiadbench,5,1,2,within one,False,False,invisible,,,
+olympiadbench-817,olympiadbench,10,5,5,exact,False,False,invisible,,,
+olympiadbench-834,olympiadbench,5,3,0,clear miss (before),True,False,visible,,,
+olympiadbench-856,olympiadbench,8,2,2,exact,True,False,visible,,0.25,not checked
+olympiadbench-860,olympiadbench,7,5,3,clear miss (before),True,False,visible,,,
+olympiadbench-866,olympiadbench,16,1,5,clear miss (after),False,False,invisible,,,
+olympiadbench-876,olympiadbench,17,6,9,clear miss (after),True,True,visible,,,
+olympiadbench-881,olympiadbench,5,2,1,within one,False,False,invisible,,,
+olympiadbench-891,olympiadbench,14,4,4,exact,True,True,visible,,1.056519 1.129730711,incorrect (SymPy); incorrect (SymPy)
+olympiadbench-900,olympiadbench,5,0,2,clear miss (after),True,False,visible,,,
+olympiadbench-903,olympiadbench,4,2,2,exact,True,False,visible,,1020 1320,not checked; not checked
+olympiadbench-911,olympiadbench,16,12,7,clear miss (before),False,False,invisible,,,
+olympiadbench-915,olympiadbench,10,2,3,within one,False,False,invisible,,,
+olympiadbench-920,olympiadbench,8,5,3,clear miss (before),False,False,invisible,,,
+olympiadbench-921,olympiadbench,9,4,4,exact,True,False,visible,,15 20,not checked; not checked
+olympiadbench-938,olympiadbench,15,5,4,within one,True,False,visible,,,
+olympiadbench-939,olympiadbench,8,1,4,clear miss (after),False,False,invisible,,,
+olympiadbench-940,olympiadbench,10,1,1,exact,True,False,visible,,,
+olympiadbench-967,olympiadbench,11,3,4,within one,False,False,invisible,,,
+olympiadbench-970,olympiadbench,7,3,1,clear miss (before),True,False,visible,,,
+olympiadbench-984,olympiadbench,8,2,3,within one,False,False,invisible,,,
+olympiadbench-988,olympiadbench,3,2,0,clear miss (before),True,False,visible,,81 144 225,not checked; not checked; not checked
+olympiadbench-998,olympiadbench,8,2,2,exact,True,True,visible,,68,incorrect (SymPy)
+omnimath-1,omnimath,12,7,7,exact,True,False,visible,,,
+omnimath-12,omnimath,6,2,1,within one,False,False,invisible,,,
+omnimath-13,omnimath,7,2,3,within one,False,False,invisible,,,
+omnimath-14,omnimath,10,3,3,exact,True,True,visible,,,
+omnimath-16,omnimath,23,0,5,clear miss (after),True,False,visible,,65,not checked
+omnimath-22,omnimath,12,2,7,clear miss (after),False,False,invisible,,,
+omnimath-23,omnimath,5,1,0,within one,True,False,visible,,,
+omnimath-27,omnimath,7,3,4,within one,True,False,visible,,,
+omnimath-33,omnimath,6,4,2,clear miss (before),False,False,invisible,,,
+omnimath-37,omnimath,4,1,1,exact,True,True,visible,,14,correct (SymPy)
+omnimath-39,omnimath,6,1,0,within one,True,True,visible,,,
+omnimath-40,omnimath,11,1,5,clear miss (after),False,False,invisible,,,
+omnimath-41,omnimath,11,2,2,exact,True,False,visible,,6,not checked
+omnimath-46,omnimath,12,4,6,clear miss (after),True,False,visible,,18,not checked
+omnimath-59,omnimath,9,6,5,within one,False,True,visible,,,
+omnimath-62,omnimath,6,1,3,clear miss (after),False,False,invisible,,,
+omnimath-63,omnimath,5,2,1,within one,False,False,invisible,,,
+omnimath-64,omnimath,6,2,2,exact,True,True,visible,,123421,incorrect (SymPy)
+omnimath-70,omnimath,7,4,3,within one,True,False,visible,,,
+omnimath-71,omnimath,6,3,3,exact,False,False,invisible,,,
+omnimath-73,omnimath,10,2,5,clear miss (after),True,False,visible,,,
+omnimath-75,omnimath,7,2,2,exact,True,False,visible,,6,not checked
+omnimath-80,omnimath,8,4,4,exact,True,False,visible,,,
+omnimath-82,omnimath,8,0,4,clear miss (after),True,False,visible,,,
+omnimath-84,omnimath,6,4,3,within one,True,False,visible,,2,not checked
+omnimath-91,omnimath,9,3,4,within one,False,False,invisible,,,
+omnimath-93,omnimath,11,3,3,exact,True,False,visible,,1450,not checked
+omnimath-95,omnimath,7,3,4,within one,True,False,visible,,15 20 16,not checked; not checked; not checked
+omnimath-97,omnimath,9,2,3,within one,False,False,invisible,,35 34,not checked; not checked
+omnimath-101,omnimath,8,1,4,clear miss (after),False,False,invisible,,65,not checked
+omnimath-103,omnimath,14,2,6,clear miss (after),True,True,visible,,,
+omnimath-111,omnimath,12,9,2,clear miss (before),False,False,invisible,,3 4,not checked; not checked
+omnimath-118,omnimath,4,2,0,clear miss (before),False,False,invisible,,,
+omnimath-119,omnimath,10,1,1,exact,True,False,visible,,,
+omnimath-120,omnimath,6,0,0,exact,True,True,visible,,1999,correct (SymPy)
+omnimath-122,omnimath,7,5,2,clear miss (before),True,True,visible,,,
+omnimath-126,omnimath,6,1,2,within one,False,True,visible,,,
+omnimath-127,omnimath,13,3,6,clear miss (after),False,False,invisible,,,
+omnimath-133,omnimath,11,5,6,within one,True,False,visible,,,
+omnimath-138,omnimath,6,2,2,exact,False,False,invisible,,,
+omnimath-142,omnimath,11,0,0,exact,True,True,visible,,,
+omnimath-143,omnimath,11,1,2,within one,True,False,visible,,180,not checked
+omnimath-145,omnimath,5,1,1,exact,True,True,visible,,9 14109 1281 427 61,not checked; not checked; not checked; not checked; not checked
+omnimath-149,omnimath,7,3,2,within one,False,False,invisible,,,
+omnimath-150,omnimath,13,8,8,exact,True,True,visible,,,
+omnimath-153,omnimath,10,1,3,clear miss (after),False,False,invisible,,,
+omnimath-157,omnimath,11,5,5,exact,False,False,invisible,,,
+omnimath-162,omnimath,9,6,5,within one,True,False,visible,,,
+omnimath-165,omnimath,3,2,1,within one,True,False,visible,,1452,correct (SymPy)
+omnimath-173,omnimath,5,3,2,within one,False,False,invisible,,,
+omnimath-174,omnimath,30,20,28,clear miss (after),True,True,visible,,,
+omnimath-179,omnimath,7,1,3,clear miss (after),True,False,visible,,,
+omnimath-184,omnimath,6,0,3,clear miss (after),False,False,invisible,,,
+omnimath-188,omnimath,15,2,2,exact,True,False,visible,,,
+omnimath-189,omnimath,4,1,1,exact,True,True,visible,,,
+omnimath-191,omnimath,16,5,8,clear miss (after),False,False,invisible,,5,not checked
+omnimath-193,omnimath,5,1,1,exact,False,False,invisible,,,
+omnimath-194,omnimath,5,3,0,clear miss (before),False,False,invisible,,,
+omnimath-195,omnimath,8,2,1,within one,True,False,visible,,,
+omnimath-199,omnimath,4,2,1,within one,True,False,visible,,,
+omnimath-204,omnimath,3,1,2,within one,False,False,invisible,,,
+omnimath-208,omnimath,9,4,0,clear miss (before),True,False,visible,,81,not checked
+omnimath-209,omnimath,7,1,3,clear miss (after),False,False,invisible,,0.5,not checked
+omnimath-215,omnimath,6,2,3,within one,False,True,visible,,,
+omnimath-220,omnimath,4,1,1,exact,True,True,visible,,9000,correct (SymPy)
+omnimath-223,omnimath,6,3,0,clear miss (before),False,False,invisible,,45,not checked
+omnimath-224,omnimath,8,2,0,clear miss (before),False,False,invisible,,,
+omnimath-225,omnimath,11,3,6,clear miss (after),True,False,visible,,,
+omnimath-226,omnimath,5,1,2,within one,False,False,invisible,,30,not checked
+omnimath-227,omnimath,9,2,5,clear miss (after),False,False,invisible,,2006,not checked
+omnimath-241,omnimath,5,2,3,within one,True,False,visible,,31415.9 30816.4 599.5,not checked; not checked; not checked
+omnimath-244,omnimath,4,1,2,within one,True,True,visible,,,
+omnimath-245,omnimath,9,2,4,clear miss (after),False,False,invisible,,,
+omnimath-247,omnimath,14,1,3,clear miss (after),False,False,invisible,,1830 1770,correct (SymPy); correct (SymPy)
+omnimath-248,omnimath,10,2,1,within one,False,False,invisible,,99,not checked
+omnimath-249,omnimath,12,1,5,clear miss (after),False,False,invisible,,,
+omnimath-256,omnimath,11,5,5,exact,True,True,visible,,,
+omnimath-265,omnimath,13,5,4,within one,True,False,visible,,,
+omnimath-266,omnimath,10,5,5,exact,False,False,invisible,,,
+omnimath-277,omnimath,7,1,0,within one,False,False,invisible,,,
+omnimath-281,omnimath,9,5,2,clear miss (before),True,False,visible,,,
+omnimath-282,omnimath,7,0,0,exact,True,True,visible,,2030100,incorrect (SymPy)
+omnimath-287,omnimath,4,0,0,exact,True,True,visible,,,
+omnimath-288,omnimath,13,3,8,clear miss (after),False,False,invisible,,4046/3,not checked
+omnimath-294,omnimath,8,1,2,within one,False,False,invisible,,,
+omnimath-297,omnimath,8,5,1,clear miss (before),True,True,visible,,,
+omnimath-298,omnimath,10,1,3,clear miss (after),False,False,invisible,,,
+omnimath-308,omnimath,3,1,1,exact,True,True,visible,,491091,incorrect (SymPy)
+omnimath-310,omnimath,9,5,5,exact,True,False,visible,,8,not checked
+omnimath-317,omnimath,8,0,3,clear miss (after),False,False,invisible,,2.5 0.9375,not checked; correct (SymPy)
+omnimath-318,omnimath,18,5,5,exact,False,False,invisible,,,
+omnimath-323,omnimath,4,2,2,exact,True,False,visible,,18,not checked
+omnimath-324,omnimath,8,2,3,within one,False,False,invisible,,,
+omnimath-327,omnimath,9,0,2,clear miss (after),True,False,visible,,60 61,not checked; not checked
+omnimath-332,omnimath,5,1,1,exact,True,False,visible,,,
+omnimath-333,omnimath,8,3,3,exact,False,False,invisible,,,
+omnimath-338,omnimath,6,2,2,exact,False,False,invisible,,,
+omnimath-340,omnimath,15,2,5,clear miss (after),True,False,visible,,1/3,incorrect (SymPy)
+omnimath-341,omnimath,15,5,5,exact,True,True,visible,,2007,incorrect (SymPy)
+omnimath-343,omnimath,7,3,1,clear miss (before),True,False,visible,,,
+omnimath-350,omnimath,9,3,4,within one,True,False,visible,,,
+omnimath-358,omnimath,6,2,1,within one,False,False,invisible,,,
+omnimath-360,omnimath,10,6,6,exact,True,False,visible,,,
+omnimath-362,omnimath,10,1,4,clear miss (after),True,False,visible,,1.75,not checked
+omnimath-365,omnimath,10,2,4,clear miss (after),False,False,invisible,,,
+omnimath-366,omnimath,6,3,2,within one,True,False,visible,,,
+omnimath-367,omnimath,3,1,1,exact,True,False,visible,,,
+omnimath-379,omnimath,11,2,2,exact,True,False,visible,,,
+omnimath-380,omnimath,4,1,1,exact,False,False,invisible,,,
+omnimath-394,omnimath,6,2,2,exact,True,False,visible,,,
+omnimath-397,omnimath,9,4,1,clear miss (before),False,False,invisible,,,
+omnimath-400,omnimath,6,3,3,exact,True,False,visible,,4,not checked
+omnimath-408,omnimath,7,1,2,within one,True,False,visible,,,
+omnimath-414,omnimath,5,2,1,within one,False,False,invisible,,,
+omnimath-419,omnimath,9,1,4,clear miss (after),False,False,invisible,,,
+omnimath-429,omnimath,8,2,3,within one,True,False,visible,,,
+omnimath-430,omnimath,7,2,3,within one,False,False,invisible,,,
+omnimath-435,omnimath,6,4,2,clear miss (before),True,True,visible,,,
+omnimath-436,omnimath,4,2,2,exact,True,False,visible,,,
+omnimath-444,omnimath,5,0,1,within one,False,False,invisible,,,
+omnimath-446,omnimath,6,1,1,exact,True,False,visible,,26,not checked
+omnimath-452,omnimath,3,1,1,exact,True,True,visible,,,
+omnimath-453,omnimath,5,1,2,within one,True,True,visible,,,
+omnimath-455,omnimath,26,8,25,clear miss (after),True,False,visible,,12,correct (SymPy)
+omnimath-458,omnimath,13,6,6,exact,True,False,visible,,,
+omnimath-461,omnimath,6,1,2,within one,False,False,invisible,,,
+omnimath-468,omnimath,7,5,2,clear miss (before),False,False,invisible,,,
+omnimath-478,omnimath,8,2,1,within one,False,False,invisible,,,
+omnimath-481,omnimath,5,0,2,clear miss (after),True,False,visible,,,
+omnimath-482,omnimath,9,1,4,clear miss (after),False,False,invisible,,,
+omnimath-483,omnimath,12,3,6,clear miss (after),True,False,visible,,,
+omnimath-487,omnimath,4,0,0,exact,True,False,visible,,,
+omnimath-488,omnimath,8,1,1,exact,True,False,visible,,,
+omnimath-490,omnimath,7,5,4,within one,False,False,invisible,,0.5,not checked
+omnimath-493,omnimath,10,8,5,clear miss (before),False,True,visible,,,
+omnimath-497,omnimath,9,1,4,clear miss (after),False,False,invisible,,,
+omnimath-498,omnimath,6,0,4,clear miss (after),False,False,invisible,,151/1159 122/14881,incorrect (SymPy); incorrect (SymPy)
+omnimath-505,omnimath,4,0,1,within one,True,True,visible,,,
+omnimath-515,omnimath,3,1,1,exact,True,False,visible,,,
+omnimath-523,omnimath,8,0,3,clear miss (after),False,False,invisible,,,
+omnimath-533,omnimath,8,1,4,clear miss (after),False,False,invisible,,4,not checked
+omnimath-556,omnimath,7,4,2,clear miss (before),False,False,invisible,,,
+omnimath-560,omnimath,8,2,1,within one,False,False,invisible,,,
+omnimath-561,omnimath,17,3,3,exact,True,False,visible,,3,not checked
+omnimath-573,omnimath,8,1,3,clear miss (after),False,False,invisible,,,
+omnimath-582,omnimath,8,4,4,exact,False,False,invisible,,,
+omnimath-583,omnimath,6,1,2,within one,True,False,visible,,,
+omnimath-587,omnimath,10,7,7,exact,True,True,visible,,124 128 243,incorrect (SymPy); incorrect (SymPy); correct (SymPy)
+omnimath-593,omnimath,11,3,6,clear miss (after),False,False,invisible,,,
+omnimath-597,omnimath,7,0,0,exact,True,False,visible,,6 5,not checked; not checked
+omnimath-603,omnimath,5,4,1,clear miss (before),True,True,visible,,,
+omnimath-610,omnimath,6,0,1,within one,False,False,invisible,,8,not checked
+omnimath-611,omnimath,6,0,0,exact,True,False,visible,,6 5,not checked; not checked
+omnimath-617,omnimath,10,3,2,within one,False,False,invisible,,,
+omnimath-620,omnimath,9,3,3,exact,False,False,invisible,,,
+omnimath-626,omnimath,7,2,3,within one,True,True,visible,,,
+omnimath-633,omnimath,13,9,6,clear miss (before),False,False,invisible,,,
+omnimath-650,omnimath,12,4,2,clear miss (before),False,False,invisible,,0.5,not checked
+omnimath-655,omnimath,9,5,2,clear miss (before),False,False,invisible,,,
+omnimath-664,omnimath,7,2,2,exact,True,False,visible,,,
+omnimath-672,omnimath,11,6,1,clear miss (before),True,True,visible,,32,not checked
+omnimath-673,omnimath,6,4,2,clear miss (before),True,True,visible,,,
+omnimath-684,omnimath,10,4,3,within one,True,False,visible,,,
+omnimath-700,omnimath,8,2,1,within one,False,False,invisible,,,
+omnimath-707,omnimath,5,2,0,clear miss (before),True,True,visible,,22 33 44 55,not checked; not checked; not checked; not checked
+omnimath-714,omnimath,6,4,1,clear miss (before),False,False,invisible,,,
+omnimath-722,omnimath,9,4,3,within one,False,False,invisible,,,
+omnimath-723,omnimath,6,4,4,exact,True,False,visible,,3.14159 624.82,not checked; not checked
+omnimath-736,omnimath,7,0,1,within one,False,False,invisible,,,
+omnimath-770,omnimath,6,4,2,clear miss (before),True,False,visible,,,
+omnimath-771,omnimath,18,16,6,clear miss (before),True,True,visible,,,
+omnimath-773,omnimath,17,13,11,clear miss (before),True,False,visible,,,
+omnimath-774,omnimath,8,3,1,clear miss (before),False,False,invisible,,,
+omnimath-794,omnimath,5,2,2,exact,True,False,visible,,,
+omnimath-801,omnimath,4,0,1,within one,False,False,invisible,,50001,not checked
+omnimath-802,omnimath,5,1,1,exact,True,False,visible,,,
+omnimath-807,omnimath,8,4,3,within one,False,False,invisible,,,
+omnimath-812,omnimath,8,5,3,clear miss (before),True,False,visible,,,
+omnimath-817,omnimath,6,4,3,within one,True,False,visible,,5/49,not checked
+omnimath-821,omnimath,5,1,1,exact,True,True,visible,,,
+omnimath-822,omnimath,10,1,2,within one,False,False,invisible,,,
+omnimath-825,omnimath,7,4,2,clear miss (before),False,False,invisible,,,
+omnimath-833,omnimath,5,1,1,exact,True,True,visible,,1936 2025,correct (SymPy); correct (SymPy)
+omnimath-844,omnimath,5,1,1,exact,False,False,invisible,,,
+omnimath-847,omnimath,5,1,1,exact,True,True,visible,,,
+omnimath-849,omnimath,6,1,2,within one,True,False,visible,,,
+omnimath-851,omnimath,6,2,3,within one,True,False,visible,,,
+omnimath-860,omnimath,7,2,2,exact,True,False,visible,,,
+omnimath-862,omnimath,8,2,3,within one,False,False,invisible,,,
+omnimath-864,omnimath,5,1,2,within one,False,False,invisible,,,
+omnimath-868,omnimath,7,3,2,within one,False,False,invisible,,,
+omnimath-876,omnimath,10,6,2,clear miss (before),True,False,visible,,,
+omnimath-884,omnimath,7,1,1,exact,True,False,visible,,,
+omnimath-886,omnimath,14,2,6,clear miss (after),True,True,visible,,4.5 8 3.5 6 2.5 1.5 0.5 189 9 7,not checked; not checked; not checked; not checked; not checked; not checked; not checked; not checked; not checked; not checked
+omnimath-888,omnimath,16,14,7,clear miss (before),True,True,visible,,256 18.75,not checked; not checked
+omnimath-891,omnimath,5,2,1,within one,True,False,visible,,,
+omnimath-893,omnimath,6,2,3,within one,True,False,visible,,,
+omnimath-904,omnimath,15,7,7,exact,True,True,visible,,55,correct (SymPy)
+omnimath-911,omnimath,6,2,2,exact,True,False,visible,,60,not checked
+omnimath-913,omnimath,6,4,2,clear miss (before),False,False,invisible,,,
+omnimath-920,omnimath,5,1,1,exact,True,True,visible,,,
+omnimath-921,omnimath,6,0,0,exact,True,False,visible,,0.04,not checked
+omnimath-923,omnimath,7,3,3,exact,True,True,visible,,,
+omnimath-931,omnimath,9,6,3,clear miss (before),True,False,visible,,,
+omnimath-934,omnimath,8,5,2,clear miss (before),True,False,visible,,,
+omnimath-938,omnimath,10,5,5,exact,False,False,invisible,,,
+omnimath-939,omnimath,6,4,1,clear miss (before),False,False,invisible,,,
+omnimath-952,omnimath,17,0,7,clear miss (after),True,False,visible,,17 15 32 147 51,not checked; not checked; not checked; not checked; not checked
+omnimath-960,omnimath,7,4,1,clear miss (before),True,False,visible,,,
+omnimath-967,omnimath,6,1,2,within one,True,False,visible,,,
+omnimath-971,omnimath,10,6,4,clear miss (before),False,False,invisible,,,
+omnimath-980,omnimath,4,2,1,within one,False,False,invisible,,,
+omnimath-988,omnimath,8,4,1,clear miss (before),True,False,visible,,,
+omnimath-998,omnimath,8,6,3,clear miss (before),True,False,visible,,,

@@ -1,0 +1,239 @@
+control,method,setting,group,metric,value,low,high,interval_type,n
+random network,(f'),,gsm8k,exact,61.4,58.5,63.3,seed range,207
+random network,(f'),,gsm8k,within_one,83.0,81.2,84.5,seed range,207
+random network,(f'),,math,exact,42.8,39.5,44.3,seed range,167
+random network,(f'),,math,within_one,72.0,70.1,73.7,seed range,167
+random network,(f'),,olympiadbench,exact,32.4,30.7,35.4,seed range,189
+random network,(f'),,olympiadbench,within_one,58.3,57.1,59.8,seed range,189
+random network,(f'),,omnimath,exact,35.3,33.2,36.9,seed range,214
+random network,(f'),,omnimath,within_one,64.4,63.1,65.9,seed range,214
+random network,(f'),,pooled,exact,43.2,42.2,44.3,seed range,777
+random network,(f'),,pooled,within_one,69.5,68.9,70.1,seed range,777
+random network,(f'),,invisible,exact,18.4,17.5,19.7,seed range,223
+random network,(f'),,invisible,within_one,58.1,56.1,59.6,seed range,223
+random network,(f'),,visible,exact,53.2,52.2,54.3,seed range,554
+random network,(f'),,visible,within_one,74.1,73.5,74.9,seed range,554
+random network,"probe alone, trained weights",mid_last,gsm8k,exact,48.0,43.5,50.7,seed range,207
+random network,"probe alone, trained weights",mid_last,gsm8k,within_one,73.5,70.5,74.9,seed range,207
+random network,"probe alone, trained weights",mid_last,math,exact,39.0,36.5,41.9,seed range,167
+random network,"probe alone, trained weights",mid_last,math,within_one,71.0,69.5,72.5,seed range,167
+random network,"probe alone, trained weights",mid_last,olympiadbench,exact,33.9,31.2,36.5,seed range,189
+random network,"probe alone, trained weights",mid_last,olympiadbench,within_one,58.6,56.1,61.4,seed range,189
+random network,"probe alone, trained weights",mid_last,omnimath,exact,40.4,37.9,45.8,seed range,214
+random network,"probe alone, trained weights",mid_last,omnimath,within_one,68.6,65.9,71.0,seed range,214
+random network,"probe alone, trained weights",mid_last,pooled,exact,40.5,39.1,42.2,seed range,777
+random network,"probe alone, trained weights",mid_last,pooled,within_one,68.0,67.2,69.0,seed range,777
+random network,"probe alone, trained weights",mid_last,invisible,exact,35.9,34.5,38.6,seed range,223
+random network,"probe alone, trained weights",mid_last,invisible,within_one,63.2,61.9,65.5,seed range,223
+random network,"probe alone, trained weights",mid_last,visible,exact,42.4,40.8,44.6,seed range,554
+random network,"probe alone, trained weights",mid_last,visible,within_one,69.9,69.1,70.6,seed range,554
+random network,"(f') + probe, trained weights",mid_last,gsm8k,exact,61.6,59.4,64.3,seed range,207
+random network,"(f') + probe, trained weights",mid_last,gsm8k,within_one,82.1,80.2,83.6,seed range,207
+random network,"(f') + probe, trained weights",mid_last,math,exact,49.9,48.5,51.5,seed range,167
+random network,"(f') + probe, trained weights",mid_last,math,within_one,76.3,73.1,78.4,seed range,167
+random network,"(f') + probe, trained weights",mid_last,olympiadbench,exact,36.4,35.4,38.1,seed range,189
+random network,"(f') + probe, trained weights",mid_last,olympiadbench,within_one,60.4,58.7,61.9,seed range,189
+random network,"(f') + probe, trained weights",mid_last,omnimath,exact,42.6,39.3,46.7,seed range,214
+random network,"(f') + probe, trained weights",mid_last,omnimath,within_one,70.8,68.2,73.8,seed range,214
+random network,"(f') + probe, trained weights",mid_last,pooled,exact,47.7,46.6,48.6,seed range,777
+random network,"(f') + probe, trained weights",mid_last,pooled,within_one,72.5,71.4,73.6,seed range,777
+random network,"(f') + probe, trained weights",mid_last,invisible,exact,30.9,28.7,33.2,seed range,223
+random network,"(f') + probe, trained weights",mid_last,invisible,within_one,59.8,57.8,62.3,seed range,223
+random network,"(f') + probe, trained weights",mid_last,visible,exact,54.5,53.6,55.4,seed range,554
+random network,"(f') + probe, trained weights",mid_last,visible,within_one,77.6,76.2,78.5,seed range,554
+random network,"probe alone, trained weights",mid_mean,gsm8k,exact,52.7,47.3,55.6,seed range,207
+random network,"probe alone, trained weights",mid_mean,gsm8k,within_one,81.6,79.2,84.1,seed range,207
+random network,"probe alone, trained weights",mid_mean,math,exact,44.2,40.1,47.3,seed range,167
+random network,"probe alone, trained weights",mid_mean,math,within_one,72.6,69.5,74.9,seed range,167
+random network,"probe alone, trained weights",mid_mean,olympiadbench,exact,37.7,35.4,39.2,seed range,189
+random network,"probe alone, trained weights",mid_mean,olympiadbench,within_one,63.7,62.4,65.1,seed range,189
+random network,"probe alone, trained weights",mid_mean,omnimath,exact,42.6,41.1,44.4,seed range,214
+random network,"probe alone, trained weights",mid_mean,omnimath,within_one,69.5,67.8,72.0,seed range,214
+random network,"probe alone, trained weights",mid_mean,pooled,exact,44.4,42.3,45.8,seed range,777
+random network,"probe alone, trained weights",mid_mean,pooled,within_one,72.0,70.9,72.8,seed range,777
+random network,"probe alone, trained weights",mid_mean,invisible,exact,39.0,37.2,42.2,seed range,223
+random network,"probe alone, trained weights",mid_mean,invisible,within_one,66.7,64.6,67.7,seed range,223
+random network,"probe alone, trained weights",mid_mean,visible,exact,46.6,44.0,48.4,seed range,554
+random network,"probe alone, trained weights",mid_mean,visible,within_one,74.1,73.1,75.1,seed range,554
+random network,"(f') + probe, trained weights",mid_mean,gsm8k,exact,66.5,62.3,68.6,seed range,207
+random network,"(f') + probe, trained weights",mid_mean,gsm8k,within_one,83.5,81.6,85.5,seed range,207
+random network,"(f') + probe, trained weights",mid_mean,math,exact,53.8,51.5,55.7,seed range,167
+random network,"(f') + probe, trained weights",mid_mean,math,within_one,76.9,74.9,79.0,seed range,167
+random network,"(f') + probe, trained weights",mid_mean,olympiadbench,exact,41.3,39.7,42.3,seed range,189
+random network,"(f') + probe, trained weights",mid_mean,olympiadbench,within_one,63.1,61.4,64.0,seed range,189
+random network,"(f') + probe, trained weights",mid_mean,omnimath,exact,45.9,44.4,48.6,seed range,214
+random network,"(f') + probe, trained weights",mid_mean,omnimath,within_one,71.9,69.2,73.8,seed range,214
+random network,"(f') + probe, trained weights",mid_mean,pooled,exact,52.0,50.6,53.0,seed range,777
+random network,"(f') + probe, trained weights",mid_mean,pooled,within_one,73.9,73.2,74.5,seed range,777
+random network,"(f') + probe, trained weights",mid_mean,invisible,exact,34.1,31.8,36.3,seed range,223
+random network,"(f') + probe, trained weights",mid_mean,invisible,within_one,63.0,61.9,64.6,seed range,223
+random network,"(f') + probe, trained weights",mid_mean,visible,exact,59.1,57.8,60.1,seed range,554
+random network,"(f') + probe, trained weights",mid_mean,visible,within_one,78.3,77.4,79.2,seed range,554
+random network,"probe alone, trained weights",fin_last,gsm8k,exact,46.5,42.5,47.8,seed range,207
+random network,"probe alone, trained weights",fin_last,gsm8k,within_one,70.4,67.1,72.9,seed range,207
+random network,"probe alone, trained weights",fin_last,math,exact,39.1,35.9,41.3,seed range,167
+random network,"probe alone, trained weights",fin_last,math,within_one,67.8,66.5,70.7,seed range,167
+random network,"probe alone, trained weights",fin_last,olympiadbench,exact,31.4,28.0,33.9,seed range,189
+random network,"probe alone, trained weights",fin_last,olympiadbench,within_one,55.7,53.4,59.3,seed range,189
+random network,"probe alone, trained weights",fin_last,omnimath,exact,38.8,36.4,41.1,seed range,214
+random network,"probe alone, trained weights",fin_last,omnimath,within_one,64.9,62.1,66.4,seed range,214
+random network,"probe alone, trained weights",fin_last,pooled,exact,39.1,37.3,40.8,seed range,777
+random network,"probe alone, trained weights",fin_last,pooled,within_one,64.7,62.5,65.6,seed range,777
+random network,"probe alone, trained weights",fin_last,invisible,exact,34.3,30.0,35.4,seed range,223
+random network,"probe alone, trained weights",fin_last,invisible,within_one,61.9,58.7,64.1,seed range,223
+random network,"probe alone, trained weights",fin_last,visible,exact,41.1,40.1,43.5,seed range,554
+random network,"probe alone, trained weights",fin_last,visible,within_one,65.9,64.1,67.0,seed range,554
+random network,"(f') + probe, trained weights",fin_last,gsm8k,exact,61.4,58.0,63.3,seed range,207
+random network,"(f') + probe, trained weights",fin_last,gsm8k,within_one,79.3,77.8,80.7,seed range,207
+random network,"(f') + probe, trained weights",fin_last,math,exact,50.4,47.9,52.1,seed range,167
+random network,"(f') + probe, trained weights",fin_last,math,within_one,74.6,73.1,76.6,seed range,167
+random network,"(f') + probe, trained weights",fin_last,olympiadbench,exact,34.9,31.7,37.0,seed range,189
+random network,"(f') + probe, trained weights",fin_last,olympiadbench,within_one,58.3,56.1,59.8,seed range,189
+random network,"(f') + probe, trained weights",fin_last,omnimath,exact,42.9,40.7,45.3,seed range,214
+random network,"(f') + probe, trained weights",fin_last,omnimath,within_one,70.0,68.7,72.0,seed range,214
+random network,"(f') + probe, trained weights",fin_last,pooled,exact,47.5,45.6,49.0,seed range,777
+random network,"(f') + probe, trained weights",fin_last,pooled,within_one,70.6,69.9,71.6,seed range,777
+random network,"(f') + probe, trained weights",fin_last,invisible,exact,27.7,25.6,30.5,seed range,223
+random network,"(f') + probe, trained weights",fin_last,invisible,within_one,56.2,54.7,59.2,seed range,223
+random network,"(f') + probe, trained weights",fin_last,visible,exact,55.5,53.4,56.9,seed range,554
+random network,"(f') + probe, trained weights",fin_last,visible,within_one,76.4,75.5,77.6,seed range,554
+random network,"probe alone, trained weights",fin_mean,gsm8k,exact,42.4,40.6,44.9,seed range,207
+random network,"probe alone, trained weights",fin_mean,gsm8k,within_one,73.0,71.5,75.4,seed range,207
+random network,"probe alone, trained weights",fin_mean,math,exact,46.6,44.3,49.7,seed range,167
+random network,"probe alone, trained weights",fin_mean,math,within_one,70.0,67.7,71.3,seed range,167
+random network,"probe alone, trained weights",fin_mean,olympiadbench,exact,37.7,35.4,39.7,seed range,189
+random network,"probe alone, trained weights",fin_mean,olympiadbench,within_one,59.7,56.6,62.4,seed range,189
+random network,"probe alone, trained weights",fin_mean,omnimath,exact,40.3,37.4,43.0,seed range,214
+random network,"probe alone, trained weights",fin_mean,omnimath,within_one,68.3,66.4,70.1,seed range,214
+random network,"probe alone, trained weights",fin_mean,pooled,exact,41.6,40.0,42.7,seed range,777
+random network,"probe alone, trained weights",fin_mean,pooled,within_one,67.8,66.5,69.4,seed range,777
+random network,"probe alone, trained weights",fin_mean,invisible,exact,39.1,35.9,42.6,seed range,223
+random network,"probe alone, trained weights",fin_mean,invisible,within_one,64.8,62.8,68.2,seed range,223
+random network,"probe alone, trained weights",fin_mean,visible,exact,42.6,41.0,44.4,seed range,554
+random network,"probe alone, trained weights",fin_mean,visible,within_one,69.1,68.1,69.9,seed range,554
+random network,"(f') + probe, trained weights",fin_mean,gsm8k,exact,64.9,63.3,66.7,seed range,207
+random network,"(f') + probe, trained weights",fin_mean,gsm8k,within_one,81.5,80.2,83.1,seed range,207
+random network,"(f') + probe, trained weights",fin_mean,math,exact,51.7,50.3,54.5,seed range,167
+random network,"(f') + probe, trained weights",fin_mean,math,within_one,75.1,74.3,77.8,seed range,167
+random network,"(f') + probe, trained weights",fin_mean,olympiadbench,exact,38.8,37.0,40.2,seed range,189
+random network,"(f') + probe, trained weights",fin_mean,olympiadbench,within_one,58.5,57.1,59.3,seed range,189
+random network,"(f') + probe, trained weights",fin_mean,omnimath,exact,42.1,40.7,44.4,seed range,214
+random network,"(f') + probe, trained weights",fin_mean,omnimath,within_one,69.4,68.2,70.6,seed range,214
+random network,"(f') + probe, trained weights",fin_mean,pooled,exact,49.4,48.6,50.2,seed range,777
+random network,"(f') + probe, trained weights",fin_mean,pooled,within_one,71.2,70.8,71.8,seed range,777
+random network,"(f') + probe, trained weights",fin_mean,invisible,exact,29.7,26.9,32.7,seed range,223
+random network,"(f') + probe, trained weights",fin_mean,invisible,within_one,58.6,56.1,60.5,seed range,223
+random network,"(f') + probe, trained weights",fin_mean,visible,exact,57.4,56.3,58.3,seed range,554
+random network,"(f') + probe, trained weights",fin_mean,visible,within_one,76.3,75.1,77.4,seed range,554
+random network,"probe alone, random weights",mid_last,gsm8k,exact,25.5,22.2,28.5,seed range,207
+random network,"probe alone, random weights",mid_last,gsm8k,within_one,59.4,57.0,62.3,seed range,207
+random network,"probe alone, random weights",mid_last,math,exact,25.7,24.0,28.1,seed range,167
+random network,"probe alone, random weights",mid_last,math,within_one,61.9,59.3,65.3,seed range,167
+random network,"probe alone, random weights",mid_last,olympiadbench,exact,15.7,12.2,19.6,seed range,189
+random network,"probe alone, random weights",mid_last,olympiadbench,within_one,43.4,39.7,47.6,seed range,189
+random network,"probe alone, random weights",mid_last,omnimath,exact,23.5,22.0,25.7,seed range,214
+random network,"probe alone, random weights",mid_last,omnimath,within_one,57.6,54.2,60.7,seed range,214
+random network,"probe alone, random weights",mid_last,pooled,exact,22.6,21.1,25.1,seed range,777
+random network,"probe alone, random weights",mid_last,pooled,within_one,55.5,53.4,56.6,seed range,777
+random network,"probe alone, random weights",mid_last,invisible,exact,18.2,16.6,22.0,seed range,223
+random network,"probe alone, random weights",mid_last,invisible,within_one,61.8,59.6,64.1,seed range,223
+random network,"probe alone, random weights",mid_last,visible,exact,24.4,22.6,26.4,seed range,554
+random network,"probe alone, random weights",mid_last,visible,within_one,53.0,50.9,54.3,seed range,554
+random network,"(f') + probe, random weights",mid_last,gsm8k,exact,61.3,59.4,63.8,seed range,207
+random network,"(f') + probe, random weights",mid_last,gsm8k,within_one,82.6,80.7,84.5,seed range,207
+random network,"(f') + probe, random weights",mid_last,math,exact,42.8,39.5,44.3,seed range,167
+random network,"(f') + probe, random weights",mid_last,math,within_one,71.3,68.3,73.7,seed range,167
+random network,"(f') + probe, random weights",mid_last,olympiadbench,exact,33.3,30.7,36.5,seed range,189
+random network,"(f') + probe, random weights",mid_last,olympiadbench,within_one,58.6,57.1,60.3,seed range,189
+random network,"(f') + probe, random weights",mid_last,omnimath,exact,36.2,34.6,38.3,seed range,214
+random network,"(f') + probe, random weights",mid_last,omnimath,within_one,65.1,63.6,67.3,seed range,214
+random network,"(f') + probe, random weights",mid_last,pooled,exact,43.6,42.2,45.4,seed range,777
+random network,"(f') + probe, random weights",mid_last,pooled,within_one,69.5,68.6,70.4,seed range,777
+random network,"(f') + probe, random weights",mid_last,invisible,exact,18.8,17.0,20.6,seed range,223
+random network,"(f') + probe, random weights",mid_last,invisible,within_one,57.9,56.5,61.0,seed range,223
+random network,"(f') + probe, random weights",mid_last,visible,exact,53.6,51.8,55.4,seed range,554
+random network,"(f') + probe, random weights",mid_last,visible,within_one,74.2,73.1,75.6,seed range,554
+random network,"probe alone, random weights",mid_mean,gsm8k,exact,29.0,26.6,30.9,seed range,207
+random network,"probe alone, random weights",mid_mean,gsm8k,within_one,64.9,63.8,66.7,seed range,207
+random network,"probe alone, random weights",mid_mean,math,exact,29.0,26.9,29.9,seed range,167
+random network,"probe alone, random weights",mid_mean,math,within_one,65.5,64.1,67.7,seed range,167
+random network,"probe alone, random weights",mid_mean,olympiadbench,exact,18.5,16.9,20.1,seed range,189
+random network,"probe alone, random weights",mid_mean,olympiadbench,within_one,47.8,46.6,48.7,seed range,189
+random network,"probe alone, random weights",mid_mean,omnimath,exact,24.6,20.6,28.0,seed range,214
+random network,"probe alone, random weights",mid_mean,omnimath,within_one,61.4,59.8,63.1,seed range,214
+random network,"probe alone, random weights",mid_mean,pooled,exact,25.2,24.2,26.5,seed range,777
+random network,"probe alone, random weights",mid_mean,pooled,within_one,59.9,59.2,60.5,seed range,777
+random network,"probe alone, random weights",mid_mean,invisible,exact,25.4,23.3,27.8,seed range,223
+random network,"probe alone, random weights",mid_mean,invisible,within_one,62.7,61.4,64.1,seed range,223
+random network,"probe alone, random weights",mid_mean,visible,exact,25.1,23.6,26.2,seed range,554
+random network,"probe alone, random weights",mid_mean,visible,within_one,58.8,58.3,59.4,seed range,554
+random network,"(f') + probe, random weights",mid_mean,gsm8k,exact,61.7,59.4,64.3,seed range,207
+random network,"(f') + probe, random weights",mid_mean,gsm8k,within_one,83.0,81.2,84.5,seed range,207
+random network,"(f') + probe, random weights",mid_mean,math,exact,42.0,38.9,43.7,seed range,167
+random network,"(f') + probe, random weights",mid_mean,math,within_one,71.7,68.9,73.7,seed range,167
+random network,"(f') + probe, random weights",mid_mean,olympiadbench,exact,32.7,30.7,34.9,seed range,189
+random network,"(f') + probe, random weights",mid_mean,olympiadbench,within_one,57.6,56.1,58.7,seed range,189
+random network,"(f') + probe, random weights",mid_mean,omnimath,exact,35.7,33.6,36.9,seed range,214
+random network,"(f') + probe, random weights",mid_mean,omnimath,within_one,65.0,62.6,67.3,seed range,214
+random network,"(f') + probe, random weights",mid_mean,pooled,exact,43.3,42.7,44.5,seed range,777
+random network,"(f') + probe, random weights",mid_mean,pooled,within_one,69.4,68.7,70.7,seed range,777
+random network,"(f') + probe, random weights",mid_mean,invisible,exact,18.6,17.9,19.3,seed range,223
+random network,"(f') + probe, random weights",mid_mean,invisible,within_one,58.1,57.4,59.2,seed range,223
+random network,"(f') + probe, random weights",mid_mean,visible,exact,53.2,52.3,54.7,seed range,554
+random network,"(f') + probe, random weights",mid_mean,visible,within_one,74.0,73.1,75.6,seed range,554
+random network,"probe alone, random weights",fin_last,gsm8k,exact,26.6,24.6,29.0,seed range,207
+random network,"probe alone, random weights",fin_last,gsm8k,within_one,59.7,57.5,61.8,seed range,207
+random network,"probe alone, random weights",fin_last,math,exact,28.4,25.7,30.5,seed range,167
+random network,"probe alone, random weights",fin_last,math,within_one,61.6,56.3,65.3,seed range,167
+random network,"probe alone, random weights",fin_last,olympiadbench,exact,16.5,13.8,18.5,seed range,189
+random network,"probe alone, random weights",fin_last,olympiadbench,within_one,43.0,40.2,45.0,seed range,189
+random network,"probe alone, random weights",fin_last,omnimath,exact,24.4,22.4,26.6,seed range,214
+random network,"probe alone, random weights",fin_last,omnimath,within_one,57.7,56.1,59.3,seed range,214
+random network,"probe alone, random weights",fin_last,pooled,exact,24.0,22.3,25.2,seed range,777
+random network,"probe alone, random weights",fin_last,pooled,within_one,55.5,54.2,56.8,seed range,777
+random network,"probe alone, random weights",fin_last,invisible,exact,19.1,17.0,20.6,seed range,223
+random network,"probe alone, random weights",fin_last,invisible,within_one,59.3,56.5,61.0,seed range,223
+random network,"probe alone, random weights",fin_last,visible,exact,25.9,24.4,27.4,seed range,554
+random network,"probe alone, random weights",fin_last,visible,within_one,54.0,52.3,55.6,seed range,554
+random network,"(f') + probe, random weights",fin_last,gsm8k,exact,61.4,58.9,64.3,seed range,207
+random network,"(f') + probe, random weights",fin_last,gsm8k,within_one,82.5,81.2,84.5,seed range,207
+random network,"(f') + probe, random weights",fin_last,math,exact,42.6,39.5,43.7,seed range,167
+random network,"(f') + probe, random weights",fin_last,math,within_one,71.3,68.9,73.7,seed range,167
+random network,"(f') + probe, random weights",fin_last,olympiadbench,exact,33.4,30.7,37.0,seed range,189
+random network,"(f') + probe, random weights",fin_last,olympiadbench,within_one,58.7,56.1,60.8,seed range,189
+random network,"(f') + probe, random weights",fin_last,omnimath,exact,35.5,33.6,36.9,seed range,214
+random network,"(f') + probe, random weights",fin_last,omnimath,within_one,64.7,63.1,66.8,seed range,214
+random network,"(f') + probe, random weights",fin_last,pooled,exact,43.4,42.6,44.8,seed range,777
+random network,"(f') + probe, random weights",fin_last,pooled,within_one,69.4,68.7,70.7,seed range,777
+random network,"(f') + probe, random weights",fin_last,invisible,exact,18.8,17.9,20.2,seed range,223
+random network,"(f') + probe, random weights",fin_last,invisible,within_one,58.2,56.1,60.5,seed range,223
+random network,"(f') + probe, random weights",fin_last,visible,exact,53.3,52.5,54.9,seed range,554
+random network,"(f') + probe, random weights",fin_last,visible,within_one,73.9,72.7,75.3,seed range,554
+random network,"probe alone, random weights",fin_mean,gsm8k,exact,25.8,24.2,28.5,seed range,207
+random network,"probe alone, random weights",fin_mean,gsm8k,within_one,65.5,63.3,67.6,seed range,207
+random network,"probe alone, random weights",fin_mean,math,exact,28.2,25.1,30.5,seed range,167
+random network,"probe alone, random weights",fin_mean,math,within_one,64.4,62.3,65.9,seed range,167
+random network,"probe alone, random weights",fin_mean,olympiadbench,exact,18.3,15.9,20.6,seed range,189
+random network,"probe alone, random weights",fin_mean,olympiadbench,within_one,46.2,45.0,47.6,seed range,189
+random network,"probe alone, random weights",fin_mean,omnimath,exact,23.0,21.0,25.7,seed range,214
+random network,"probe alone, random weights",fin_mean,omnimath,within_one,60.7,57.9,62.1,seed range,214
+random network,"probe alone, random weights",fin_mean,pooled,exact,23.7,22.0,24.3,seed range,777
+random network,"probe alone, random weights",fin_mean,pooled,within_one,59.2,57.8,60.0,seed range,777
+random network,"probe alone, random weights",fin_mean,invisible,exact,23.9,21.5,25.6,seed range,223
+random network,"probe alone, random weights",fin_mean,invisible,within_one,61.5,59.2,62.8,seed range,223
+random network,"probe alone, random weights",fin_mean,visible,exact,23.7,22.2,24.7,seed range,554
+random network,"probe alone, random weights",fin_mean,visible,within_one,58.3,57.2,59.2,seed range,554
+random network,"(f') + probe, random weights",fin_mean,gsm8k,exact,61.5,59.4,64.3,seed range,207
+random network,"(f') + probe, random weights",fin_mean,gsm8k,within_one,83.3,81.6,84.5,seed range,207
+random network,"(f') + probe, random weights",fin_mean,math,exact,42.0,38.3,44.3,seed range,167
+random network,"(f') + probe, random weights",fin_mean,math,within_one,71.5,68.3,73.1,seed range,167
+random network,"(f') + probe, random weights",fin_mean,olympiadbench,exact,32.8,30.7,36.0,seed range,189
+random network,"(f') + probe, random weights",fin_mean,olympiadbench,within_one,57.8,56.6,59.3,seed range,189
+random network,"(f') + probe, random weights",fin_mean,omnimath,exact,35.3,33.6,36.9,seed range,214
+random network,"(f') + probe, random weights",fin_mean,omnimath,within_one,64.6,62.6,66.8,seed range,214
+random network,"(f') + probe, random weights",fin_mean,pooled,exact,43.1,41.7,44.5,seed range,777
+random network,"(f') + probe, random weights",fin_mean,pooled,within_one,69.4,68.7,70.3,seed range,777
+random network,"(f') + probe, random weights",fin_mean,invisible,exact,18.4,17.9,19.3,seed range,223
+random network,"(f') + probe, random weights",fin_mean,invisible,within_one,58.0,56.5,60.1,seed range,223
+random network,"(f') + probe, random weights",fin_mean,visible,exact,53.1,51.3,54.9,seed range,554
+random network,"(f') + probe, random weights",fin_mean,visible,within_one,74.0,73.3,74.9,seed range,554

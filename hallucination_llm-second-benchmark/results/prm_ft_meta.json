@@ -1,0 +1,32 @@
+{
+ "base": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+ "base_revision": "",
+ "args": {
+  "data": "/content/ft_data",
+  "out": "/content/drive/MyDrive/prm_ft_work/run1",
+  "base": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "base_revision": "",
+  "seed": 0,
+  "per_problem": 2,
+  "max_train": 12000,
+  "max_val": 500,
+  "max_len": 1024,
+  "epochs": 1,
+  "micro_bs": 4,
+  "accum": 4,
+  "lr": 0.0001,
+  "head_lr": 0.001,
+  "warmup": 0.03,
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "neg_weight": 1.0,
+  "save_every": 100,
+  "eval_every": 100,
+  "smoke": false
+ },
+ "n_train": 11955,
+ "n_val": 491,
+ "total_steps": 747,
+ "best_val_step_auroc": 0.9059770858978811,
+ "step": 747
+}
